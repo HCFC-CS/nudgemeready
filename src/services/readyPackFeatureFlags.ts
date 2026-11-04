@@ -1,16 +1,16 @@
 import type { ReadyPackKind } from "../types/readyPacks";
 
 /**
- * Theme / voice / character packs write preference keys but do not yet drive the live UI.
- * Keep them out of the shop until overlays and voice selection are wired end-to-end.
+ * Theme packs recolor the screen, cards, and buttons. Voice packs change read-aloud pitch and rate.
+ * Character packs show an avatar on Home.
  */
-export const READY_PACK_COSMETICS_ENABLED = false;
+export const READY_PACK_COSMETICS_ENABLED = true;
 
 /**
- * AI coach prompts, badges and crew tips are stored on content packs for a future release.
- * Hide them from preview so we do not overpromise unfinished features.
+ * Pack ideas, badges and crew tips are real catalogue content the user can save.
+ * There is no remote chatbot. Ideas become editable reminders.
  */
-export const READY_PACK_PREVIEW_EXTRAS_ENABLED = false;
+export const READY_PACK_PREVIEW_EXTRAS_ENABLED = true;
 
 export function isCatalogueKindVisible(kind: ReadyPackKind): boolean {
   if (kind === "content") {

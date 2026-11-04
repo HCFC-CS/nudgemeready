@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><x:worksheet xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><x:sheetFormatPr defaultRowHeight="15" /><x:cols><x:col min="1" max="1" width="12" hidden="0" customWidth="1" /><x:col min="2" max="2" width="12" hidden="0" customWidth="1" /><x:col min="3" max="3" width="12" hidden="0" customWidth="1" /><x:col min="4" max="4" width="12" hidden="0" customWidth="1" /><x:col min="5" max="5" width="12" hidden="0" customWidth="1" /><x:col min="6" max="6" width="12" hidden="0" customWidth="1" /><x:col min="7" max="7" width="12" hidden="0" customWidth="1" /><x:col min="8" max="8" width="12" hidden="0" customWidth="1" /><x:col min="9" max="9" width="12" hidden="0" customWidth="1" /><x:col min="10" max="10" width="12" hidden="0" customWidth="1" /><x:col min="11" max="11" width="12" hidden="0" customWidth="1" /></x:cols><x:sheetData><x:row r="1"><x:c r="A1" s="4" t="str"><x:v>Ready4Finance — Visual User Flow</x:v></x:c><x:c r="B1" s="4" /><x:c r="C1" s="4" /><x:c r="D1" s="4" /><x:c r="E1" s="4" /><x:c r="F1" s="4" /><x:c r="G1" s="4" /><x:c r="H1" s="4" /><x:c r="I1" s="4" /><x:c r="J1" s="4" /><x:c r="K1" s="4" /></x:row><x:row r="2"><x:c r="A2" s="58" t="str"><x:v>A low-pressure route from money admin in your head → organised → nudged → sorted.</x:v></x:c><x:c r="B2" s="58" /><x:c r="C2" s="58" /><x:c r="D2" s="58" /><x:c r="E2" s="58" /><x:c r="F2" s="58" /><x:c r="G2" s="58" /><x:c r="H2" s="58" /><x:c r="I2" s="58" /><x:c r="J2" s="58" /><x:c r="K2" s="58" /></x:row><x:row r="4"><x:c r="A4" s="79" t="str"><x:v>START
+Ready4Finance
+
+Choose a section or
+“Set me up”</x:v></x:c><x:c r="B4" s="80" /><x:c r="D4" s="129" t="str"><x:v>ADD / IMPORT
+
+Bills
+Subscriptions
+Renewals</x:v></x:c><x:c r="E4" s="130" /><x:c r="G4" s="180" t="str"><x:v>SET YOUR RHYTHM
+
+Due dates
+Reminder timing
+Payday / income</x:v></x:c><x:c r="H4" s="181" /><x:c r="J4" s="230" t="str"><x:v>HOME VIEW
+
+What’s next?
+What’s due?
+Budget glance</x:v></x:c><x:c r="K4" s="231" /></x:row><x:row r="5"><x:c r="A5" s="81" /><x:c r="B5" s="82" /><x:c r="C5" s="313" t="str"><x:v>→</x:v></x:c><x:c r="D5" s="131" /><x:c r="E5" s="132" /><x:c r="F5" s="313" t="str"><x:v>→</x:v></x:c><x:c r="G5" s="182" /><x:c r="H5" s="183" /><x:c r="I5" s="313" t="str"><x:v>→</x:v></x:c><x:c r="J5" s="232" /><x:c r="K5" s="233" /></x:row><x:row r="6"><x:c r="A6" s="83" /><x:c r="B6" s="84" /><x:c r="D6" s="133" /><x:c r="E6" s="134" /><x:c r="G6" s="184" /><x:c r="H6" s="185" /><x:c r="J6" s="234" /><x:c r="K6" s="235" /></x:row><x:row r="7"><x:c r="A7" s="319" t="str"><x:v>↺
+Returns to the calm home view</x:v></x:c><x:c r="B7" s="319" /><x:c r="J7" s="319" t="str"><x:v>↓
+When something needs attention</x:v></x:c><x:c r="K7" s="319" /></x:row><x:row r="8"><x:c r="A8" s="319" /><x:c r="B8" s="319" /><x:c r="J8" s="319" /><x:c r="K8" s="319" /></x:row><x:row r="9"><x:c r="A9" s="79" t="str"><x:v>SORTED
+
+One less thing
+to carry</x:v></x:c><x:c r="B9" s="80" /><x:c r="D9" s="280" t="str"><x:v>UPDATE
+
+Roll recurring dates
+Stop reminders
+Save decision</x:v></x:c><x:c r="E9" s="281" /><x:c r="G9" s="180" t="str"><x:v>ACTION
+
+Done
+Later
+Ask for help</x:v></x:c><x:c r="H9" s="181" /><x:c r="J9" s="129" t="str"><x:v>GENTLE NUDGE
+
+Pay / review / renew
+Snooze
+Needs checking</x:v></x:c><x:c r="K9" s="130" /></x:row><x:row r="10"><x:c r="A10" s="81" /><x:c r="B10" s="82" /><x:c r="C10" s="313" t="str"><x:v>←</x:v></x:c><x:c r="D10" s="282" /><x:c r="E10" s="283" /><x:c r="F10" s="313" t="str"><x:v>←</x:v></x:c><x:c r="G10" s="182" /><x:c r="H10" s="183" /><x:c r="I10" s="313" t="str"><x:v>←</x:v></x:c><x:c r="J10" s="131" /><x:c r="K10" s="132" /></x:row><x:row r="11"><x:c r="A11" s="83" /><x:c r="B11" s="84" /><x:c r="D11" s="284" /><x:c r="E11" s="285" /><x:c r="G11" s="184" /><x:c r="H11" s="185" /><x:c r="J11" s="133" /><x:c r="K11" s="134" /></x:row><x:row r="14"><x:c r="A14" s="324" t="str"><x:v>Key user choices at every stage</x:v></x:c><x:c r="B14" s="324" /><x:c r="C14" s="324" /><x:c r="D14" s="324" /><x:c r="E14" s="324" /><x:c r="F14" s="324" /><x:c r="G14" s="324" /><x:c r="H14" s="324" /><x:c r="I14" s="324" /><x:c r="J14" s="324" /><x:c r="K14" s="324" /></x:row><x:row r="15"><x:c r="A15" s="327" t="str"><x:v>Snooze without penalty</x:v></x:c><x:c r="B15" s="327" t="str" /><x:c r="C15" s="327" t="str"><x:v>Hide £ amounts</x:v></x:c><x:c r="D15" s="327" t="str" /><x:c r="E15" s="327" t="str"><x:v>Dates-only mode</x:v></x:c><x:c r="F15" s="327" t="str" /><x:c r="G15" s="327" t="str"><x:v>Change reminder tone</x:v></x:c><x:c r="H15" s="327" t="str" /><x:c r="I15" s="327" t="str"><x:v>Pause a category</x:v></x:c><x:c r="J15" s="327" t="str" /><x:c r="K15" s="327" t="str" /></x:row><x:row r="16"><x:c r="A16" s="327" t="str"><x:v>Ask Crew for help</x:v></x:c><x:c r="B16" s="327" t="str" /><x:c r="C16" s="327" t="str"><x:v>Mark “not sure”</x:v></x:c><x:c r="D16" s="327" t="str" /><x:c r="E16" s="327" t="str"><x:v>Review later</x:v></x:c><x:c r="F16" s="327" t="str" /><x:c r="G16" s="327" t="str"><x:v>Use only one module</x:v></x:c><x:c r="H16" s="327" t="str" /><x:c r="I16" s="327" t="str"><x:v>No streaks / no shame</x:v></x:c><x:c r="J16" s="327" t="str" /><x:c r="K16" s="327" t="str" /></x:row></x:sheetData><x:mergeCells><x:mergeCell ref="A1:K1" /><x:mergeCell ref="A2:K2" /><x:mergeCell ref="A4:B6" /><x:mergeCell ref="D4:E6" /><x:mergeCell ref="G4:H6" /><x:mergeCell ref="J4:K6" /><x:mergeCell ref="J9:K11" /><x:mergeCell ref="G9:H11" /><x:mergeCell ref="D9:E11" /><x:mergeCell ref="A9:B11" /><x:mergeCell ref="J7:K8" /><x:mergeCell ref="A7:B8" /><x:mergeCell ref="A14:K14" /></x:mergeCells><x:pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3" /></x:worksheet>

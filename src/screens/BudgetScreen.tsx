@@ -60,7 +60,7 @@ export function BudgetScreen() {
         title="My money"
         subtitle="What's coming in, going out, and left — no judgement."
         showBack
-        helpText="This is your personal budget. Ready4 packs can add specialist project budgets only when installed. Nothing here requires a bank connection."
+        helpText="This is your personal budget. Ready 4 packs can add specialist project budgets only when installed. Nothing here requires a bank connection."
       />
 
       {showOnboarding && items.length === 0 ? (
@@ -190,7 +190,7 @@ export function BudgetScreen() {
       {packBudgets.length ? (
         <SoftCard style={styles.card}>
           <SectionHeading
-            title="Ready4 budgets"
+            title="Ready 4 budgets"
             info="Project budgets stay separate from your monthly money-in / going-out picture."
           />
           {packBudgets.map((extension) => {

@@ -18,7 +18,10 @@ export function applyVoiceToPreferences(
   return {
     ...preferences,
     tone: voice.label,
-    readAloud: true
+    readAloud: true,
+    voiceLanguage: voice.language,
+    voicePitch: voice.pitch,
+    voiceRate: voice.rate
   };
 }
 

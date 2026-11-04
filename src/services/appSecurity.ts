@@ -5,6 +5,8 @@ import { pbkdf2 } from "@noble/hashes/pbkdf2.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, hexToBytes, utf8ToBytes } from "@noble/ciphers/utils.js";
 
+import { parseRecoverToken, recoveryAppLink, recoveryWebLink } from "./appLinks";
+
 const LOCK_ENABLED_KEY = "nudge.security.lockEnabled";
 const BIOMETRICS_KEY = "nudge.security.biometricsEnabled";
 const LOCK_ON_BACKGROUND_KEY = "nudge.security.lockOnBackground";
@@ -214,8 +216,8 @@ export async function createEmailResetLink() {
   await SecureStore.setItemAsync(RESET_TOKEN_HASH_KEY, hash);
   await SecureStore.setItemAsync(RESET_TOKEN_EXPIRES_KEY, String(Date.now() + RESET_TOKEN_TTL_MS));
 
-  const webLink = `https://nudgemeready.app/recover?t=${token}`;
-  const appLink = `nudge-me://recover?t=${token}`;
+  const webLink = recoveryWebLink(token);
+  const appLink = recoveryAppLink(token);
   return {
     email,
     token,
@@ -290,20 +292,7 @@ export async function verifyEmailResetToken(token: string) {
 }
 
 export function parseRecoverTokenFromUrl(url: string) {
-  try {
-    const normalized = url.replace(/^nudge-me:\/\//i, "https://nudgemeready.app/");
-    const parsed = new URL(normalized);
-    const path = parsed.pathname.replace(/\/+$/, "");
-    if (path.endsWith("/recover") || path === "/recover" || parsed.host === "recover") {
-      return parsed.searchParams.get("t");
-    }
-    if (parsed.searchParams.has("t") && /recover/i.test(url)) {
-      return parsed.searchParams.get("t");
-    }
-  } catch {
-    return null;
-  }
-  return null;
+  return parseRecoverToken(url);
 }
 
 export async function setAppCredential(value: string, type: CredentialType) {

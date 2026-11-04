@@ -8,7 +8,7 @@ Living documentation for the **0.2.0** TestFlight product line. Sourced from the
 | [Ready4 Gap & Roadmap](./Ready4_Platform_Gap_and_Roadmap.md) | Current vs target; Phase 1–4 priorities |
 | [01 — Product Spec Catalogue](./01-Product_Spec_Catalogue.md) | Full platform feature inventory, principles, modules, billing honesty, out of scope |
 | [02 — Ready 4 Catalogue (Edition 1)](./02-Ready4_Catalogue_Edition_1.md) | Pack-by-pack catalogue matching Edition 1 Volume 2, aligned to shipped templates |
-| [Ready 4 — Per-pack product specs](./ready4/README.md) | Individual product specs for all 15 Ready 4 content packs |
+| [Ready 4 — Per-pack product specs](./ready4/README.md) | Individual product specs for all 18 Ready 4 content packs |
 | [03 — User Guides](./03-User_Guides.md) | End-user how-tos for install, lock, nudges, ReadyPacks, Crew, settings |
 | [04 — Process Flows](./04-Process_Flows.md) | Diagrams for registration, lock, ReadyPack install, Crew invite, appointments |
 

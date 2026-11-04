@@ -2,6 +2,15 @@ import * as Speech from "expo-speech";
 
 let speaking = false;
 let onIdle: (() => void) | undefined;
+let speechVoice = { language: "en-GB", pitch: 1, rate: 1 };
+
+export function setSpeechVoice(next: Partial<typeof speechVoice>) {
+  speechVoice = { ...speechVoice, ...next };
+}
+
+export function speechVoiceOptions() {
+  return speechVoice;
+}
 
 function setSpeaking(next: boolean) {
   speaking = next;
@@ -34,8 +43,9 @@ export function announceVoiceReady() {
     }
 
     Speech.speak("Ready", {
-      language: "en-GB",
-      rate: 1.05,
+      language: speechVoice.language,
+      pitch: speechVoice.pitch,
+      rate: Math.min(speechVoice.rate + 0.05, 1.2),
       onDone: finish,
       onStopped: finish,
       onError: finish
@@ -55,6 +65,9 @@ export async function speakText(text: string, options?: { onDone?: () => void })
   onIdle = options?.onDone;
   setSpeaking(true);
   Speech.speak(cleaned, {
+    language: speechVoice.language,
+    pitch: speechVoice.pitch,
+    rate: speechVoice.rate,
     onDone: () => setSpeaking(false),
     onStopped: () => setSpeaking(false),
     onError: () => setSpeaking(false)

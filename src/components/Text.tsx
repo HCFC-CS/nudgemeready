@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from "react";
 import { StyleSheet, Text as RNText, type TextProps } from "react-native";
 
+import { useAppearancePalette } from "../theme/AppearanceProvider";
 import { colors, typography } from "../theme/theme";
 
 type Variant = "title" | "heading" | "section" | "body" | "small" | "caption" | "muted" | "accent" | "timer";
@@ -9,10 +10,23 @@ export function AppText({
   children,
   variant = "body",
   style,
+  maxFontSizeMultiplier = 2,
   ...props
 }: PropsWithChildren<TextProps & { variant?: Variant }>) {
+  const palette = useAppearancePalette();
+  const color =
+    palette && (variant === "muted" || variant === "caption")
+      ? palette.mutedText
+      : palette && (variant === "accent" || variant === "section")
+        ? palette.accent
+        : palette?.text;
   return (
-    <RNText {...props} style={[styles.base, styles[variant], style]}>
+    <RNText
+      allowFontScaling
+      maxFontSizeMultiplier={maxFontSizeMultiplier}
+      {...props}
+      style={[styles.base, styles[variant], color ? { color } : null, style]}
+    >
       {children}
     </RNText>
   );
@@ -34,7 +48,6 @@ const styles = StyleSheet.create({
   },
   heading: {
     fontSize: typography.heading,
-    lineHeight: 22,
     fontWeight: "600",
     letterSpacing: -0.2,
     color: colors.text,
@@ -50,24 +63,20 @@ const styles = StyleSheet.create({
   },
   body: {
     fontSize: typography.body,
-    lineHeight: 24,
     color: colors.text
   },
   small: {
     fontSize: typography.small,
-    lineHeight: 18,
     fontWeight: "500",
     color: colors.text
   },
   caption: {
     fontSize: typography.caption,
-    lineHeight: 18,
     fontWeight: "500",
     color: colors.mutedText
   },
   muted: {
     fontSize: typography.body,
-    lineHeight: 24,
     color: colors.mutedText
   },
   accent: {

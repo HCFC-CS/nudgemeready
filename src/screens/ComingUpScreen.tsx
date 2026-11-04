@@ -95,7 +95,7 @@ export function ComingUpScreen() {
         title="What's coming up"
         subtitle="One life view — near = detail, far = overview."
         showBack
-        helpText="This pulls together your nudges, Ready4 planner items, and money dates without duplicating them. Ready4 packs add context; they do not create a second calendar."
+        helpText="This pulls together your nudges, Ready 4 planner items, and money dates without duplicating them. Ready 4 packs add context; they do not create a second calendar."
       />
 
       <View style={styles.tabs}>
@@ -248,7 +248,7 @@ function TodayBody({
 
       <Section title="Today" entries={today.timed} onOpen={onOpen} />
       <Section title="Anytime today" entries={today.anytime} onOpen={onOpen} />
-      <Section title="Don't forget" entries={today.dontForget} onOpen={onOpen} />
+      <Section title="Keep in mind" entries={today.dontForget} onOpen={onOpen} />
       <Section title="Nice if I can" entries={today.niceIf} onOpen={onOpen} />
 
       {today.stillNeed.length ? (

@@ -140,6 +140,7 @@
       "privacyPolicyUrl": "https://nudgemeready.app/privacy/",
       "supportUrl": "https://nudgemeready.app/support/",
       "passwordResetApiUrl": "",
+      "passwordResetApiSecret": "",
       "alexaBridgeUrl": "",
       "alexaBridgeSecret": "",
       "googleIosClientId": "",

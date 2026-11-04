@@ -16,7 +16,7 @@ import {
 } from "../content/crewSupporterTerms";
 import { useCrew } from "../hooks/useCrew";
 import { useProfile } from "../hooks/useProfile";
-import { decodeSharedInvitePayload } from "../services/crewInvites";
+import { assessInviteToken } from "../services/crewInvites";
 import { crewRoleCopy, SAFEGUARDING_MESSAGE } from "../types/crew";
 import { colors, radii, spacing } from "../theme/theme";
 import type { RootStackParamList } from "../types/navigation";
@@ -38,7 +38,6 @@ export function AcceptInviteScreen() {
   const [mode, setMode] = useState<"choose" | "existing" | "new">("choose");
   const [newName, setNewName] = useState(profile.name);
   const [notice, setNotice] = useState("");
-  const [importError, setImportError] = useState("");
   const [termsAccepted, setTermsAccepted] = useState(false);
 
   const inviteId = route.params?.inviteId;
@@ -46,16 +45,53 @@ export function AcceptInviteScreen() {
 
   useEffect(() => {
     if (!payloadToken) return;
-    const payload = decodeSharedInvitePayload(payloadToken);
-    if (!payload) {
-      setImportError("This invite link looks damaged. Ask for a fresh invite.");
-      return;
-    }
-    importSharedInvitation(payload);
-    setImportError("");
+    importSharedInvitation(payloadToken);
   }, [payloadToken, importSharedInvitation]);
 
   const invitation = useMemo(() => findInvitation(inviteId), [findInvitation, inviteId, payloadToken]);
+  const assessment = useMemo(
+    () => (payloadToken ? assessInviteToken(payloadToken, invitation ?? null) : null),
+    [payloadToken, invitation]
+  );
+
+  if (assessment?.status === "unverified") {
+    return (
+      <Screen showTabMenu={false}>
+        <PageHeader
+          title="Invite not checked"
+          subtitle="This link can be read, but this phone cannot confirm who sent it. It does not add you to a Crew or give you a role."
+          showBack
+        />
+        <SoftCard>
+          <SectionHeading title="What the link says" />
+          <AppText variant="muted">
+            {assessment.preview.invitedByName} mentioned {assessment.preview.targetProfileName}. That text is not verified.
+          </AppText>
+          <AppText variant="caption">
+            A checked invite stays on the phone that created it. Joining across two phones needs a server, which this version does not have.
+          </AppText>
+        </SoftCard>
+        <PrimaryButton onPress={() => navigation.navigate("CrewHub")}>Back to Crew</PrimaryButton>
+      </Screen>
+    );
+  }
+
+  if (assessment?.status === "rejected" && !invitation) {
+    return (
+      <Screen showTabMenu={false}>
+        <PageHeader
+          title="Invite not used"
+          subtitle={
+            assessment.reason === "malformed"
+              ? "This invite link looks damaged. Ask for a fresh invite."
+              : "This invite link could not be checked, so nothing was added to your Crew."
+          }
+          showBack
+        />
+        <PrimaryButton onPress={() => navigation.navigate("CrewHub")}>Back to Crew</PrimaryButton>
+      </Screen>
+    );
+  }
 
   function finishAccept(name: string) {
     if (!invitation || !termsAccepted) {
@@ -80,10 +116,7 @@ export function AcceptInviteScreen() {
       <Screen showTabMenu={false}>
         <PageHeader
           title="Invite not found"
-          subtitle={
-            importError ||
-            "Open the full invite link from your email or message, or ask for a new invite."
-          }
+          subtitle="Open the full invite link from your email or message, or ask for a new invite."
           showBack
         />
         <PrimaryButton onPress={() => navigation.navigate("CrewHub")}>Back to Crew</PrimaryButton>
@@ -111,7 +144,11 @@ export function AcceptInviteScreen() {
     <Screen showTabMenu={false}>
       <PageHeader
         title="Join a Crew"
-        subtitle={`${invitation.invitedByName} invited you to support ${invitation.targetProfileName}.`}
+        subtitle={
+          assessment?.status === "rejected"
+            ? "The link did not match the invite stored on this phone. Nothing here was changed."
+            : `${invitation.invitedByName} invited you to support ${invitation.targetProfileName}.`
+        }
         showBack
       />
 

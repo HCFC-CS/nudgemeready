@@ -23,7 +23,7 @@ import type { ReadyPackInstallState } from "../types/readyPacks";
 const emptyState = (): ReadyPackInstallState => ({ installed: {} });
 
 describe("Ready 4 catalogue", () => {
-  it("lists 15 Ready 4 content packs plus cosmetics", () => {
+  it("lists 18 Ready 4 content packs plus cosmetics", () => {
     expect(listContentPacks()).toHaveLength(18);
     expect(listPacks("theme").length).toBeGreaterThanOrEqual(7);
     expect(listPacks("voice").length).toBeGreaterThanOrEqual(5);

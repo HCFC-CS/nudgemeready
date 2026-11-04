@@ -17,7 +17,7 @@ function item(partial: Partial<NudgeItem> & Pick<NudgeItem, "id" | "title" | "ty
 
 describe("alexaBridge helpers", () => {
   it("formats link codes for speech", () => {
-    expect(formatAlexaLinkCodeForSpeech("123456")).toBe("1 2 3 4 5 6");
+    expect(formatAlexaLinkCodeForSpeech("12345678")).toBe("1 2 3 4 5 6 7 8");
   });
 
   it("snapshots only open non-Ready4 nudges", () => {

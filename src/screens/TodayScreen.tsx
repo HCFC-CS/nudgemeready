@@ -238,7 +238,7 @@ export function TodayScreen() {
 
       <View style={styles.chipRow}>
         <CuteChip
-          label={ready4Count ? `Ready4 · ${ready4Count}` : "Ready4"}
+          label={ready4Count ? `Ready 4 · ${ready4Count}` : "Ready 4"}
           icon="cube-outline"
           selected={showReady4}
           onPress={() => setShowReady4((current) => !current)}

@@ -1,0 +1,9 @@
+name = "nudgemeready-alexa-bridge"
+main = "src/index.ts"
+compatibility_date = "2026-08-01"
+compatibility_flags = ["nodejs_compat"]
+# Create with: npx wrangler kv namespace create ALEXA_BRIDGE
+# Then paste the id below.
+[[kv_namespaces]]
+binding = "ALEXA_BRIDGE"
+id = "760a7c70c38f4500af0fc37f530d11f3"

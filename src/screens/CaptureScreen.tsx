@@ -128,7 +128,7 @@ export function CaptureScreen() {
             Create nudge
           </PrimaryButton>
           <AppText variant="caption" style={styles.hint}>
-            Ready4 packs only link in if you have them installed. Everyday nudges always work.
+            Ready 4 packs only link in if you have them installed. Everyday nudges always work.
           </AppText>
         </SoftCard>
       </Screen>
@@ -151,14 +151,14 @@ export function CaptureScreen() {
         {actions.pack.length ? (
           <>
             <AppText variant="caption" style={styles.sectionLabel}>
-              From your Ready4 packs
+              From your Ready 4 packs
             </AppText>
             <View style={styles.actionList}>
               {actions.pack.map((action) => (
                 <ActionRow
                   key={action.id}
                   label={action.label}
-                  badge="Ready4"
+                  badge="Ready 4"
                   onPress={() => handleAction(action)}
                 />
               ))}
@@ -174,7 +174,7 @@ export function CaptureScreen() {
       <PageHeader
         title="Add"
         showBack={false}
-        helpText="Everyday support is ready straight away. Ready4 packs add extra options only when you install them."
+        helpText="Everyday support is ready straight away. Ready 4 packs add extra options only when you install them."
       />
       <AppText variant="heading" style={styles.prompt}>
         What do you want to do?

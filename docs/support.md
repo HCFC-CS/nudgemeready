@@ -6,7 +6,7 @@
 
 ## Getting started
 
-1. Open the app, create your profile, then optionally set up Face ID, a PIN, or a password.
+1. Open the app, create your profile (name, email, date of birth), then set a password or PIN. You can use Sign in with Apple or Google to fill details faster, and optionally turn on Face ID.
 2. Add a nudge from **+nudge**, or browse Notes, Reminders, Appointments, and Lists.
 3. For appointments, add guests from Contacts and optionally link to your phone calendar.
 4. Read the full illustrated [User manual](https://nudgemeready.app/manual/) for every screen and setting.
@@ -24,7 +24,7 @@ On your phone. This version does not sync nudges to the cloud. For everyday priv
 Share the invite link from **Invite Crew**. The other person opens it on their phone with Nudge me Ready installed. The link carries the invite details so they can accept even if they never had the invite before.
 
 ### I forgot my PIN or password
-On the sign-in screen, choose **Forgot PIN?** / **Forgot password?** and confirm with Face ID / device passcode, or enter your recovery code.
+On the sign-in screen, choose **Forgot PIN?** / **Forgot password?** and confirm with Face ID / device passcode, enter your recovery code, or request an email reset via **support@nudgemeready.app** (automated reset link to your recovery email when the email service is live).
 
 ### Notifications don’t speak or open the nudge
 Allow notifications for Nudge me Ready in iPhone Settings. Reminder nudges need a date/time and speaking text where relevant.

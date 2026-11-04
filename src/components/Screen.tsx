@@ -2,6 +2,7 @@ import type { PropsWithChildren } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { useAppearancePalette } from "../theme/AppearanceProvider";
 import { colors, spacing } from "../theme/theme";
 import { TAB_MENU_HEIGHT, TabMenu } from "./TabMenu";
 
@@ -10,8 +11,9 @@ type ScreenProps = PropsWithChildren<{
 }>;
 
 export function Screen({ children, showTabMenu = true }: ScreenProps) {
+  const palette = useAppearancePalette();
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
+    <SafeAreaView style={[styles.safeArea, palette && { backgroundColor: palette.background }]} edges={["top", "left", "right"]}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={[styles.content, showTabMenu && styles.contentWithMenu]}
@@ -25,8 +27,9 @@ export function Screen({ children, showTabMenu = true }: ScreenProps) {
 }
 
 export function FixedScreen({ children, showTabMenu = false }: ScreenProps) {
+  const palette = useAppearancePalette();
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
+    <SafeAreaView style={[styles.safeArea, palette && { backgroundColor: palette.background }]} edges={["top", "left", "right"]}>
       <View style={[styles.fixedContent, showTabMenu && styles.fixedContentWithMenu]}>{children}</View>
       {showTabMenu ? <TabMenu /> : null}
     </SafeAreaView>

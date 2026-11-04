@@ -20,6 +20,7 @@ import { navigationRef } from "./src/navigation/navigationRef";
 import { RootNavigator } from "./src/navigation/RootNavigator";
 import { getScreenshotInitialState, getScreenshotScreenId } from "./src/navigation/screenshotState";
 import { parseInviteFromUrl } from "./src/services/crewInvites";
+import { APP_IDENTITIES, parseWebOrAppUrl } from "./src/services/appLinks";
 import {
   isDeepLinkLockActive,
   stashPendingInvite,
@@ -33,30 +34,18 @@ function extractInviteParams(url: string) {
   if (!parsed.inviteId) {
     return null;
   }
-  let payload: string | undefined;
-  try {
-    const normalized = url.replace(/^nudge-me:\/\//i, "https://nudge-me.app/");
-    payload = new URL(normalized).searchParams.get("d") ?? undefined;
-  } catch {
-    payload = undefined;
-  }
+  const payload = parseWebOrAppUrl(url)?.searchParams.get("d") ?? undefined;
   return { inviteId: parsed.inviteId, payload };
 }
 
 function extractRecoverToken(url: string) {
-  try {
-    const normalized = url.replace(/^nudge-me:\/\//i, "https://nudgemeready.app/");
-    const parsed = new URL(normalized);
-    const path = parsed.pathname.replace(/\/+$/, "").toLowerCase();
-    if (path.endsWith("/recover") || path === "/recover") {
-      return parsed.searchParams.get("t");
-    }
-    // nudge-me://recover?t=…
-    if (parsed.hostname === "recover" || path === "recover") {
-      return parsed.searchParams.get("t");
-    }
-  } catch {
+  const parsed = parseWebOrAppUrl(url);
+  if (!parsed) {
     return null;
+  }
+  const path = parsed.pathname.replace(/\/+$/, "").toLowerCase();
+  if (path.endsWith("/recover") || path === "/recover" || parsed.hostname === "recover") {
+    return parsed.searchParams.get("t");
   }
   return null;
 }
@@ -64,8 +53,7 @@ function extractRecoverToken(url: string) {
 const appLinking: LinkingOptions<RootStackParamList> = {
   prefixes: [
     ExpoLinking.createURL("/"),
-    "nudge-me://",
-    "nudge-me-v3://",
+    ...APP_IDENTITIES.map((identity) => `${identity.scheme}://`),
     "https://nudgemeready.app",
     "https://www.nudgemeready.app"
   ],

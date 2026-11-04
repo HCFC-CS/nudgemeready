@@ -1,0 +1,49 @@
+Nudge Me Ready – Commercial Catalogue
+Volume 4 • Part 1NHS, Health & Care Sector Edition
+Purpose
+Nudge Me Ready supports healthcare providers by helping people prepare for appointments, follow treatment plans, build healthy routines and remain independent for longer. The platform complements existing care pathways by improving organisation and engagement.
+Who Can Benefit?
+NHS Trusts
+Primary Care Networks
+GP Practices
+Occupational Therapists
+Community Nursing Teams
+Mental Health Services
+Social Prescribing Teams
+Integrated Care Systems
+Adult Social Care
+Charities and voluntary organisations
+Use Cases
+Scenario
+How Nudge Me Ready Helps
+Medication adherence
+Timed reminders, refill prompts and routines
+Appointment attendance
+Preparation, travel and follow-up reminders
+Hospital discharge
+Daily recovery plans and rehabilitation routines
+Independent living
+Structured daily tasks with optional Crew support
+Carer collaboration
+Shared responsibilities and progress updates
+Mental wellbeing
+Routine building and supportive AI guidance
+Falls prevention
+Home safety checks and recurring reminders
+Long-term conditions
+Consistent self-management routines
+Benefits to Organisations
+Improve patient engagement
+Support self-management
+Reduce missed appointments
+Promote independent living
+Enhance collaboration with carers
+Scalable digital support between appointments
+Illustrative Deployment Model
+Professional Edition licences can be allocated to clinicians, care coordinators or support workers, allowing them to recommend ReadyPacks, monitor engagement (where appropriate), and support service users through structured digital routines.
+Future Opportunities
+Integration with electronic patient record systems
+Prescription service partnerships
+Community pharmacy collaboration
+Remote monitoring initiatives
+Research and outcome studies

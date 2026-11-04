@@ -47,7 +47,7 @@ If Source only offers “Deploy from a branch”, your org may block Actions-bas
 
 ## 4. Universal Links
 
-`website/.well-known/apple-app-site-association` is included for Team `656UL52XWW` / `com.helencunliffe.nudgeme`.
+`website/.well-known/apple-app-site-association` is included for Team `656UL52XWW` and both app ids: `com.helencunliffe.nudgeme` and `com.helencunliffe.nudgeme.v3`. Paths are `/invite`, `/invite/*`, `/recover`, and `/recover/*`. Editing the file in the repo does not publish it. It goes live only after the website is deployed.
 After HTTPS works, Apple should be able to fetch:
 
 `https://nudgemeready.app/.well-known/apple-app-site-association`

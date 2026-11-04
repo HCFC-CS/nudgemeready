@@ -30,7 +30,7 @@ export function getAlexaBridgeUrl() {
 }
 
 export function isAlexaBridgeConfigured() {
-  return Boolean(getAlexaBridgeUrl());
+  return Boolean(getAlexaBridgeUrl() && extraConfig().alexaBridgeSecret?.trim());
 }
 
 function bridgeHeaders(deviceToken?: string | null) {

@@ -4,6 +4,7 @@ import { createEmailResetLink, SUPPORT_EMAIL } from "./appSecurity";
 
 type ExtraConfig = {
   passwordResetApiUrl?: string;
+  passwordResetApiSecret?: string;
 };
 
 export type PasswordResetEmailResult = {
@@ -18,6 +19,15 @@ function getApiUrl(): string | undefined {
   return url || undefined;
 }
 
+function getApiSecret(): string | undefined {
+  const secret = (Constants.expoConfig?.extra as ExtraConfig | undefined)?.passwordResetApiSecret?.trim();
+  return secret || undefined;
+}
+
+function resetEndpoint(base: string) {
+  return /\/reset\/?$/.test(base) ? base : `${base.replace(/\/+$/, "")}/reset`;
+}
+
 /**
  * Requests a password/PIN reset email.
  * Prefers the automated API (sends from support@nudgemeready.app).
@@ -26,14 +36,16 @@ function getApiUrl(): string | undefined {
 export async function requestPasswordResetEmail(): Promise<PasswordResetEmailResult> {
   const reset = await createEmailResetLink();
   const apiUrl = getApiUrl();
+  const apiSecret = getApiSecret();
 
-  if (apiUrl) {
+  if (apiUrl && apiSecret) {
     try {
-      const response = await fetch(apiUrl, {
+      const response = await fetch(resetEndpoint(apiUrl), {
         method: "POST",
         headers: {
           Accept: "application/json",
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "X-Nudge-Secret": apiSecret
         },
         body: JSON.stringify({
           to: reset.email,

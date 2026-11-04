@@ -1,0 +1,14 @@
+name = "nudgemeready-password-reset"
+main = "src/index.ts"
+compatibility_date = "2026-08-01"
+
+[vars]
+FROM_EMAIL = "support@nudgemeready.app"
+SUPPORT_NOTIFY = "support@nudgemeready.app"
+
+# Crew-unlock token storage.
+# Create with: npx wrangler kv namespace create CREW_UNLOCK
+# Then paste the id below.
+[[kv_namespaces]]
+binding = "CREW_UNLOCK"
+id = "5d103a7bd07a41eda278acf7e7234777"

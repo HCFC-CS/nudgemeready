@@ -10,10 +10,12 @@ import { RewardBankProvider } from "./hooks/useRewardBank";
 import { BudgetProvider } from "./hooks/useBudget";
 import { Ready4PlannerProvider } from "./hooks/useReady4Planner";
 import { VoiceCaptureSettingsProvider } from "./hooks/useVoiceCaptureSettings";
+import { AppearanceProvider } from "./theme/AppearanceProvider";
 
 /** CircleProvider removed — Crew is the only support graph. */
 export function AppProviders({ children }: PropsWithChildren) {
   return (
+    <AppearanceProvider>
     <ProfileProvider>
       <VoiceCaptureSettingsProvider>
         <HomeSettingsProvider>
@@ -33,5 +35,6 @@ export function AppProviders({ children }: PropsWithChildren) {
         </HomeSettingsProvider>
       </VoiceCaptureSettingsProvider>
     </ProfileProvider>
+    </AppearanceProvider>
   );
 }

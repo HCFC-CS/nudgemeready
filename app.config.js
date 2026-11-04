@@ -15,6 +15,30 @@ const isV3 = variant === "v3";
 
 const base = appJson.expo;
 
+/** Build-time secrets. Empty app.json values stay empty unless the env var is set. */
+function secretFromEnv(name) {
+  const value = process.env[name];
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+function withSecrets(extra) {
+  const injected = {
+    passwordResetApiUrl: secretFromEnv("PASSWORD_RESET_API_URL"),
+    passwordResetApiSecret: secretFromEnv("PASSWORD_RESET_API_SECRET"),
+    alexaBridgeUrl: secretFromEnv("ALEXA_BRIDGE_URL"),
+    alexaBridgeSecret: secretFromEnv("ALEXA_BRIDGE_SECRET"),
+    revenueCatApiKeyIOS: secretFromEnv("REVENUECAT_API_KEY_IOS"),
+    revenueCatApiKeyAndroid: secretFromEnv("REVENUECAT_API_KEY_ANDROID")
+  };
+  const next = { ...extra };
+  for (const [key, value] of Object.entries(injected)) {
+    if (value) {
+      next[key] = value;
+    }
+  }
+  return next;
+}
+
 module.exports = {
   ...base,
   name: isV3 ? "Nudge me Ready v3" : base.name,
@@ -31,8 +55,8 @@ module.exports = {
     package: isV3 ? "com.helencunliffe.nudgeme.v3" : base.android.package,
     versionCode: base.android.versionCode
   },
-  extra: {
+  extra: withSecrets({
     ...base.extra,
     appVariant: variant
-  }
+  })
 };

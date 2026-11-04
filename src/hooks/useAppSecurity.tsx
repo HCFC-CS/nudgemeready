@@ -62,6 +62,8 @@ type AppSecurityContextValue = {
   beginForgotPasswordWithRecoveryCode: (code: string) => Promise<boolean>;
   beginForgotPasswordWithEmailLink: () => Promise<{ message: string }>;
   beginForgotPasswordWithEmailToken: (token: string) => Promise<boolean>;
+  /** After a captain approves a crew unlock request on this locked phone. */
+  authorizeCrewUnlockRecovery: () => void;
   emailSupportForRecovery: () => Promise<void>;
   updateRecoveryEmail: (currentCredential: string, email: string) => Promise<void>;
   cancelPasswordRecovery: () => void;
@@ -385,6 +387,11 @@ export function AppSecurityProvider({
     return recoveryCode;
   }, []);
 
+  const authorizeCrewUnlockRecovery = useCallback(() => {
+    setRecoveryAuthorized(true);
+    clearLockout();
+  }, [clearLockout]);
+
   const authorizeDevRecovery = useCallback(() => {
     if (!isDevAdminAvailable()) {
       return false;
@@ -435,6 +442,7 @@ export function AppSecurityProvider({
       beginForgotPasswordWithRecoveryCode,
       beginForgotPasswordWithEmailLink,
       beginForgotPasswordWithEmailToken,
+      authorizeCrewUnlockRecovery,
       emailSupportForRecovery,
       updateRecoveryEmail,
       cancelPasswordRecovery,
@@ -465,6 +473,7 @@ export function AppSecurityProvider({
       beginForgotPasswordWithRecoveryCode,
       beginForgotPasswordWithEmailLink,
       beginForgotPasswordWithEmailToken,
+      authorizeCrewUnlockRecovery,
       emailSupportForRecovery,
       updateRecoveryEmail,
       cancelPasswordRecovery,

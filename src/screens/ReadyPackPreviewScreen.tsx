@@ -2,10 +2,12 @@ import { useMemo, useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
 import { useNavigation, useRoute } from "@react-navigation/native";
 
-import { PageHeader, PrimaryButton, SectionHeading, SoftCard } from "../components/NudgeComponents";
+import { PageHeader, PrimaryButton, SecondaryButton, SectionHeading, SoftCard } from "../components/NudgeComponents";
 import { Screen } from "../components/Screen";
 import { AppText } from "../components/Text";
+import { useNudgeItems } from "../hooks/useNudgeItems";
 import { useReadyPacks } from "../hooks/useReadyPacks";
+import { createItem } from "../services/nudgeItems";
 import {
   getPackAccessLabel,
   READY_PACK_STORE_BILLING_ENABLED
@@ -22,6 +24,7 @@ export function ReadyPackPreviewScreen() {
   const route = useRoute<any>();
   const packId = route.params?.packId as string;
   const { getPreview, install, uninstall, purchase, migrate, installState, ledger } = useReadyPacks();
+  const { saveItem } = useNudgeItems();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
 
@@ -208,11 +211,28 @@ export function ReadyPackPreviewScreen() {
       pack.content.aiCoachPrompts &&
       pack.content.aiCoachPrompts.length > 0 ? (
         <SoftCard style={styles.card}>
-          <AppText variant="heading">AI coach prompts</AppText>
+          <SectionHeading
+            title="Ideas"
+            info="These are starter reminders you can edit. Nothing here replies as a coach, and health packs stay organisational."
+          />
           {pack.content.aiCoachPrompts.map((prompt) => (
-            <AppText key={prompt} variant="muted">
-              · {prompt}
-            </AppText>
+            <View key={prompt} style={styles.row}>
+              <AppText variant="body">{prompt}</AppText>
+              <SecondaryButton
+                onPress={() => {
+                  const draft = createItem({
+                    type: "reminder",
+                    title: prompt,
+                    notes: "Saved from a Ready 4 idea. Change it, snooze it, or remove it anytime.",
+                    sourcePackId: pack.id
+                  });
+                  saveItem(draft);
+                  navigation.navigate("ItemDetails", { draft });
+                }}
+              >
+                Save as a reminder
+              </SecondaryButton>
+            </View>
           ))}
         </SoftCard>
       ) : null}
@@ -261,7 +281,7 @@ export function ReadyPackPreviewScreen() {
                   })
                 }
               >
-                View in Nudges → Ready4
+                View in Nudges → Ready 4
               </PrimaryButton>
             </>
           ) : null}

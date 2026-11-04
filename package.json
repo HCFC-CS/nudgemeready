@@ -61,6 +61,7 @@
     "@types/react": "~19.1.10",
     "babel-preset-expo": "~54.0.10",
     "playwright": "^1.55.0",
+    "react-test-renderer": "^19.1.0",
     "typescript": "~5.9.2",
     "vitest": "^3.2.7"
   }

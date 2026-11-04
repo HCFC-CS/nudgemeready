@@ -68,7 +68,13 @@ export function reminderDateForOption(
   return next.toISOString();
 }
 
-/** Upsert gentle pre-reminders as child reminder nudges (scheduled by the reminder engine). */
+function gentleCueNote(parentType: NudgeItem["type"]) {
+  return parentType === "event"
+    ? "Gentle cue before your event. Snooze or skip anytime."
+    : "Gentle cue before your appointment. Snooze or skip anytime.";
+}
+
+/** Upsert gentle pre-reminders as child reminder nudges for appointments and events. */
 export function syncAppointmentReminderChildren(input: {
   parent: NudgeItem;
   appointmentAt: Date;
@@ -105,7 +111,7 @@ export function syncAppointmentReminderChildren(input: {
         title,
         reminderDate: at,
         status: existing.status === "done" || existing.status === "cancelled" ? "open" : existing.status,
-        notes: "Gentle cue before your appointment. Snooze or skip anytime.",
+        notes: gentleCueNote(parent.type),
         updatedAt: new Date().toISOString()
       });
     } else {
@@ -118,7 +124,7 @@ export function syncAppointmentReminderChildren(input: {
           reminderDate: at,
           sourceTemplateId: templateId,
           speakingReminderText: `Reminder for ${parent.title}`,
-          notes: "Gentle cue before your appointment. Snooze or skip anytime."
+          notes: gentleCueNote(parent.type)
         })
       );
     }

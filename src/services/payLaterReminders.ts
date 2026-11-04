@@ -1,6 +1,7 @@
 import * as Notifications from "expo-notifications";
 import { Alert, AppState } from "react-native";
 
+import { lockScreenNotificationCopy } from "./lockScreenNotificationCopy";
 import { ensureNotificationPermission } from "./notifications";
 import { adjustDateForQuietHours, shouldAllowNotifications } from "./notificationPrefs";
 import {
@@ -239,11 +240,16 @@ export async function armPayLaterRemindersForPlace(
       const rawFireAt = new Date(detectedAt.getTime() + hours * 60 * 60 * 1000);
       const fireAt = adjustDateForQuietHours(rawFireAt, quiet);
       const speakText = buildPayLaterSpeechText(place, hours);
+      const visible = lockScreenNotificationCopy(
+        gate.prefs,
+        buildPayLaterNotificationTitle(place),
+        buildPayLaterNotificationBody(place, hours)
+      );
       await Notifications.scheduleNotificationAsync({
         identifier: notificationIdFor(place.id, hours),
         content: {
-          title: buildPayLaterNotificationTitle(place),
-          body: buildPayLaterNotificationBody(place, hours),
+          title: visible.title,
+          body: visible.body,
           sound: true,
           data: {
             role: PAY_LATER_NOTIFICATION_ROLE,

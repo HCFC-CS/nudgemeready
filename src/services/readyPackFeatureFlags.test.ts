@@ -8,16 +8,16 @@ import {
 } from "./readyPackFeatureFlags";
 
 describe("readyPackFeatureFlags", () => {
-  it("keeps cosmetics and preview extras off until wired", () => {
-    expect(READY_PACK_COSMETICS_ENABLED).toBe(false);
-    expect(READY_PACK_PREVIEW_EXTRAS_ENABLED).toBe(false);
+  it("shows cosmetics and pack ideas", () => {
+    expect(READY_PACK_COSMETICS_ENABLED).toBe(true);
+    expect(READY_PACK_PREVIEW_EXTRAS_ENABLED).toBe(true);
   });
 
-  it("only shows content packs in the catalogue while cosmetics are disabled", () => {
+  it("shows content and cosmetic packs in the catalogue", () => {
     expect(isCatalogueKindVisible("content")).toBe(true);
-    expect(isCatalogueKindVisible("theme")).toBe(false);
-    expect(isCatalogueKindVisible("voice")).toBe(false);
-    expect(isCatalogueKindVisible("character")).toBe(false);
+    expect(isCatalogueKindVisible("theme")).toBe(true);
+    expect(isCatalogueKindVisible("voice")).toBe(true);
+    expect(isCatalogueKindVisible("character")).toBe(true);
   });
 
   it("recognises cosmetic pack kinds", () => {

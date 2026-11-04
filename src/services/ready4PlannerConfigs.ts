@@ -177,6 +177,13 @@ export const READY4_APPOINTMENTS_PLANNER: Ready4PlannerConfig = {
       accent: "taupe",
       suggestedItemTypes: ["task", "reminder"],
       suggestedTitles: ["Things to bring", "Questions to ask", "Collect prescription"]
+    },
+    {
+      id: "paperwork",
+      title: "Paperwork",
+      accent: "grey",
+      suggestedItemTypes: ["document", "task", "reminder"],
+      suggestedTitles: ["Referral letter", "Questions list", "Results to file"]
     }
   ]
 };
@@ -345,6 +352,20 @@ export const READY4_WELLBEING_PLANNER: Ready4PlannerConfig = {
       accent: "blue",
       suggestedItemTypes: ["event", "task", "custom"],
       suggestedTitles: ["Walk", "Gym", "Quiet time", "Therapy"]
+    },
+    {
+      id: "routines",
+      title: "Small routines",
+      accent: "taupe",
+      suggestedItemTypes: ["reminder", "task"],
+      suggestedTitles: ["Morning", "Wind-down", "Stretch"]
+    },
+    {
+      id: "rest",
+      title: "Rest",
+      accent: "gold",
+      suggestedItemTypes: ["event", "custom"],
+      suggestedTitles: ["Quiet hour", "Early night", "Day off"]
     }
   ]
 };
@@ -366,6 +387,20 @@ export const READY4_FAMILY_PLANNER: Ready4PlannerConfig = {
       accent: "blue",
       suggestedItemTypes: ["event", "appointment", "reminder"],
       suggestedTitles: ["School", "Club", "Childcare", "Birthday"]
+    },
+    {
+      id: "school",
+      title: "School and clubs",
+      accent: "taupe",
+      suggestedItemTypes: ["event", "reminder", "task"],
+      suggestedTitles: ["Pickup", "Kit", "Club night"]
+    },
+    {
+      id: "together",
+      title: "Home together",
+      accent: "gold",
+      suggestedItemTypes: ["event", "task", "custom"],
+      suggestedTitles: ["Meal", "Film night", "Visit"]
     }
   ]
 };
@@ -387,6 +422,20 @@ export const READY4_SHOPPING_PLANNER: Ready4PlannerConfig = {
       accent: "taupe",
       suggestedItemTypes: ["task", "payment", "custom"],
       suggestedTitles: ["Needed", "Gift", "Repeat buy"]
+    },
+    {
+      id: "gifts",
+      title: "Gifts",
+      accent: "gold",
+      suggestedItemTypes: ["task", "payment", "reminder"],
+      suggestedTitles: ["Birthday gift", "Card", "Wrap"]
+    },
+    {
+      id: "repeats",
+      title: "Repeat buys",
+      accent: "grey",
+      suggestedItemTypes: ["reminder", "payment"],
+      suggestedTitles: ["Household", "Toiletries", "Pet food"]
     }
   ]
 };
@@ -407,7 +456,22 @@ export const READY4_MEDICATION_PLANNER: Ready4PlannerConfig = {
       title: "Today",
       accent: "blue",
       suggestedItemTypes: ["reminder", "appointment", "task"],
-      suggestedTitles: ["Dose", "Collection", "Prescription"]
+      suggestedTitles: ["Morning reminder", "Collection", "Repeat request"]
+    },
+    {
+      id: "supplies",
+      title: "Supplies",
+      subtitle: "Organisational only. Follow your clinician.",
+      accent: "taupe",
+      suggestedItemTypes: ["reminder", "task"],
+      suggestedTitles: ["Repeat request", "Pharmacy collection", "Store in the usual place"]
+    },
+    {
+      id: "visits",
+      title: "Visits",
+      accent: "gold",
+      suggestedItemTypes: ["appointment", "task", "document"],
+      suggestedTitles: ["Review appointment", "Questions to ask", "Letter to file"]
     }
   ]
 };
@@ -429,6 +493,20 @@ export const READY4_INDEPENDENCE_PLANNER: Ready4PlannerConfig = {
       accent: "taupe",
       suggestedItemTypes: ["task", "appointment", "reminder", "custom"],
       suggestedTitles: ["Meals", "Travel", "Shopping", "Appointments"]
+    },
+    {
+      id: "out",
+      title: "Out and about",
+      accent: "blue",
+      suggestedItemTypes: ["event", "appointment", "reminder"],
+      suggestedTitles: ["Bus", "Appointment", "Meet a friend"]
+    },
+    {
+      id: "papers",
+      title: "Paperwork",
+      accent: "grey",
+      suggestedItemTypes: ["task", "document", "deadline"],
+      suggestedTitles: ["Form", "Letter", "ID renewal"]
     }
   ]
 };
@@ -480,6 +558,20 @@ export const READY4_DIGITAL_LIFE_PLANNER: Ready4PlannerConfig = {
       accent: "grey",
       suggestedItemTypes: ["task", "reminder", "custom"],
       suggestedTitles: ["Password review", "Update", "Backup", "Subscription"]
+    },
+    {
+      id: "accounts",
+      title: "Accounts",
+      accent: "blue",
+      suggestedItemTypes: ["task", "reminder"],
+      suggestedTitles: ["Email check", "Subscription", "Two-factor backup"]
+    },
+    {
+      id: "devices",
+      title: "Devices",
+      accent: "taupe",
+      suggestedItemTypes: ["task", "reminder"],
+      suggestedTitles: ["Software update", "Backup phone", "Storage clear-out"]
     }
   ]
 };
@@ -530,6 +622,20 @@ export const READY4_EMERGENCIES_PLANNER: Ready4PlannerConfig = {
       accent: "gold",
       suggestedItemTypes: ["task", "document", "reminder", "custom"],
       suggestedTitles: ["Contacts", "Grab bag", "Home plan", "Documents"]
+    },
+    {
+      id: "people",
+      title: "People to contact",
+      accent: "blue",
+      suggestedItemTypes: ["reminder", "custom"],
+      suggestedTitles: ["Neighbour", "Family", "Insurer"]
+    },
+    {
+      id: "papers",
+      title: "Papers in one place",
+      accent: "grey",
+      suggestedItemTypes: ["document", "task"],
+      suggestedTitles: ["Insurance", "ID copies", "Home plan"]
     }
   ]
 };

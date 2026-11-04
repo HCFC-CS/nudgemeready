@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from "react";
 import { Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from "react-native";
 
+import { useAppearancePalette } from "../theme/AppearanceProvider";
 import { colors, radii } from "../theme/theme";
 import { AppText } from "./Text";
 
@@ -14,6 +15,15 @@ export function Button({
   style,
   ...props
 }: PropsWithChildren<Omit<PressableProps, "style"> & { tone?: Tone; size?: Size; style?: StyleProp<ViewStyle> }>) {
+  const palette = useAppearancePalette();
+  const toneStyle =
+    palette && tone === "primary"
+      ? { backgroundColor: palette.primary }
+      : palette && tone === "secondary"
+        ? { backgroundColor: palette.surface }
+        : palette && tone === "quiet"
+          ? { backgroundColor: palette.surfaceMuted, borderColor: palette.border }
+          : null;
   const labelStyle =
     tone === "primary"
       ? styles.onPrimaryLabel
@@ -29,13 +39,23 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         styles[tone],
+        toneStyle,
         size === "compact" && styles.compact,
         pressed && !props.disabled && styles.pressed,
         props.disabled && styles.disabled,
         style
       ]}
     >
-      <AppText style={[labelStyle, size === "compact" && styles.compactLabel]}>{children}</AppText>
+      <AppText
+        style={[
+          labelStyle,
+          size === "compact" && styles.compactLabel,
+          palette && tone === "primary" ? { color: palette.onPrimary } : null,
+          palette && tone !== "primary" && tone !== "warning" ? { color: palette.text } : null
+        ]}
+      >
+        {children}
+      </AppText>
     </Pressable>
   );
 }

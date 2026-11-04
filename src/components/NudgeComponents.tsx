@@ -19,6 +19,7 @@ import {
 } from "../services/deviceContacts";
 import { contactFavoriteKey, toggleFavoriteContactKey } from "../services/favoriteContactsStorage";
 import { announceVoiceReady } from "../services/textToSpeech";
+import { useAppearancePalette } from "../theme/AppearanceProvider";
 import { colors, radii, shadows, spacing } from "../theme/theme";
 import { Button } from "./Button";
 import { Card } from "./Card";
@@ -125,7 +126,8 @@ export function PageHeaderWithEdit({
 }
 
 export function SoftCard({ children, style }: PropsWithChildren<{ style?: StyleProp<ViewStyle> }>) {
-  return <Card style={[styles.softCard, style]}>{children}</Card>;
+  const palette = useAppearancePalette();
+  return <Card style={[styles.softCard, palette && { backgroundColor: palette.card }, style]}>{children}</Card>;
 }
 
 export function PrimaryButton(

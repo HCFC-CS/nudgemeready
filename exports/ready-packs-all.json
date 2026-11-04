@@ -1,0 +1,4531 @@
+{
+  "exportedAt": "2026-08-05T11:43:51.838Z",
+  "totalPacks": 38,
+  "contentPacks": 15,
+  "cosmeticPacks": 23,
+  "packs": [
+    {
+      "id": "adhd-starter",
+      "title": "ADHD Starter",
+      "kind": "content",
+      "category": "neurodiversity",
+      "version": "1.6.1",
+      "productId": "ready.pack.adhd_starter",
+      "summary": "Gentle routines, focus blocks, overwhelm timeouts, puzzles, bedtime audio, charities, and optional supplies like fidgets and headphones — organisational support only.",
+      "healthDisclaimer": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+      "features": [
+        "Morning routine",
+        "Today's top 3",
+        "Medication organisation",
+        "Focus timers",
+        "Hyperfocus breaks",
+        "Overwhelm timeout",
+        "Puzzle distractions",
+        "Bedtime binaural / calm playlists",
+        "ADHD charities & support links",
+        "Fidgets, lanyards, headphones & supplies",
+        "Hydration",
+        "Leaving-home check",
+        "Evening reset",
+        "What would help today?"
+      ],
+      "templates": [
+        {
+          "id": "what-would-help",
+          "title": "What would help today?",
+          "type": "list",
+          "notes": "Tick one or two options. There is no wrong answer. Edit freely to match your day.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "A short focus timer",
+            "A body-double / someone nearby",
+            "A planned break",
+            "A timeout — feeling overwhelmed",
+            "A short puzzle distraction",
+            "Sudoku",
+            "A word puzzle",
+            "Look at ADHD support / charity links",
+            "Browse fidgets / headphones / lanyards",
+            "Water and a snack",
+            "One tiny task only",
+            "Quiet / headphones",
+            "Not sure yet — that is okay"
+          ]
+        },
+        {
+          "id": "morning-routine",
+          "title": "Morning start routine",
+          "type": "routine",
+          "notes": "Keep it short. Skip steps that do not fit. No shame for an imperfect morning.",
+          "speakingReminderText": "A soft nudge for your morning start.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Drink water",
+            "Take morning medication if prescribed",
+            "Eat or drink something",
+            "Phone on charge / in usual place",
+            "Glance at today's top 3",
+            "One kind check-in with yourself"
+          ]
+        },
+        {
+          "id": "todays-top-3",
+          "title": "Today's top 3",
+          "type": "list",
+          "notes": "Only three. If everything feels urgent, pick the kindest useful three.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Top 1 — (edit me)",
+            "Top 2 — (edit me)",
+            "Top 3 — (edit me)"
+          ]
+        },
+        {
+          "id": "medication-reminder",
+          "title": "Medication organisation check-in",
+          "type": "reminder",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician. Edit the time to match your routine. This does not change doses or prescribe anything.",
+          "speakingReminderText": "Medication organisation reminder. Follow your clinician's advice.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "medication-refill",
+          "title": "Medication supply check",
+          "type": "list",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician. A practical stock check only.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "weekly"
+          },
+          "listItems": [
+            "Enough for the next few days",
+            "Repeat / refill arranged if needed",
+            "Stored in the usual place"
+          ]
+        },
+        {
+          "id": "focus-timer",
+          "title": "Focus timer block",
+          "type": "reminder",
+          "notes": "Pick a short window (for example 10, 15 or 25 minutes). A break afterwards is part of the plan, not a failure.",
+          "speakingReminderText": "Time for a gentle focus block when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "focus-length-choices",
+          "title": "Choose a focus length",
+          "type": "list",
+          "notes": "Tick the length that feels doable today. You can stop early.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "5 minutes — tiny start",
+            "10 minutes",
+            "15 minutes",
+            "25 minutes",
+            "I'll decide when I sit down"
+          ]
+        },
+        {
+          "id": "hyperfocus-break",
+          "title": "Hyperfocus break reminder",
+          "type": "reminder",
+          "notes": "Stand, stretch, drink water, glance at the clock. You can pause without losing progress.",
+          "speakingReminderText": "Break reminder. You can pause without losing progress.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "overwhelm-timeout",
+          "title": "Timeout — feeling overwhelmed",
+          "type": "reminder",
+          "notes": "Use this when everything feels too much. You do not have to finish anything first. Pause, step away if you can, then come back only when you are ready.",
+          "speakingReminderText": "Timeout. It is okay to stop. Take a short break. You can come back later.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "needs_attention",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "overwhelm-timeout-checklist",
+          "title": "Overwhelm timeout steps",
+          "type": "list",
+          "notes": "No order required. Do whatever feels possible. Skipping steps is allowed.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Stop the current task (permission granted)",
+            "Move somewhere quieter if you can",
+            "Slow breaths or sit still for a minute",
+            "Drink water or have a snack",
+            "Tell someone you need a short timeout (optional)",
+            "Open a gentle puzzle if your brain wants a soft landing",
+            "Choose: rest, one tiny next step, or leave it for later"
+          ]
+        },
+        {
+          "id": "puzzle-distraction",
+          "title": "Puzzle distraction break",
+          "type": "reminder",
+          "notes": "Sudoku and word puzzles work especially well when your mind needs somewhere calmer to go. This is a valid break — not avoidance to feel bad about.",
+          "speakingReminderText": "Puzzle break if you need a soft distraction. Sudoku or a word puzzle can help. Stop whenever you like.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "puzzle-choices",
+          "title": "Pick a puzzle style",
+          "type": "list",
+          "notes": "Sudoku and word puzzles are good defaults. Tick what sounds doable, then open a link on this card.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Sudoku",
+            "Easy Sudoku",
+            "Word search",
+            "Mini crossword",
+            "Wordle-style word puzzle",
+            "Anagram / word scramble",
+            "Number puzzle (2048)",
+            "Jigsaw",
+            "Something else I choose"
+          ]
+        },
+        {
+          "id": "break-reset-checklist",
+          "title": "Break reset checklist",
+          "type": "list",
+          "notes": "Use during a hyperfocus break or whenever you feel stuck in a loop.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Stand up or change posture",
+            "Drink water",
+            "Look away from the screen",
+            "Notice the time",
+            "Decide: continue, switch, or stop for now"
+          ]
+        },
+        {
+          "id": "hydration",
+          "title": "Hydration nudge",
+          "type": "reminder",
+          "notes": "A quiet reminder only. No streak pressure.",
+          "speakingReminderText": "A quiet reminder to have some water.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "leaving-home",
+          "title": "Leaving-home check",
+          "type": "list",
+          "notes": "Edit to match your bag and day. Skip what you do not need.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Keys",
+            "Phone",
+            "Wallet / cards",
+            "Medication if you take it out",
+            "Headphones / comfort item",
+            "Water or snack"
+          ]
+        },
+        {
+          "id": "evening-reset",
+          "title": "Evening reset",
+          "type": "routine",
+          "notes": "Close the day kindly. Doing one step still counts. You can open a bedtime playlist from the links on this card.",
+          "speakingReminderText": "Evening reset when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Clear one small surface",
+            "Set out tomorrow's bag or outfit",
+            "Phone on charge",
+            "Write tomorrow's top 3 (or leave a blank)",
+            "One gentle wind-down",
+            "Optional: calm audio / binaural playlist"
+          ]
+        },
+        {
+          "id": "bedtime-wind-down",
+          "title": "Bedtime wind-down",
+          "type": "reminder",
+          "notes": "Dim lights if you can, put the phone face-down when you are ready, and optionally play binaural beats, brown noise or a soft sleep playlist. Keep volume low. This is a comfort option, not medical advice.",
+          "speakingReminderText": "Bedtime wind-down. A calm playlist is optional if it helps you settle.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "bedtime-audio-choices",
+          "title": "Bedtime audio choices",
+          "type": "list",
+          "notes": "Tick what you might like tonight. Open a playlist link on this card when you are ready.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Binaural beats for sleep",
+            "Brown or pink noise",
+            "Soft piano / calm music",
+            "Spoken sleep story (optional)",
+            "Silence is fine too"
+          ]
+        },
+        {
+          "id": "support-resources",
+          "title": "ADHD support & charities",
+          "type": "reminder",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician. Open the charity and support links on this card when you want information, community or someone to talk to. These organisations are independent of Nudge Me Ready.",
+          "speakingReminderText": "ADHD support links are here if you want them. No pressure.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "support-resource-list",
+          "title": "Support resources to explore",
+          "type": "list",
+          "notes": "Tick anything you might look at later. Links open on this card.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "ADHD UK",
+            "ADHD Foundation",
+            "AADD-UK (adult ADHD)",
+            "ADHD Aware",
+            "NHS ADHD information",
+            "Mind",
+            "YoungMinds",
+            "Samaritans if I need to talk"
+          ]
+        },
+        {
+          "id": "adhd-supplies",
+          "title": "ADHD-friendly supplies (optional)",
+          "type": "reminder",
+          "notes": "Optional shop links to suppliers (Amazon, Argos, John Lewis, Etsy, eBay, Loop, Sensory Direct and more). These are affiliate links where supported — we may earn a small commission if you buy, at no extra cost to you. Nothing here is required.",
+          "speakingReminderText": "Optional supplier links are here if fidgets, headphones or a lanyard might help.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "adhd-supplies-list",
+          "title": "Supplies I might find useful",
+          "type": "list",
+          "notes": "Tick what you might want. Open a supplier link on this card when you are ready. Skip anything that does not appeal. Links may be affiliate links.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Fidget toy",
+            "Fidget cube / clicker",
+            "Noise-cancelling headphones",
+            "Soft earplugs",
+            "Key / ID lanyard",
+            "Hidden Disabilities Sunflower lanyard",
+            "Visual / focus timer",
+            "Notebook for brain dumps",
+            "Day / pill organiser (if useful)",
+            "Nothing right now — that is fine"
+          ]
+        },
+        {
+          "id": "brain-dump",
+          "title": "Brain dump note",
+          "type": "note",
+          "notes": "Park thoughts here so they do not have to stay only in your head. Sort later if you want.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me choose one small next step without pressure.",
+        "Suggest a short focus plan with built-in breaks.",
+        "Help me turn an overwhelming list into today's top 3.",
+        "Give me a kind script for restarting after I got stuck.",
+        "Help me take a timeout when I feel overwhelmed without guilt.",
+        "Suggest a short puzzle distraction when my brain needs a soft landing.",
+        "Suggest a calm bedtime playlist with binaural beats or soft noise.",
+        "Point me to reputable ADHD charities or support organisations.",
+        "Suggest optional ADHD-friendly supplies like fidgets or headphones without pressure to buy."
+      ],
+      "badges": [
+        {
+          "id": "adhd-showed-up",
+          "title": "You showed up",
+          "description": "Starting counts."
+        },
+        {
+          "id": "adhd-tiny-focus",
+          "title": "Tiny focus",
+          "description": "Even a short block matters."
+        },
+        {
+          "id": "adhd-timeout-taken",
+          "title": "Timeout taken",
+          "description": "You protected your calm."
+        },
+        {
+          "id": "adhd-puzzle-break",
+          "title": "Puzzle pause",
+          "description": "A soft distraction still counts as care."
+        },
+        {
+          "id": "adhd-bedtime-calm",
+          "title": "Bedtime calm",
+          "description": "You gave your evening a softer landing."
+        },
+        {
+          "id": "adhd-found-support",
+          "title": "Found support",
+          "description": "You looked for community and information."
+        },
+        {
+          "id": "adhd-tools-ready",
+          "title": "Tools ready",
+          "description": "You considered tools that might make life easier."
+        },
+        {
+          "id": "adhd-kind-reset",
+          "title": "Kind reset",
+          "description": "You closed the day gently."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "cheerleader",
+          "reason": "Encouragement without nagging — celebrate starts, not perfection."
+        },
+        {
+          "roleHint": "guardian",
+          "reason": "Someone who can be a calm body-double for tricky admin or leaving the house."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "autism-support",
+      "title": "Autism Support",
+      "kind": "content",
+      "category": "neurodiversity",
+      "version": "1.2.0",
+      "productId": "ready.pack.autism_support",
+      "summary": "Predictable routines, transition warnings, sensory breaks and appointment prep — organisational support only.",
+      "healthDisclaimer": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+      "features": [
+        "Predictable day outline",
+        "Transition warnings",
+        "Sensory breaks",
+        "Meltdown / overload recovery",
+        "Appointment prep",
+        "Social energy check",
+        "Comfort kit",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "what-would-help",
+          "title": "What would help today?",
+          "type": "list",
+          "notes": "Tick one or two options. Edit freely. There is no wrong answer.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "A clear plan for the day",
+            "Extra transition warning time",
+            "A quiet / sensory break",
+            "Headphones or comfort item",
+            "Fewer social demands",
+            "Not sure yet — that is okay"
+          ]
+        },
+        {
+          "id": "day-structure",
+          "title": "Predictable day outline",
+          "type": "routine",
+          "notes": "Edit times and order so the day feels clear. Skip steps that do not fit.",
+          "speakingReminderText": "Your day outline is here when you want it.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Morning start",
+            "Main activity",
+            "Sensory or quiet break",
+            "Second activity (optional)",
+            "Evening wind-down"
+          ]
+        },
+        {
+          "id": "transition-warning",
+          "title": "Transition warning",
+          "type": "reminder",
+          "notes": "Give yourself notice before a change of activity. Edit the timing to suit you.",
+          "speakingReminderText": "A change is coming soon. You can finish this gently.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "transition-checklist",
+          "title": "Transition steps",
+          "type": "list",
+          "notes": "Use before switching tasks or places.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Pause current activity",
+            "Note what comes next",
+            "Gather what you need",
+            "Take a short sensory reset if needed",
+            "Start the next thing when ready"
+          ]
+        },
+        {
+          "id": "sensory-break",
+          "title": "Sensory break",
+          "type": "reminder",
+          "notes": "Quiet space, headphones, stretch, dim lights, or whatever helps you. Organisational support only.",
+          "speakingReminderText": "Time for a sensory break if you need one.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "sensory-break-checklist",
+          "title": "Sensory break options",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Quieter room or corner",
+            "Headphones / earplugs",
+            "Dim lights if possible",
+            "Comfort item or fidget",
+            "Drink water",
+            "Return when ready"
+          ]
+        },
+        {
+          "id": "overload-recovery",
+          "title": "After overload / meltdown recovery",
+          "type": "list",
+          "notes": "No order required. Recovery is allowed. This is not a diagnosis tool.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "needs_attention",
+          "repeatRule": null,
+          "listItems": [
+            "Get somewhere safer or quieter",
+            "Reduce noise / light if you can",
+            "No pressure to talk yet",
+            "Water or snack when ready",
+            "Rest before deciding the next step"
+          ]
+        },
+        {
+          "id": "appointment-prep",
+          "title": "Appointment prep checklist",
+          "type": "list",
+          "notes": "Edit for medical, school, work or other appointments.",
+          "speakingReminderText": null,
+          "dueInDays": 2,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Confirm time and place",
+            "Plan travel",
+            "Write questions",
+            "Pack comfort items",
+            "Note preferred communication needs"
+          ]
+        },
+        {
+          "id": "social-energy",
+          "title": "Social energy check",
+          "type": "note",
+          "notes": "Roughly note how much social energy you have today. Protecting energy is allowed.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "comfort-kit",
+          "title": "Comfort kit checklist",
+          "type": "list",
+          "notes": "Open partner shop links on this card for optional sensory supplies. Affiliate links where supported. Organisational only — not medical advice.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Headphones / earplugs",
+            "Fidget or comfort item",
+            "Sunglasses / hat if helpful",
+            "Snack and water",
+            "Exit plan if needed"
+          ]
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional sensory / comfort shop",
+          "type": "list",
+          "notes": "Browse partner suppliers (Amazon, Argos, Loop, Sensory Direct and more). Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required. Organisational support only.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Headphones or earplugs",
+            "Fidget / sensory tool",
+            "Visual timer",
+            "Nothing right now"
+          ]
+        },
+        {
+          "id": "evening-wind-down",
+          "title": "Evening wind-down",
+          "type": "routine",
+          "notes": "Close the day predictably.",
+          "speakingReminderText": "Evening wind-down when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Same wind-down order if possible",
+            "Reduce stimulation",
+            "Tomorrow's outline glance (optional)",
+            "Rest"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me plan a calm transition between two activities.",
+        "Suggest a predictable day outline without pressure.",
+        "Help me prepare for an appointment with comfort items and clear steps.",
+        "Give me a recovery checklist after sensory overload — no diagnosis language."
+      ],
+      "badges": [
+        {
+          "id": "autism-pace",
+          "title": "At your pace",
+          "description": "You shaped the day to fit you."
+        },
+        {
+          "id": "autism-transition",
+          "title": "Gentle change",
+          "description": "You handled a transition kindly."
+        },
+        {
+          "id": "autism-recovery",
+          "title": "Recovery space",
+          "description": "You protected your calm."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "guardian",
+          "reason": "Someone who knows your preferred communication style."
+        },
+        {
+          "roleHint": "cheerleader",
+          "reason": "Quiet encouragement without forced social pressure."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "dementia-support",
+      "title": "Dementia Support",
+      "kind": "content",
+      "category": "health",
+      "version": "1.2.0",
+      "productId": "ready.pack.dementia_support",
+      "summary": "Meals, hydration, family check-ins and safety reminders for shared care — organisational support only.",
+      "healthDisclaimer": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+      "features": [
+        "Medication organisation",
+        "Meals",
+        "Hydration",
+        "Family check-ins",
+        "Safety evening check",
+        "Appointment prep",
+        "Carer pause",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "medication-organisation",
+          "title": "Medication organisation check",
+          "type": "reminder",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": "Medication organisation reminder for today.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "medication-supply",
+          "title": "Medication supply checklist",
+          "type": "list",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "weekly"
+          },
+          "listItems": [
+            "Today's doses organised as prescribed",
+            "Supply checked",
+            "Repeat arranged if needed",
+            "Stored in the usual safe place"
+          ]
+        },
+        {
+          "id": "meals",
+          "title": "Mealtime reminder",
+          "type": "reminder",
+          "notes": "Edit meal times to suit. Organisational support only.",
+          "speakingReminderText": "A gentle mealtime reminder.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "meal-checklist",
+          "title": "Simple meal checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Breakfast",
+            "Lunch",
+            "Evening meal",
+            "Drink with each meal if helpful"
+          ]
+        },
+        {
+          "id": "hydration",
+          "title": "Hydration reminder",
+          "type": "reminder",
+          "notes": null,
+          "speakingReminderText": "Time for a drink of water.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "family-checkin",
+          "title": "Family check-in",
+          "type": "reminder",
+          "notes": "A short call or message with someone who cares.",
+          "speakingReminderText": "Family check-in when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "safety",
+          "title": "Safety evening check",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Doors locked",
+            "Keys in usual place",
+            "Phone charged",
+            "Lights as preferred",
+            "Heating / windows as preferred"
+          ]
+        },
+        {
+          "id": "appointment-prep",
+          "title": "Appointment / clinic prep",
+          "type": "list",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": null,
+          "dueInDays": 3,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Confirm time and place",
+            "Travel plan",
+            "Questions written down",
+            "Medication list for clinician (as advised)",
+            "Support person arranged if needed"
+          ]
+        },
+        {
+          "id": "daily-orientation",
+          "title": "Gentle day orientation",
+          "type": "list",
+          "notes": "Optional prompts to keep the day clear. Edit wording to suit.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Today is (edit day / date)",
+            "Morning plan",
+            "Afternoon plan",
+            "Who might visit or call"
+          ]
+        },
+        {
+          "id": "carer-pause",
+          "title": "Carer pause",
+          "type": "reminder",
+          "notes": "For supporters: a short break is allowed. Ask for help if you need it.",
+          "speakingReminderText": "Carer pause. A short rest is allowed.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "shared-care-note",
+          "title": "Shared care note",
+          "type": "note",
+          "notes": "Park useful notes for family or carers here. Not a clinical record.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional care organisation shop",
+          "type": "list",
+          "notes": "Browse partner suppliers for pill organisers, clocks and night lights. Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required. Organisational support only — not medical devices as treatment.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Pill organiser",
+            "Calendar clock",
+            "Night light",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Suggest a calm shared-care evening checklist.",
+        "Help organise a clinic appointment without giving medical advice.",
+        "Give a kind carer pause reminder.",
+        "Help turn today into a simple morning and afternoon plan."
+      ],
+      "badges": [
+        {
+          "id": "dementia-care-day",
+          "title": "Care day",
+          "description": "Small checks that keep the day steady."
+        },
+        {
+          "id": "dementia-safety",
+          "title": "Evening settled",
+          "description": "Safety checks done gently."
+        },
+        {
+          "id": "dementia-carer-pause",
+          "title": "Carer pause taken",
+          "description": "Supporters need rest too."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "guardian",
+          "reason": "Trusted family or carer for check-ins."
+        },
+        {
+          "roleHint": "cheerleader",
+          "reason": "Warm company without pressure."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "student-success",
+      "title": "Student Success",
+      "kind": "content",
+      "category": "education",
+      "version": "1.2.0",
+      "productId": "ready.pack.student_success",
+      "summary": "Assignments, lectures, revision, exams and a gentle budget glance — without shame around deadlines.",
+      "healthDisclaimer": null,
+      "features": [
+        "Assignment tracker",
+        "Lecture prep",
+        "Revision blocks",
+        "Exam day checklist",
+        "Weekly budget",
+        "Weekly reset",
+        "Overwhelm timeout",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "what-would-help",
+          "title": "What would help today?",
+          "type": "list",
+          "notes": "Pick one. Missing a deadline does not mean you failed — edit and restart.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Break one assignment into steps",
+            "A short revision block",
+            "Prep for class",
+            "Admin / form catch-up",
+            "Rest — also valid"
+          ]
+        },
+        {
+          "id": "assignment-tracker",
+          "title": "Assignment due soon",
+          "type": "task",
+          "notes": "Break the work into smaller steps on this card. Edit the due date.",
+          "speakingReminderText": null,
+          "dueInDays": 7,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "assignment-steps",
+          "title": "Assignment tiny steps",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Open the brief",
+            "Write one messy paragraph / outline",
+            "Find one source",
+            "Ask for help if stuck",
+            "Submit when ready"
+          ]
+        },
+        {
+          "id": "lecture-prep",
+          "title": "Lecture / class prep",
+          "type": "reminder",
+          "notes": "Bag, charger, reading glance. Skip what you do not need.",
+          "speakingReminderText": "Reminder to prep for class when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "lecture-checklist",
+          "title": "Class bag checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Notebook / laptop",
+            "Charger",
+            "Student ID",
+            "Water / snack",
+            "Reading open (optional)"
+          ]
+        },
+        {
+          "id": "revision-block",
+          "title": "Revision block",
+          "type": "reminder",
+          "notes": "Short session with a clear topic. Start tiny.",
+          "speakingReminderText": "Revision time when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "revision-plan",
+          "title": "Revision topic list",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Topic 1",
+            "Topic 2",
+            "Practice question",
+            "Break"
+          ]
+        },
+        {
+          "id": "exam-countdown",
+          "title": "Exam day checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 3,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Confirm time and room",
+            "Pack ID and stationery",
+            "Plan travel",
+            "Rest and water",
+            "Phone on silent / left outside if required"
+          ]
+        },
+        {
+          "id": "budget",
+          "title": "Weekly budget check",
+          "type": "reminder",
+          "notes": "Glance at spending and upcoming costs. No judgement.",
+          "speakingReminderText": "A soft weekly budget glance.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": {
+            "frequency": "weekly"
+          },
+          "listItems": []
+        },
+        {
+          "id": "weekly-reset",
+          "title": "Sunday reset (or any day)",
+          "type": "list",
+          "notes": "One calm look at the week ahead.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "weekly"
+          },
+          "listItems": [
+            "Note deadlines this week",
+            "Note any classes to prep",
+            "Plan one revision slot (optional)",
+            "Rest / social time"
+          ]
+        },
+        {
+          "id": "overwhelm-timeout",
+          "title": "Timeout when overwhelmed",
+          "type": "reminder",
+          "notes": "Permission to pause. Come back to one tiny step later.",
+          "speakingReminderText": "Timeout. It is okay to pause your studies for a bit.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "needs_attention",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional study supplies shop",
+          "type": "list",
+          "notes": "Browse partner suppliers (Amazon, Argos, John Lewis). Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Stationery / planner",
+            "Headphones",
+            "Desk lamp",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me turn one assignment into three tiny steps.",
+        "Suggest a calm exam-day checklist.",
+        "Help me plan a short revision block without pressure."
+      ],
+      "badges": [
+        {
+          "id": "student-started",
+          "title": "Started studying",
+          "description": "Showing up for the work."
+        },
+        {
+          "id": "student-tiny-step",
+          "title": "Tiny step done",
+          "description": "Small progress counts."
+        },
+        {
+          "id": "student-reset",
+          "title": "Week glanced",
+          "description": "You looked ahead kindly."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "cheerleader",
+          "reason": "Encouragement around deadlines without nagging."
+        },
+        {
+          "roleHint": "guardian",
+          "reason": "Someone who can check in on exam day."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "shift-worker",
+      "title": "Shift Worker",
+      "kind": "content",
+      "category": "work",
+      "version": "1.2.0",
+      "productId": "ready.pack.shift_worker",
+      "summary": "Shift notes, sleep protection, meals, commute and recovery — for awkward patterns without guilt.",
+      "healthDisclaimer": null,
+      "features": [
+        "Shift details",
+        "Sleep protection",
+        "Meal prep",
+        "Commute leave",
+        "Post-shift reset",
+        "Roster week glance",
+        "Life admin catch-up",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "shift-note",
+          "title": "Next shift details",
+          "type": "note",
+          "notes": "Write start time, end time, location, uniform, and anything you need to bring.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "roster-week",
+          "title": "This week's roster glance",
+          "type": "list",
+          "notes": "Tick shifts you have confirmed. Edit freely.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Shift 1 noted",
+            "Shift 2 noted",
+            "Days off protected",
+            "Swap / cover if needed"
+          ]
+        },
+        {
+          "id": "sleep-protect",
+          "title": "Protect sleep window",
+          "type": "reminder",
+          "notes": "Dim lights, silence notifications, rest when you can. Not medical sleep advice.",
+          "speakingReminderText": "Sleep window reminder when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "sleep-checklist",
+          "title": "Sleep protection checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Tell household the sleep window",
+            "Phone on Do Not Disturb",
+            "Blackout / eye mask if useful",
+            "Cool / quiet space if possible"
+          ]
+        },
+        {
+          "id": "shift-meal",
+          "title": "Shift meal prep",
+          "type": "reminder",
+          "notes": "Pack food and water for the shift. Keep it simple.",
+          "speakingReminderText": "Meal prep reminder for your shift.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "meal-bag",
+          "title": "Shift bag checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Food / snacks",
+            "Water / drink",
+            "Uniform / ID / keys",
+            "Phone charger",
+            "Anything site-specific"
+          ]
+        },
+        {
+          "id": "commute",
+          "title": "Leave for shift",
+          "type": "reminder",
+          "notes": "Edit the leave time to match your commute.",
+          "speakingReminderText": "Time to leave for your shift when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "post-shift-reset",
+          "title": "Post-shift reset",
+          "type": "list",
+          "notes": "Come down gently after a long shift.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Change out of work clothes",
+            "Eat or drink something",
+            "Short wind-down",
+            "Protect the next sleep window"
+          ]
+        },
+        {
+          "id": "life-admin",
+          "title": "Life admin on a day off",
+          "type": "list",
+          "notes": "One or two items only — rest still counts.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Laundry / dishes (optional)",
+            "One bill or message",
+            "Food for next shift",
+            "Rest without guilt"
+          ]
+        },
+        {
+          "id": "handover-note",
+          "title": "Handover / notes to self",
+          "type": "note",
+          "notes": "Anything to remember for the next shift or for covering staff.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional sleep and shift bag shop",
+          "type": "list",
+          "notes": "Browse partner suppliers for eye masks, meal prep and earplugs. Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Eye mask / blackout help",
+            "Meal prep containers",
+            "Earplugs",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me plan rest around an awkward shift pattern.",
+        "Suggest a simple shift bag checklist.",
+        "Help me protect a sleep window without guilt."
+      ],
+      "badges": [
+        {
+          "id": "shift-survived",
+          "title": "Shift done",
+          "description": "You got through the roster day."
+        },
+        {
+          "id": "shift-sleep",
+          "title": "Sleep protected",
+          "description": "You guarded rest."
+        },
+        {
+          "id": "shift-reset",
+          "title": "Came down gently",
+          "description": "Post-shift care counts."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "cheerleader",
+          "reason": "Quiet support around night shifts."
+        },
+        {
+          "roleHint": "guardian",
+          "reason": "Someone who can protect your sleep window at home."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "working-parent",
+      "title": "Working Parent",
+      "kind": "content",
+      "category": "family",
+      "version": "1.2.0",
+      "productId": "ready.pack.working_parent",
+      "summary": "School run, clubs, lunches, shopping and handovers — so the mental load is not only in your head.",
+      "healthDisclaimer": null,
+      "features": [
+        "School run",
+        "Clubs and pickup",
+        "Lunches",
+        "Shopping",
+        "Week glance",
+        "Handover notes",
+        "Parent reset",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "school-run",
+          "title": "School run checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Bags packed",
+            "Water bottles",
+            "Keys and phone",
+            "Leave on time",
+            "Anything special today noted"
+          ]
+        },
+        {
+          "id": "morning-top-3",
+          "title": "Morning top 3",
+          "type": "list",
+          "notes": "Three things only so the morning stays kind.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Priority 1",
+            "Priority 2",
+            "Priority 3"
+          ]
+        },
+        {
+          "id": "clubs",
+          "title": "After-school club",
+          "type": "reminder",
+          "notes": "Kit, pickup time, and who is collecting.",
+          "speakingReminderText": "Club reminder for today.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "pickup-handover",
+          "title": "Pickup / handover notes",
+          "type": "note",
+          "notes": "Who is collecting, where, and any change of plan.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "lunches",
+          "title": "Pack lunches",
+          "type": "reminder",
+          "notes": "Edit or skip on packed-lunch days that do not apply.",
+          "speakingReminderText": "Lunch packing reminder.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "lunch-list",
+          "title": "Lunch box ideas",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Main",
+            "Fruit / veg",
+            "Snack",
+            "Drink"
+          ]
+        },
+        {
+          "id": "shopping",
+          "title": "Family shopping list",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Milk",
+            "Fruit",
+            "Bread",
+            "Snacks",
+            "School / club extras"
+          ]
+        },
+        {
+          "id": "week-glance",
+          "title": "Family week glance",
+          "type": "list",
+          "notes": "One calm look at the week.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "weekly"
+          },
+          "listItems": [
+            "Clubs / fixtures noted",
+            "Work late days noted",
+            "Who covers pickup",
+            "One rest / family moment"
+          ]
+        },
+        {
+          "id": "forms-admin",
+          "title": "School / club forms",
+          "type": "task",
+          "notes": "Permission slips, payments, kit lists — edit as needed.",
+          "speakingReminderText": null,
+          "dueInDays": 5,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "parent-reset",
+          "title": "Parent reset",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Drink water",
+            "Sit for 5 minutes",
+            "Ask for help if needed",
+            "Drop one non-essential"
+          ]
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional family supplies shop",
+          "type": "list",
+          "notes": "Browse partner suppliers for lunch boxes, bottles and labels. Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Lunch boxes",
+            "Water bottles",
+            "Name labels",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me plan tomorrow morning with fewer decisions.",
+        "Suggest a calm school-run checklist.",
+        "Help me write a clear pickup handover note."
+      ],
+      "badges": [
+        {
+          "id": "parent-morning",
+          "title": "Morning managed",
+          "description": "You got the morning moving."
+        },
+        {
+          "id": "parent-week",
+          "title": "Week glanced",
+          "description": "You looked ahead."
+        },
+        {
+          "id": "parent-reset",
+          "title": "Reset taken",
+          "description": "You claimed a pause."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "guardian",
+          "reason": "Someone who can cover pickup if needed."
+        },
+        {
+          "roleHint": "cheerleader",
+          "reason": "Appreciation for the invisible load."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "university-starter",
+      "title": "University Starter",
+      "kind": "content",
+      "category": "education",
+      "version": "1.2.0",
+      "productId": "ready.pack.university_starter",
+      "summary": "Enrolment, finance, laundry, halls life and coursework — settling in without overwhelm.",
+      "healthDisclaimer": null,
+      "features": [
+        "Enrolment",
+        "Finance",
+        "Laundry",
+        "Coursework",
+        "Halls / flat life",
+        "Support contacts",
+        "First-week plan",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "enrolment",
+          "title": "Enrolment / freshers checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 7,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Complete enrolment steps",
+            "Collect student ID",
+            "Join key platforms (email, VLE)",
+            "Note support contacts",
+            "Module registration checked"
+          ]
+        },
+        {
+          "id": "first-week",
+          "title": "First-week calm plan",
+          "type": "list",
+          "notes": "Do what you can. Rest counts.",
+          "speakingReminderText": null,
+          "dueInDays": 5,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Find campus landmarks",
+            "Attend one welcome session (optional)",
+            "Meet flat / corridor people (optional)",
+            "Locate library / cafe",
+            "Protect one rest evening"
+          ]
+        },
+        {
+          "id": "finance",
+          "title": "Student finance check",
+          "type": "reminder",
+          "notes": "Loan, bursary, rent, and weekly spending glance. Not financial advice.",
+          "speakingReminderText": "A soft nudge to glance at student finance.",
+          "dueInDays": 3,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "budget-list",
+          "title": "Money glance list",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Rent / halls payment noted",
+            "Food budget idea",
+            "Transport / books buffer",
+            "Emergency contact for money questions"
+          ]
+        },
+        {
+          "id": "laundry",
+          "title": "Laundry day",
+          "type": "reminder",
+          "notes": "Detergent, coins or card, and drying space.",
+          "speakingReminderText": "Laundry reminder when it suits you.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": {
+            "frequency": "weekly"
+          },
+          "listItems": []
+        },
+        {
+          "id": "halls-life",
+          "title": "Halls / flat settling checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 4,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Keys / fob / access",
+            "Bedding / towels",
+            "Basic kitchen kit",
+            "Quiet hours noted",
+            "Fire / safety info found"
+          ]
+        },
+        {
+          "id": "coursework",
+          "title": "Coursework planning",
+          "type": "task",
+          "notes": "List modules and next deadlines. Start tiny.",
+          "speakingReminderText": null,
+          "dueInDays": 5,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "module-list",
+          "title": "Modules and deadlines",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Module 1 — next deadline noted",
+            "Module 2 — next deadline noted",
+            "Reading list opened once",
+            "Office hours / tutor contact saved"
+          ]
+        },
+        {
+          "id": "support-contacts",
+          "title": "Support contacts",
+          "type": "list",
+          "notes": "University support is often free — organisational links only.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Student services / wellbeing",
+            "Disability / accessibility support if relevant",
+            "Personal tutor / advisor",
+            "Trusted person at home"
+          ]
+        },
+        {
+          "id": "homesickness-note",
+          "title": "Homesick or lonely? Soft plan",
+          "type": "list",
+          "notes": "Normal feelings. Seek university wellbeing if you need more support.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Message someone trusted",
+            "One small outing or society glance",
+            "Rest without guilt",
+            "Know where wellbeing support is"
+          ]
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional halls essentials shop",
+          "type": "list",
+          "notes": "Browse partner suppliers for bedding, laundry and desk kit. Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Bedding",
+            "Laundry bag",
+            "Kettle / desk lamp",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me settle my first university week without overwhelm.",
+        "Suggest a calm enrolment checklist.",
+        "Help me plan laundry and food for halls life simply."
+      ],
+      "badges": [
+        {
+          "id": "uni-settled",
+          "title": "Settling in",
+          "description": "You tackled the admin."
+        },
+        {
+          "id": "uni-first-week",
+          "title": "First week started",
+          "description": "Showing up counts."
+        },
+        {
+          "id": "uni-support",
+          "title": "Support noted",
+          "description": "You know where help is."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "cheerleader",
+          "reason": "Home support while you settle."
+        },
+        {
+          "roleHint": "guardian",
+          "reason": "Someone for practical questions in week one."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "new-baby",
+      "title": "New Baby",
+      "kind": "content",
+      "category": "family",
+      "version": "1.2.0",
+      "productId": "ready.pack.new_baby",
+      "summary": "Feeds, nappies, sleep notes and appointment organisation for early days — organisational support only.",
+      "healthDisclaimer": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+      "features": [
+        "Feed reminder / log",
+        "Nappies and supplies",
+        "Rest when baby rests",
+        "Appointments",
+        "Visitor boundaries",
+        "Parent reset",
+        "Bag checklist",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "feed-log",
+          "title": "Feed reminder / log",
+          "type": "reminder",
+          "notes": "Organisational support only — follow your midwife or health visitor guidance. Not feeding medical advice.",
+          "speakingReminderText": "Feed check-in reminder.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "nappies",
+          "title": "Nappy and supplies check",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Nappies stocked",
+            "Wipes",
+            "Change bag ready",
+            "Spare outfit"
+          ]
+        },
+        {
+          "id": "sleep-window",
+          "title": "Rest when baby rests",
+          "type": "reminder",
+          "notes": "A permission slip to rest, not a schedule to enforce.",
+          "speakingReminderText": "If you can, rest while baby rests.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "appointments",
+          "title": "Baby appointment",
+          "type": "appointment",
+          "notes": "Clinic, health visitor, or GP — edit details. Follow professional advice.",
+          "speakingReminderText": null,
+          "dueInDays": 7,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "appointment-prep",
+          "title": "Appointment prep",
+          "type": "list",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": null,
+          "dueInDays": 5,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Confirm time and place",
+            "Questions written down",
+            "Red book / notes if used",
+            "Travel / parking plan"
+          ]
+        },
+        {
+          "id": "visitor-boundaries",
+          "title": "Visitor boundaries",
+          "type": "list",
+          "notes": "Protect rest. Edit freely.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Visits are optional",
+            "Short visits preferred",
+            "Hands washed / illness check",
+            "Someone else can host if needed"
+          ]
+        },
+        {
+          "id": "parent-reset",
+          "title": "Parent reset",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Drink water",
+            "Eat something",
+            "Sit down for 5 minutes",
+            "Ask for help if needed"
+          ]
+        },
+        {
+          "id": "bag-checklist",
+          "title": "Going-out bag checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Nappies and wipes",
+            "Spare clothes",
+            "Feeds / bottles as relevant",
+            "Keys / phone / wallet",
+            "Muslin / comfort item"
+          ]
+        },
+        {
+          "id": "night-notes",
+          "title": "Night notes",
+          "type": "note",
+          "notes": "Optional log for your own use or to share with a health professional. Not diagnostic.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "support-ask",
+          "title": "Ask for help today",
+          "type": "reminder",
+          "notes": "Meals, laundry, holding baby, or a short rest — asking is allowed.",
+          "speakingReminderText": "It is okay to ask for help today.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional newborn supplies shop",
+          "type": "list",
+          "notes": "Browse partner suppliers for nappies, muslins and changing bags. Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required. Organisational support only — not medical advice.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Nappies / wipes",
+            "Muslins",
+            "Changing bag",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me organise one calm hour with a newborn.",
+        "Suggest a going-out bag checklist.",
+        "Help me set kind visitor boundaries without guilt.",
+        "Remind me this is organisational support, not medical advice."
+      ],
+      "badges": [
+        {
+          "id": "new-baby-day",
+          "title": "One day at a time",
+          "description": "You cared for today."
+        },
+        {
+          "id": "new-baby-rest",
+          "title": "Rest claimed",
+          "description": "You took a pause when you could."
+        },
+        {
+          "id": "new-baby-help",
+          "title": "Help asked",
+          "description": "Asking counts as strength."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "guardian",
+          "reason": "Someone who can bring food or sit with baby."
+        },
+        {
+          "roleHint": "cheerleader",
+          "reason": "Warm check-ins without pressure to host."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "menopause-support",
+      "title": "Menopause Support",
+      "kind": "content",
+      "category": "health",
+      "version": "1.2.0",
+      "productId": "ready.pack.menopause_support",
+      "summary": "Medication organisation, hydration and a gentle symptom journal — organisational support only, not medical advice.",
+      "healthDisclaimer": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+      "features": [
+        "Medication / HRT organisation",
+        "Hydration",
+        "Symptom journal",
+        "Appointment questions",
+        "Sleep wind-down",
+        "Energy check",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "medication",
+          "title": "Medication / HRT organisation",
+          "type": "reminder",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": "Medication organisation reminder.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "medication-supply",
+          "title": "Supply / repeat check",
+          "type": "list",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "weekly"
+          },
+          "listItems": [
+            "Enough supply for now",
+            "Repeat arranged if needed",
+            "Stored in usual place"
+          ]
+        },
+        {
+          "id": "hydration",
+          "title": "Hydration nudge",
+          "type": "reminder",
+          "notes": null,
+          "speakingReminderText": "Have some water when you can.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "symptom-journal",
+          "title": "Symptom journal note",
+          "type": "note",
+          "notes": "Record what you notice for your own appointments. Not a diagnosis tool. Do not change medication based on this note — ask your clinician.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "symptom-tracker-list",
+          "title": "Things to mention later (optional)",
+          "type": "list",
+          "notes": "Tick topics to raise with a clinician. Organisational only.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Sleep changes",
+            "Mood / energy changes",
+            "Hot flushes / temperature",
+            "Brain fog / concentration",
+            "Other (edit me)"
+          ]
+        },
+        {
+          "id": "appointment-questions",
+          "title": "Clinician appointment questions",
+          "type": "list",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": null,
+          "dueInDays": 7,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Write top 3 questions",
+            "Bring symptom notes",
+            "Confirm appointment time",
+            "Ask about next steps (with clinician)"
+          ]
+        },
+        {
+          "id": "energy-check",
+          "title": "Energy check today",
+          "type": "note",
+          "notes": "Low / medium / okay — adjust plans kindly. Not a medical assessment.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "sleep-wind-down",
+          "title": "Sleep wind-down",
+          "type": "routine",
+          "notes": "Comfort routines only. Seek clinical advice for ongoing sleep problems.",
+          "speakingReminderText": "Wind-down when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Dim lights if you can",
+            "Cooler room if helpful",
+            "Phone face-down",
+            "Quiet wind-down"
+          ]
+        },
+        {
+          "id": "kind-day-plan",
+          "title": "Kind day plan",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "One must-do (optional)",
+            "One nice-to-do",
+            "One rest / pause"
+          ]
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional comfort extras shop",
+          "type": "list",
+          "notes": "Browse partner suppliers for cooling towels, fans and journals. Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required. Organisational support only — not medical advice or HRT.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Cooling towel / fan",
+            "Water bottle",
+            "Journal",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me prepare questions for my clinician appointment.",
+        "Suggest a kind day plan for low-energy days — no medical advice.",
+        "Help me organise symptom notes for an appointment without diagnosing."
+      ],
+      "badges": [
+        {
+          "id": "meno-tracked",
+          "title": "Noted for you",
+          "description": "You kept a gentle record."
+        },
+        {
+          "id": "meno-appointment",
+          "title": "Questions ready",
+          "description": "You prepared for the conversation."
+        },
+        {
+          "id": "meno-kind-day",
+          "title": "Kind day",
+          "description": "You planned with care."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "cheerleader",
+          "reason": "Supportive check-ins without minimising."
+        },
+        {
+          "roleHint": "guardian",
+          "reason": "Someone who can help with appointments if asked."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "weight-loss-wellness",
+      "title": "Weight Loss & Wellness",
+      "kind": "content",
+      "category": "wellbeing",
+      "version": "1.2.0",
+      "productId": "ready.pack.weight_loss_wellness",
+      "summary": "Meals, movement, water and habits — supportive organisation, not dieting pressure or medical advice.",
+      "healthDisclaimer": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+      "features": [
+        "Meal ideas",
+        "Gentle movement",
+        "Water habit",
+        "One kind habit",
+        "Shopping list",
+        "Energy-based plan",
+        "Non-scale wins",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "kind-framing",
+          "title": "Kind framing for today",
+          "type": "note",
+          "notes": "This pack is organisational support only. It does not prescribe diets, diagnose conditions, or change medication. Follow clinician advice for health conditions.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "meals",
+          "title": "Plan today's meals",
+          "type": "list",
+          "notes": "Edit freely. No perfect plate required.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Breakfast idea",
+            "Lunch idea",
+            "Evening meal",
+            "Snack if useful"
+          ]
+        },
+        {
+          "id": "movement",
+          "title": "Gentle movement",
+          "type": "reminder",
+          "notes": "Walk, stretch, or whatever feels doable today. Stop if anything feels wrong and seek advice if needed.",
+          "speakingReminderText": "A soft nudge for gentle movement.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "movement-choices",
+          "title": "Movement choices",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Short walk",
+            "Stretch",
+            "Dance / move at home",
+            "Rest day — also valid"
+          ]
+        },
+        {
+          "id": "water",
+          "title": "Water habit",
+          "type": "reminder",
+          "notes": null,
+          "speakingReminderText": "Water reminder.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "habit",
+          "title": "One kind habit",
+          "type": "chore",
+          "notes": "One small habit only — edit to suit you.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "shopping",
+          "title": "Simple shopping list",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Fruit / veg you like",
+            "Protein option you like",
+            "Easy meal base",
+            "Hydration"
+          ]
+        },
+        {
+          "id": "energy-plan",
+          "title": "Energy-based day plan",
+          "type": "list",
+          "notes": "Match plans to energy. Not a medical assessment.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Low energy option",
+            "Medium energy option",
+            "If I have more energy"
+          ]
+        },
+        {
+          "id": "non-scale-wins",
+          "title": "Non-scale wins note",
+          "type": "note",
+          "notes": "Sleep, mood, strength, consistency, kindness — whatever matters to you. No guilt language.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "clinician-note",
+          "title": "Questions for a clinician (optional)",
+          "type": "list",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Write any health questions",
+            "Do not change medication yourself",
+            "Book / attend appointment if needed"
+          ]
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional wellness kit shop",
+          "type": "list",
+          "notes": "Browse partner suppliers for water bottles, mats and bands. Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required. Organisational support only — not diet or medical advice.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Water bottle",
+            "Yoga mat",
+            "Resistance bands",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Suggest one kind wellness step for a low-energy day.",
+        "Help me plan simple meals without diet shame.",
+        "Remind me this is organisational support, not medical or diet advice."
+      ],
+      "badges": [
+        {
+          "id": "wellness-kind",
+          "title": "Kind consistency",
+          "description": "You chose a supportive step."
+        },
+        {
+          "id": "wellness-moved",
+          "title": "Moved gently",
+          "description": "Movement at your pace."
+        },
+        {
+          "id": "wellness-hydrated",
+          "title": "Water counted",
+          "description": "A small care habit."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "cheerleader",
+          "reason": "Non-judgemental encouragement."
+        },
+        {
+          "roleHint": "guardian",
+          "reason": "Someone who supports habits without policing food."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "ibs-management",
+      "title": "IBS Management",
+      "kind": "content",
+      "category": "health",
+      "version": "1.2.0",
+      "productId": "ready.pack.ibs_management",
+      "summary": "Medication organisation, food diary and trigger notes for your own records — organisational support only.",
+      "healthDisclaimer": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+      "features": [
+        "Medication organisation",
+        "Food diary",
+        "Trigger log",
+        "Appointment prep",
+        "Shopping for safe-ish staples",
+        "Flare-day plan",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "medication",
+          "title": "Medication organisation",
+          "type": "reminder",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": "Medication organisation reminder.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "food-diary",
+          "title": "Food diary note",
+          "type": "note",
+          "notes": "What you ate and how you felt — for your own tracking and clinician visits. Not diagnostic. Do not change prescribed medication based on this note.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "triggers",
+          "title": "Possible trigger log",
+          "type": "list",
+          "notes": "Not diagnostic. Share with a clinician if useful.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Note a possible trigger",
+            "Note what helped",
+            "Note timing (optional)"
+          ]
+        },
+        {
+          "id": "flare-day",
+          "title": "Flare-day comfort plan",
+          "type": "list",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "needs_attention",
+          "repeatRule": null,
+          "listItems": [
+            "Reduce non-essential plans",
+            "Have water nearby",
+            "Use usual comfort foods if advised for you",
+            "Rest when needed",
+            "Contact clinician / pharmacy if concerned (as appropriate)"
+          ]
+        },
+        {
+          "id": "appointment-prep",
+          "title": "GP / clinic appointment prep",
+          "type": "list",
+          "notes": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+          "speakingReminderText": null,
+          "dueInDays": 5,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Bring food / symptom notes",
+            "Write top questions",
+            "List current medication as prescribed",
+            "Confirm appointment time"
+          ]
+        },
+        {
+          "id": "staples-shop",
+          "title": "Staples shopping list",
+          "type": "list",
+          "notes": "Edit for foods that usually suit you. Not a prescribed diet.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Usual safe breakfast option",
+            "Easy lunch option",
+            "Evening meal basics",
+            "Hydration"
+          ]
+        },
+        {
+          "id": "hydration",
+          "title": "Hydration nudge",
+          "type": "reminder",
+          "notes": null,
+          "speakingReminderText": "A quiet water reminder.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": []
+        },
+        {
+          "id": "week-review",
+          "title": "Weekly pattern note",
+          "type": "note",
+          "notes": "Optional weekly glance for your own records before appointments. Not a diagnosis.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional comfort and tracking shop",
+          "type": "list",
+          "notes": "Browse partner suppliers for heat pads, diaries and bottles. Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required. Organisational support only — not medical advice.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Hot water bottle / heat pad",
+            "Food diary",
+            "Water bottle",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me organise notes before a GP appointment.",
+        "Suggest a flare-day comfort checklist without medical advice.",
+        "Help me turn food notes into clear questions for a clinician."
+      ],
+      "badges": [
+        {
+          "id": "ibs-noted",
+          "title": "Noted calmly",
+          "description": "You kept a practical record."
+        },
+        {
+          "id": "ibs-prep",
+          "title": "Appointment ready",
+          "description": "You gathered what you need."
+        },
+        {
+          "id": "ibs-flare-plan",
+          "title": "Flare plan ready",
+          "description": "You prepared a kinder day plan."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "guardian",
+          "reason": "Someone who can help with appointments."
+        },
+        {
+          "roleHint": "cheerleader",
+          "reason": "Support without food policing."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "anxiety-support",
+      "title": "Anxiety Support",
+      "kind": "content",
+      "category": "wellbeing",
+      "version": "1.2.0",
+      "productId": "ready.pack.anxiety_support",
+      "summary": "Breathing, grounding and journal prompts — supportive organisation, not therapy or medical advice.",
+      "healthDisclaimer": "Organisational support only. This pack does not diagnose, prescribe, or change medication. Follow advice from your clinician.",
+      "features": [
+        "Breathing pause",
+        "Grounding checklist",
+        "Worry dump journal",
+        "Overwhelm timeout",
+        "Tiny next step",
+        "Support contacts",
+        "Bedtime wind-down",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "what-would-help",
+          "title": "What would help right now?",
+          "type": "list",
+          "notes": "Tick one. Seek professional support if you need it. This pack is not therapy.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Breathing pause",
+            "Grounding checklist",
+            "Write it down",
+            "A short timeout",
+            "Message someone trusted",
+            "Not sure — rest is okay"
+          ]
+        },
+        {
+          "id": "breathing",
+          "title": "Breathing pause",
+          "type": "reminder",
+          "notes": "Slow breaths at your pace. Seek professional support if you need it. Not medical advice.",
+          "speakingReminderText": "A quiet moment for a few slow breaths.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "grounding",
+          "title": "Grounding checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "5 things you can see",
+            "4 things you can touch",
+            "3 things you can hear",
+            "2 things you can smell",
+            "1 thing you can taste"
+          ]
+        },
+        {
+          "id": "journal",
+          "title": "Worry dump journal",
+          "type": "note",
+          "notes": "Write it down so it does not have to stay only in your head.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "overwhelm-timeout",
+          "title": "Timeout when overwhelmed",
+          "type": "reminder",
+          "notes": "Permission to pause. If you feel unsafe, seek urgent help through local emergency services or Samaritans (116 123 in the UK).",
+          "speakingReminderText": "Timeout. It is okay to pause. You can come back later.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "needs_attention",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "tiny-next-step",
+          "title": "One tiny next step",
+          "type": "task",
+          "notes": "Make it small enough to start. Edit freely.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "support-contacts",
+          "title": "Support contacts checklist",
+          "type": "list",
+          "notes": "Organisational only — not a crisis service inside the app.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Trusted person I can message",
+            "GP / clinician contact if relevant",
+            "Samaritans / local helpline if needed"
+          ]
+        },
+        {
+          "id": "body-scan-soft",
+          "title": "Soft body check-in",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Unclench jaw if tight",
+            "Drop shoulders",
+            "Feel feet on the floor",
+            "Drink water"
+          ]
+        },
+        {
+          "id": "evening-wind-down",
+          "title": "Evening wind-down",
+          "type": "routine",
+          "notes": "Comfort only. Ongoing anxiety may need professional support.",
+          "speakingReminderText": "Evening wind-down when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "daily"
+          },
+          "listItems": [
+            "Dim stimulation",
+            "Short worry dump (optional)",
+            "Breathing or quiet time",
+            "Rest"
+          ]
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional calm comfort shop",
+          "type": "list",
+          "notes": "Browse partner suppliers for journals, earplugs and calm extras. Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required. Organisational support only — not therapy or medical advice.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Journal",
+            "Earplugs / fidget",
+            "Weighted blanket (optional)",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Offer a calm grounding script without pressure.",
+        "Help me choose one tiny next step when I feel overwhelmed — no diagnosis.",
+        "Suggest a kind timeout plan and remind me this is not a substitute for professional support."
+      ],
+      "badges": [
+        {
+          "id": "anxiety-paused",
+          "title": "You paused",
+          "description": "A soft reset counts."
+        },
+        {
+          "id": "anxiety-grounded",
+          "title": "Grounded for a moment",
+          "description": "You used a grounding step."
+        },
+        {
+          "id": "anxiety-tiny-step",
+          "title": "Tiny step",
+          "description": "Small starts matter."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "cheerleader",
+          "reason": "A calm voice when things feel loud."
+        },
+        {
+          "roleHint": "guardian",
+          "reason": "Someone who can sit with you without fixing everything."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "wedding-planner",
+      "title": "Wedding Planner",
+      "kind": "content",
+      "category": "events",
+      "version": "1.2.0",
+      "productId": "ready.pack.wedding_planner",
+      "summary": "Budget, guests, suppliers, timeline and day-of checklists — calm progress without panic.",
+      "healthDisclaimer": null,
+      "features": [
+        "Budget",
+        "Guests",
+        "Suppliers",
+        "Countdown",
+        "Timeline",
+        "Day-of checklist",
+        "Vendor contacts",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "what-next",
+          "title": "What needs a decision this week?",
+          "type": "list",
+          "notes": "One or two decisions only. Perfection is optional.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Budget item",
+            "Guest / RSVP item",
+            "Supplier item",
+            "Nothing urgent — rest is fine"
+          ]
+        },
+        {
+          "id": "budget",
+          "title": "Wedding budget tracker",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Venue",
+            "Catering",
+            "Attire",
+            "Photography",
+            "Flowers / décor",
+            "Entertainment",
+            "Contingency"
+          ]
+        },
+        {
+          "id": "guests",
+          "title": "Guest list progress",
+          "type": "task",
+          "notes": "Invite sent, RSVP, dietary notes. Edit as needed.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "guest-checklist",
+          "title": "Guest admin checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Draft guest list",
+            "Send invites",
+            "Track RSVPs",
+            "Note dietary / access needs",
+            "Final headcount"
+          ]
+        },
+        {
+          "id": "suppliers",
+          "title": "Supplier confirmations",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 30,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Confirm venue deposit",
+            "Confirm photographer",
+            "Confirm florist / décor",
+            "Confirm entertainment",
+            "Confirm catering / cake"
+          ]
+        },
+        {
+          "id": "vendor-contacts",
+          "title": "Vendor contacts note",
+          "type": "note",
+          "notes": "Names, phone numbers, and booking references in one place.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "timeline",
+          "title": "Planning timeline",
+          "type": "list",
+          "notes": "Rough milestones — edit to your date.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Book venue",
+            "Book key suppliers",
+            "Send invites",
+            "Finalise numbers",
+            "Day-of plan"
+          ]
+        },
+        {
+          "id": "countdown",
+          "title": "Wedding countdown check-in",
+          "type": "reminder",
+          "notes": "One weekly glance at what still needs a decision.",
+          "speakingReminderText": "Wedding planning check-in when you are ready.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": {
+            "frequency": "weekly"
+          },
+          "listItems": []
+        },
+        {
+          "id": "day-of",
+          "title": "Day-of checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 1,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Rings / documents",
+            "Outfits and shoes",
+            "Emergency kit",
+            "Vendor timeline shared",
+            "Someone holding the plan",
+            "Eat and drink something"
+          ]
+        },
+        {
+          "id": "self-care",
+          "title": "Planning pause",
+          "type": "reminder",
+          "notes": "You can pause planning. Joy still matters.",
+          "speakingReminderText": "A soft reminder to pause wedding planning if you need a break.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional cards and favours shop",
+          "type": "list",
+          "notes": "Browse partner shops (Moonpig, Notonthehighstreet, Amazon, Etsy). Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Cards / thank-yous",
+            "Favours",
+            "Guest book / decor",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me prioritise the next wedding decision calmly.",
+        "Suggest a day-of checklist without overwhelm.",
+        "Help me turn the guest list into small admin steps."
+      ],
+      "badges": [
+        {
+          "id": "wedding-step",
+          "title": "One decision down",
+          "description": "Progress without panic."
+        },
+        {
+          "id": "wedding-rsvp",
+          "title": "Guest progress",
+          "description": "Admin moved forward."
+        },
+        {
+          "id": "wedding-pause",
+          "title": "Pause taken",
+          "description": "Rest is part of planning."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "cheerleader",
+          "reason": "Someone to share the load of planning."
+        },
+        {
+          "roleHint": "guardian",
+          "reason": "A day-of person who can hold the plan."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "holiday-planner",
+      "title": "Holiday Planner",
+      "kind": "content",
+      "category": "events",
+      "version": "1.2.0",
+      "productId": null,
+      "summary": "Passports, packing, transport, special assistance, lounges, meet & greet, stays, check-in and a calm return-home checklist.",
+      "healthDisclaimer": null,
+      "features": [
+        "Packing",
+        "Passports",
+        "Need transport?",
+        "Special assistance",
+        "Lounge access",
+        "Meet & greet",
+        "Speedy boarding / fast track",
+        "Airport parking links",
+        "Taxi options",
+        "Stay booking links",
+        "Medication packing",
+        "Travel reminders"
+      ],
+      "templates": [
+        {
+          "id": "passport-expiry",
+          "title": "Check passport expiry",
+          "type": "reminder",
+          "notes": "Confirm your passport is valid for your trip and any destination rules.",
+          "speakingReminderText": "Gentle reminder to check your passport expiry date.",
+          "dueInDays": 14,
+          "reminderInDays": 14,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "travel-insurance",
+          "title": "Confirm travel insurance",
+          "type": "reminder",
+          "notes": "Check cover dates, policy number, and emergency contact details.",
+          "speakingReminderText": "Remember to confirm your travel insurance.",
+          "dueInDays": 10,
+          "reminderInDays": 10,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "need-transport",
+          "title": "Need transport to the airport?",
+          "type": "list",
+          "notes": "Tick the option that fits this trip. Put your airport name in the title or notes (for example Heathrow or Manchester) to get local taxi and parking links on this card.",
+          "speakingReminderText": null,
+          "dueInDays": 7,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Taxi / private hire to the airport",
+            "Airport parking (drive and park)",
+            "Drop-off by family or friend",
+            "Train / coach / public transport",
+            "Not decided yet"
+          ]
+        },
+        {
+          "id": "airport-taxi",
+          "title": "Book taxi or private hire",
+          "type": "reminder",
+          "notes": "Add your airport or home area in the notes (e.g. Taxi to Gatwick). Open the taxi links below for local companies and maps.",
+          "speakingReminderText": "Reminder to book a taxi or private hire for the airport.",
+          "dueInDays": 5,
+          "reminderInDays": 5,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "airport-parking",
+          "title": "Pay or book airport parking",
+          "type": "reminder",
+          "notes": "Add your airport name here (Heathrow, Gatwick, Manchester, and so on). Use the parking links below for official and comparison sites. Confirm booking reference and entry instructions.",
+          "speakingReminderText": "Reminder about airport parking payment or booking.",
+          "dueInDays": 5,
+          "reminderInDays": 5,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "book-stay",
+          "title": "Book or confirm your stay",
+          "type": "reminder",
+          "notes": "Destination: (add place). Compare hotels and stays on Booking.com, Expedia or Hotels.com using the links below.",
+          "speakingReminderText": "Reminder to book or confirm where you are staying.",
+          "dueInDays": 12,
+          "reminderInDays": 12,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "airport-extras",
+          "title": "Airport extras for this trip?",
+          "type": "list",
+          "notes": "Tick what would make the journey easier. Put your airport name in the notes (for example Heathrow) to open official assistance and booking links on this card.",
+          "speakingReminderText": null,
+          "dueInDays": 8,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Special assistance",
+            "Lounge access",
+            "Meet & greet",
+            "Speedy boarding",
+            "Fast track security",
+            "None needed"
+          ]
+        },
+        {
+          "id": "special-assistance",
+          "title": "Arrange special assistance",
+          "type": "reminder",
+          "notes": "Add your airport name here. Use the official assistance links below, and also request help through your airline. Organisational support only — follow airport and airline guidance.",
+          "speakingReminderText": "Reminder to arrange special assistance if you need it.",
+          "dueInDays": 10,
+          "reminderInDays": 10,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "lounge-access",
+          "title": "Book lounge access",
+          "type": "reminder",
+          "notes": "Add your airport if you know it. Compare lounge options below. Check terminal and opening times before you book.",
+          "speakingReminderText": "Reminder about lounge access if you want a quieter wait.",
+          "dueInDays": 6,
+          "reminderInDays": 6,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "meet-and-greet",
+          "title": "Book meet & greet",
+          "type": "reminder",
+          "notes": "Useful if parking or finding the terminal feels stressful. Add your airport name, then use the booking links below.",
+          "speakingReminderText": "Reminder to book meet and greet if that would help.",
+          "dueInDays": 6,
+          "reminderInDays": 6,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "speedy-boarding",
+          "title": "Speedy boarding or fast track",
+          "type": "reminder",
+          "notes": "Check your airline first for speedy or priority boarding, then airport fast track if you still want it. Links below help you compare.",
+          "speakingReminderText": "Reminder to check speedy boarding or fast track options.",
+          "dueInDays": 4,
+          "reminderInDays": 4,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "packing-checklist",
+          "title": "Holiday packing checklist",
+          "type": "list",
+          "notes": "Tick items as you pack. Edit freely for your trip.",
+          "speakingReminderText": null,
+          "dueInDays": 3,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Passport and tickets",
+            "Phone charger and adapters",
+            "Clothes for the forecast",
+            "Toiletries",
+            "Sunglasses / hat",
+            "Entertainment for travel"
+          ]
+        },
+        {
+          "id": "medication-packing",
+          "title": "Pack medication for travel",
+          "type": "reminder",
+          "notes": "Organisational reminder only: pack enough of your usual medication and keep a list of what you take. This is not medical advice.",
+          "speakingReminderText": "Remember to pack your medication for the trip.",
+          "dueInDays": 2,
+          "reminderInDays": 2,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "currency",
+          "title": "Sort currency or travel card",
+          "type": "reminder",
+          "notes": "Cash, card, or travel wallet — whatever you prefer.",
+          "speakingReminderText": "Reminder to sort currency or your travel card.",
+          "dueInDays": 4,
+          "reminderInDays": 4,
+          "priority": null,
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "check-in",
+          "title": "Online check-in",
+          "type": "reminder",
+          "notes": "Open when check-in becomes available and save boarding passes.",
+          "speakingReminderText": "Reminder to complete online check-in.",
+          "dueInDays": 1,
+          "reminderInDays": 1,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "departure-time",
+          "title": "Leave for the airport",
+          "type": "reminder",
+          "notes": "Set your own departure time based on traffic and security queues.",
+          "speakingReminderText": "Time to leave for the airport when you are ready.",
+          "dueInDays": 0,
+          "reminderInDays": 0,
+          "priority": "needs_attention",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "return-home",
+          "title": "Return-home checklist",
+          "type": "list",
+          "notes": "A soft landing after travel.",
+          "speakingReminderText": null,
+          "dueInDays": 21,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Unpack bag",
+            "Start laundry",
+            "Restock fridge basics",
+            "Charge devices",
+            "Sort post"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Help me break holiday prep into small calm steps.",
+        "Suggest a packing list for a short city break.",
+        "Remind me what to do the night before travel without rushing me.",
+        "Help me choose between taxi and airport parking for this trip.",
+        "Help me decide whether lounge access or meet and greet would make travel calmer."
+      ],
+      "badges": [
+        {
+          "id": "holiday-packed",
+          "title": "Packed and ready",
+          "description": "You worked through holiday prep at your own pace."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "cheerleader",
+          "reason": "A friendly check-in the day before travel can reduce last-minute stress."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "moving-house",
+      "title": "Moving House",
+      "kind": "content",
+      "category": "lifestyle",
+      "version": "1.2.0",
+      "productId": "ready.pack.moving_house",
+      "summary": "Packing, utilities, address changes, keys and move-day — one room and one list at a time.",
+      "healthDisclaimer": null,
+      "features": [
+        "Packing rooms",
+        "Utilities",
+        "Address changes",
+        "Move-day plan",
+        "Keys and access",
+        "Declutter",
+        "First-night box",
+        "Partner shop links"
+      ],
+      "templates": [
+        {
+          "id": "what-next",
+          "title": "What would help with the move?",
+          "type": "list",
+          "notes": "Pick one focus. You do not have to do everything today.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Pack one room",
+            "Utilities / admin",
+            "Address changes",
+            "Move-day logistics",
+            "Rest — also valid"
+          ]
+        },
+        {
+          "id": "packing",
+          "title": "Moving packing rooms",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 14,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Kitchen",
+            "Bedroom",
+            "Bathroom",
+            "Living room",
+            "Important documents box",
+            "Garage / storage (if any)"
+          ]
+        },
+        {
+          "id": "declutter",
+          "title": "Declutter before packing",
+          "type": "list",
+          "notes": "Optional. Keep, donate, recycle, bin — no shame.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Clothes pass",
+            "Kitchen excess",
+            "Papers / files",
+            "Donation drop-off planned"
+          ]
+        },
+        {
+          "id": "first-night-box",
+          "title": "First-night / essentials box",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 3,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Kettle / mugs / tea",
+            "Toiletries",
+            "Bedding / towels",
+            "Chargers",
+            "Snacks",
+            "Important documents",
+            "Medications if relevant (as prescribed — do not change doses)"
+          ]
+        },
+        {
+          "id": "utilities",
+          "title": "Utilities switch checklist",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 10,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Electricity",
+            "Gas",
+            "Water",
+            "Internet",
+            "Council tax",
+            "Final meter readings"
+          ]
+        },
+        {
+          "id": "address-changes",
+          "title": "Address change list",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 21,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Bank",
+            "GP / dentist",
+            "Employer / payroll",
+            "DVLA / driving",
+            "Subscriptions",
+            "Insurance",
+            "Electoral roll"
+          ]
+        },
+        {
+          "id": "keys-access",
+          "title": "Keys and access",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 2,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Collect new keys",
+            "Return old keys",
+            "Parking / permits",
+            "Alarm / fob codes noted safely"
+          ]
+        },
+        {
+          "id": "move-day",
+          "title": "Move-day plan",
+          "type": "list",
+          "notes": null,
+          "speakingReminderText": null,
+          "dueInDays": 1,
+          "reminderInDays": null,
+          "priority": "important",
+          "repeatRule": null,
+          "listItems": [
+            "Confirm van / movers",
+            "Confirm parking / access",
+            "Protect pets / kids plan",
+            "Snacks and water",
+            "Final walk-through old home",
+            "First-night box loaded last"
+          ]
+        },
+        {
+          "id": "helper-ask",
+          "title": "Ask for help",
+          "type": "reminder",
+          "notes": "Lifting, childcare, or a meal — asking is allowed.",
+          "speakingReminderText": "It is okay to ask for help with the move.",
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": []
+        },
+        {
+          "id": "settle-in",
+          "title": "First week settle-in",
+          "type": "list",
+          "notes": "One room usable is enough at first.",
+          "speakingReminderText": null,
+          "dueInDays": 7,
+          "reminderInDays": null,
+          "priority": "soon",
+          "repeatRule": null,
+          "listItems": [
+            "Beds made",
+            "Bathroom usable",
+            "Kettle / fridge working",
+            "Bins / recycling sorted",
+            "Neighbours / building info if useful"
+          ]
+        },
+        {
+          "id": "pack-shop",
+          "title": "Optional packing supplies shop",
+          "type": "list",
+          "notes": "Browse partner suppliers for boxes, tape and bubble wrap. Affiliate links — we may earn a small commission if you buy, at no extra cost to you. Nothing required.",
+          "speakingReminderText": null,
+          "dueInDays": null,
+          "reminderInDays": null,
+          "priority": "not_urgent",
+          "repeatRule": null,
+          "listItems": [
+            "Packing boxes",
+            "Tape / bubble wrap",
+            "Moving labels",
+            "Nothing right now"
+          ]
+        }
+      ],
+      "aiCoachPrompts": [
+        "Break moving house into one room at a time.",
+        "Suggest a first-night essentials box.",
+        "Help me prioritise utilities and address changes calmly."
+      ],
+      "badges": [
+        {
+          "id": "moving-box",
+          "title": "Boxes moving",
+          "description": "You kept the move organised."
+        },
+        {
+          "id": "moving-room",
+          "title": "One room packed",
+          "description": "Progress one space at a time."
+        },
+        {
+          "id": "moving-settled",
+          "title": "First night ready",
+          "description": "Essentials are covered."
+        }
+      ],
+      "crewRecommendations": [
+        {
+          "roleHint": "guardian",
+          "reason": "Help with heavy lifting or key handover."
+        },
+        {
+          "roleHint": "cheerleader",
+          "reason": "Moral support on move day."
+        }
+      ],
+      "theme": null,
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "theme-classic-taupe",
+      "title": "Classic Taupe",
+      "kind": "theme",
+      "category": "theme",
+      "version": "1.0.0",
+      "productId": null,
+      "summary": "Warm ivory and soft taupe — the default Nudge Me Ready calm.",
+      "healthDisclaimer": null,
+      "features": [
+        "Warm taupe palette"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": {
+        "appearanceKey": "classic-taupe",
+        "background": "#D9D2C9",
+        "surface": "#C9C2B8",
+        "primary": "#7BA8C9",
+        "accent": "#B8954F",
+        "text": "#152038"
+      },
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "theme-baby-blue",
+      "title": "Baby Blue",
+      "kind": "theme",
+      "category": "theme",
+      "version": "1.0.0",
+      "productId": "ready.pack.theme_baby_blue",
+      "summary": "Softer blue-led surfaces with the same calm contrast.",
+      "healthDisclaimer": null,
+      "features": [
+        "Baby blue emphasis"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": {
+        "appearanceKey": "baby-blue",
+        "background": "#D6E4F0",
+        "surface": "#B4C9DC",
+        "primary": "#5A8AAF",
+        "accent": "#B8954F",
+        "text": "#152038"
+      },
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "theme-gold",
+      "title": "Gold",
+      "kind": "theme",
+      "category": "theme",
+      "version": "1.0.0",
+      "productId": "ready.pack.theme_gold",
+      "summary": "Restrained gold accents on warm neutrals.",
+      "healthDisclaimer": null,
+      "features": [
+        "Gold accents"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": {
+        "appearanceKey": "gold",
+        "background": "#E6E0D8",
+        "surface": "#D9D2C9",
+        "primary": "#B8954F",
+        "accent": "#7BA8C9",
+        "text": "#3A3F45"
+      },
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "theme-dark-mode",
+      "title": "Dark Mode",
+      "kind": "theme",
+      "category": "theme",
+      "version": "1.0.0",
+      "productId": "ready.pack.theme_dark",
+      "summary": "Midnight surfaces with soft blue highlights.",
+      "healthDisclaimer": null,
+      "features": [
+        "Dark surfaces"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": {
+        "appearanceKey": "dark",
+        "background": "#152038",
+        "surface": "#1F2C45",
+        "primary": "#7BA8C9",
+        "accent": "#B8954F",
+        "text": "#E6E0D8"
+      },
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "theme-spring",
+      "title": "Spring",
+      "kind": "theme",
+      "category": "theme",
+      "version": "1.0.0",
+      "productId": "ready.pack.theme_spring",
+      "summary": "Lighter airy neutrals with fresh blue.",
+      "healthDisclaimer": null,
+      "features": [
+        "Spring palette"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": {
+        "appearanceKey": "spring",
+        "background": "#E8EFE8",
+        "surface": "#D5E2D8",
+        "primary": "#6A9E8A",
+        "accent": "#B8954F",
+        "text": "#1E2A24"
+      },
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "theme-autumn",
+      "title": "Autumn",
+      "kind": "theme",
+      "category": "theme",
+      "version": "1.0.0",
+      "productId": "ready.pack.theme_autumn",
+      "summary": "Deeper taupe and soft gold for cooler months.",
+      "healthDisclaimer": null,
+      "features": [
+        "Autumn palette"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": {
+        "appearanceKey": "autumn",
+        "background": "#D4C4B0",
+        "surface": "#C4B09A",
+        "primary": "#8B6B4A",
+        "accent": "#B8954F",
+        "text": "#2A2118"
+      },
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "theme-christmas",
+      "title": "Christmas",
+      "kind": "theme",
+      "category": "theme",
+      "version": "1.0.0",
+      "productId": "ready.pack.theme_christmas",
+      "summary": "Festive soft red and evergreen accents on warm ivory.",
+      "healthDisclaimer": null,
+      "features": [
+        "Festive palette"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": {
+        "appearanceKey": "christmas",
+        "background": "#E8DFD4",
+        "surface": "#D9D2C9",
+        "primary": "#6B8F71",
+        "accent": "#A65D5D",
+        "text": "#152038"
+      },
+      "voice": null,
+      "character": null
+    },
+    {
+      "id": "voice-calm-female-uk",
+      "title": "Calm Female UK",
+      "kind": "voice",
+      "category": "voice",
+      "version": "1.0.0",
+      "productId": null,
+      "summary": "Steady UK English voice for read-aloud reminders.",
+      "healthDisclaimer": null,
+      "features": [
+        "Spoken voice profile"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": {
+        "voiceKey": "calm-female-uk",
+        "label": "Calm Female UK",
+        "language": "en-GB",
+        "pitch": 1,
+        "rate": 0.92
+      },
+      "character": null
+    },
+    {
+      "id": "voice-friendly-grandad",
+      "title": "Friendly Grandad",
+      "kind": "voice",
+      "category": "voice",
+      "version": "1.0.0",
+      "productId": "ready.pack.voice_friendly_grandad",
+      "summary": "Warm, slower spoken reminders.",
+      "healthDisclaimer": null,
+      "features": [
+        "Spoken voice profile"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": {
+        "voiceKey": "friendly-grandad",
+        "label": "Friendly Grandad",
+        "language": "en-GB",
+        "pitch": 0.85,
+        "rate": 0.85
+      },
+      "character": null
+    },
+    {
+      "id": "voice-cheerful-coach",
+      "title": "Cheerful Coach",
+      "kind": "voice",
+      "category": "voice",
+      "version": "1.0.0",
+      "productId": "ready.pack.voice_cheerful_coach",
+      "summary": "Upbeat but still kind coaching tone.",
+      "healthDisclaimer": null,
+      "features": [
+        "Spoken voice profile"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": {
+        "voiceKey": "cheerful-coach",
+        "label": "Cheerful Coach",
+        "language": "en-GB",
+        "pitch": 1.05,
+        "rate": 1
+      },
+      "character": null
+    },
+    {
+      "id": "voice-soft-northern",
+      "title": "Soft Northern",
+      "kind": "voice",
+      "category": "voice",
+      "version": "1.0.0",
+      "productId": "ready.pack.voice_soft_northern",
+      "summary": "Gentle Northern-leaning spoken profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Spoken voice profile"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": {
+        "voiceKey": "soft-northern",
+        "label": "Soft Northern",
+        "language": "en-GB",
+        "pitch": 0.95,
+        "rate": 0.95
+      },
+      "character": null
+    },
+    {
+      "id": "voice-scottish-warm",
+      "title": "Scottish Warm",
+      "kind": "voice",
+      "category": "voice",
+      "version": "1.0.0",
+      "productId": "ready.pack.voice_scottish_warm",
+      "summary": "Warm Scottish-leaning spoken profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Spoken voice profile"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": {
+        "voiceKey": "scottish-warm",
+        "label": "Scottish Warm",
+        "language": "en-GB",
+        "pitch": 0.9,
+        "rate": 0.93
+      },
+      "character": null
+    },
+    {
+      "id": "character-uncle-allan",
+      "title": "Uncle Allan",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": "ready.pack.character_uncle_allan",
+      "summary": "Uncle Allan — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-uncle-allan",
+        "displayName": "Uncle Allan",
+        "avatarSymbol": "🎩",
+        "stickers": [
+          "Uncle Allan wave",
+          "Uncle Allan thumbs up",
+          "Uncle Allan calm"
+        ],
+        "wallpapers": [
+          "Uncle Allan soft wash",
+          "Uncle Allan calm desk"
+        ],
+        "quotes": [
+          "One thing at a time, pet.",
+          "You've got this — no rush."
+        ],
+        "voiceKey": "friendly-grandad"
+      }
+    },
+    {
+      "id": "character-jake",
+      "title": "Jake",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": "ready.pack.character_jake",
+      "summary": "Jake — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-jake",
+        "displayName": "Jake",
+        "avatarSymbol": "🧢",
+        "stickers": [
+          "Jake wave",
+          "Jake thumbs up",
+          "Jake calm"
+        ],
+        "wallpapers": [
+          "Jake soft wash",
+          "Jake calm desk"
+        ],
+        "quotes": [
+          "Small step. Then another.",
+          "Breaks are allowed."
+        ],
+        "voiceKey": "cheerful-coach"
+      }
+    },
+    {
+      "id": "character-maya",
+      "title": "Maya",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": "ready.pack.character_maya",
+      "summary": "Maya — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-maya",
+        "displayName": "Maya",
+        "avatarSymbol": "🌸",
+        "stickers": [
+          "Maya wave",
+          "Maya thumbs up",
+          "Maya calm"
+        ],
+        "wallpapers": [
+          "Maya soft wash",
+          "Maya calm desk"
+        ],
+        "quotes": [
+          "Be kind to yourself today.",
+          "Quiet progress still counts."
+        ],
+        "voiceKey": "calm-female-uk"
+      }
+    },
+    {
+      "id": "character-sam",
+      "title": "Sam",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": "ready.pack.character_sam",
+      "summary": "Sam — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-sam",
+        "displayName": "Sam",
+        "avatarSymbol": "📘",
+        "stickers": [
+          "Sam wave",
+          "Sam thumbs up",
+          "Sam calm"
+        ],
+        "wallpapers": [
+          "Sam soft wash",
+          "Sam calm desk"
+        ],
+        "quotes": [
+          "Write it down, then rest.",
+          "Clarity over perfection."
+        ],
+        "voiceKey": "calm-female-uk"
+      }
+    },
+    {
+      "id": "character-liam",
+      "title": "Liam",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": "ready.pack.character_liam",
+      "summary": "Liam — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-liam",
+        "displayName": "Liam",
+        "avatarSymbol": "⚽",
+        "stickers": [
+          "Liam wave",
+          "Liam thumbs up",
+          "Liam calm"
+        ],
+        "wallpapers": [
+          "Liam soft wash",
+          "Liam calm desk"
+        ],
+        "quotes": [
+          "Ready when you are.",
+          "We'll take the next bit together."
+        ],
+        "voiceKey": "soft-northern"
+      }
+    },
+    {
+      "id": "character-zara",
+      "title": "Zara",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": "ready.pack.character_zara",
+      "summary": "Zara — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-zara",
+        "displayName": "Zara",
+        "avatarSymbol": "✨",
+        "stickers": [
+          "Zara wave",
+          "Zara thumbs up",
+          "Zara calm"
+        ],
+        "wallpapers": [
+          "Zara soft wash",
+          "Zara calm desk"
+        ],
+        "quotes": [
+          "You already started by opening this.",
+          "Keep it light."
+        ],
+        "voiceKey": "cheerful-coach"
+      }
+    },
+    {
+      "id": "character-aisha",
+      "title": "Aisha",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": "ready.pack.character_aisha",
+      "summary": "Aisha — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-aisha",
+        "displayName": "Aisha",
+        "avatarSymbol": "🌙",
+        "stickers": [
+          "Aisha wave",
+          "Aisha thumbs up",
+          "Aisha calm"
+        ],
+        "wallpapers": [
+          "Aisha soft wash",
+          "Aisha calm desk"
+        ],
+        "quotes": [
+          "Steady breaths.",
+          "Your pace is the right pace."
+        ],
+        "voiceKey": "calm-female-uk"
+      }
+    },
+    {
+      "id": "character-elaine",
+      "title": "Elaine",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": "ready.pack.character_elaine",
+      "summary": "Elaine — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-elaine",
+        "displayName": "Elaine",
+        "avatarSymbol": "🫖",
+        "stickers": [
+          "Elaine wave",
+          "Elaine thumbs up",
+          "Elaine calm"
+        ],
+        "wallpapers": [
+          "Elaine soft wash",
+          "Elaine calm desk"
+        ],
+        "quotes": [
+          "Cup of tea, then the next tick.",
+          "I'm proud of you for trying."
+        ],
+        "voiceKey": "calm-female-uk"
+      }
+    },
+    {
+      "id": "character-david",
+      "title": "David",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": "ready.pack.character_david",
+      "summary": "David — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-david",
+        "displayName": "David",
+        "avatarSymbol": "🧭",
+        "stickers": [
+          "David wave",
+          "David thumbs up",
+          "David calm"
+        ],
+        "wallpapers": [
+          "David soft wash",
+          "David calm desk"
+        ],
+        "quotes": [
+          "Let's sort the practical bit.",
+          "One checklist row is enough."
+        ],
+        "voiceKey": "friendly-grandad"
+      }
+    },
+    {
+      "id": "character-mei",
+      "title": "Mei",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": "ready.pack.character_mei",
+      "summary": "Mei — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-mei",
+        "displayName": "Mei",
+        "avatarSymbol": "🎋",
+        "stickers": [
+          "Mei wave",
+          "Mei thumbs up",
+          "Mei calm"
+        ],
+        "wallpapers": [
+          "Mei soft wash",
+          "Mei calm desk"
+        ],
+        "quotes": [
+          "Gentle focus.",
+          "Done is kinder than perfect."
+        ],
+        "voiceKey": "calm-female-uk"
+      }
+    },
+    {
+      "id": "character-buddy",
+      "title": "Buddy",
+      "kind": "character",
+      "category": "character",
+      "version": "1.0.0",
+      "productId": null,
+      "summary": "Buddy — avatar, stickers, wallpapers, quotes and voice profile.",
+      "healthDisclaimer": null,
+      "features": [
+        "Avatar",
+        "Stickers",
+        "Quotes",
+        "Voice"
+      ],
+      "templates": [],
+      "aiCoachPrompts": [],
+      "badges": [],
+      "crewRecommendations": [],
+      "theme": null,
+      "voice": null,
+      "character": {
+        "characterKey": "character-buddy",
+        "displayName": "Buddy",
+        "avatarSymbol": "🐶",
+        "stickers": [
+          "Buddy wave",
+          "Buddy thumbs up",
+          "Buddy calm"
+        ],
+        "wallpapers": [
+          "Buddy soft wash",
+          "Buddy calm desk"
+        ],
+        "quotes": [
+          "Woof — water break!",
+          "Good human. Stretch time."
+        ],
+        "voiceKey": "cheerful-coach"
+      }
+    }
+  ]
+}

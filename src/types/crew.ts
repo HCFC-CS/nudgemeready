@@ -118,6 +118,8 @@ export type CrewInvitation = {
   supporterTermsVersion?: string;
   createdAt: string;
   updatedAt: string;
+  /** Device-local HMAC secret; never placed in the invite URL. */
+  integritySecret?: string;
 };
 
 export type OrganisationType =
@@ -213,7 +215,7 @@ export const PERMISSION_LABELS: Record<CrewPermissionKey, string> = {
   viewWellbeingCheckIns: "View wellbeing check-ins",
   viewTravelNudges: "View travel nudges",
   viewLocationNudges: "View location-based nudges",
-  receiveMissedNudgeAlerts: "Receive missed nudge alerts",
+  receiveMissedNudgeAlerts: "Get a gentle heads-up if something stays open",
   receiveEscalationAlerts: "Receive escalation alerts",
   inviteCrewMembers: "Invite Crew members",
   manageRoles: "Manage roles",

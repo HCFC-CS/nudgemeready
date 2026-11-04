@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ready 4 Study — UI mockups</title>
+  <style>
+    :root {
+      --ivory: #d9d2c9;
+      --ink: #152038;
+      --muted: #4a5a6e;
+      --gold: #b8954f;
+      --blue: #7ba8c9;
+      --blue-dark: #5a8aaf;
+      --card: #e6e0d8;
+      --taupe: #b8ada1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #2a3140;
+      color: var(--ink);
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+    }
+    .phone {
+      width: 320px;
+      background: linear-gradient(180deg, #e8e2d9, var(--ivory));
+      border-radius: 36px;
+      border: 3px solid #1a2030;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+      overflow: hidden;
+      min-height: 640px;
+      position: relative;
+    }
+    .notch {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 600 11px system-ui, sans-serif;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+    .screen { padding: 8px 16px 28px; }
+    .label {
+      width: 320px;
+      text-align: center;
+      color: #d9d2c9;
+      font: 600 13px system-ui, sans-serif;
+      margin: -12px 0 0;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 4px 0 6px;
+      letter-spacing: -.02em;
+    }
+    .sub { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0 0 14px; }
+    .card {
+      background: rgba(230,224,216,.92);
+      border: 1px solid rgba(21,32,56,.1);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .tile {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(230,224,216,.95);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(21,32,56,.08);
+    }
+    .tile.selected { border-color: var(--blue); background: #dce8f1; }
+    .icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: #b4c9dc;
+      display: grid; place-items: center;
+      font: 700 16px system-ui; color: var(--ink);
+      flex-shrink: 0;
+    }
+    .tile h3 { margin: 0 0 2px; font-size: 15px; }
+    .tile p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .chip {
+      display: inline-block;
+      font: 700 10px system-ui, sans-serif;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(21,32,56,.1);
+      font-size: 14px;
+    }
+    .row:last-child { border-bottom: 0; }
+    .caption { font: 600 11px system-ui, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .btn {
+      display: block;
+      text-align: center;
+      background: linear-gradient(180deg, var(--blue), var(--blue-dark));
+      color: #f7f4ef;
+      font: 700 15px system-ui, sans-serif;
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+    .btn.quiet {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid rgba(21,32,56,.12);
+      margin-top: 8px;
+    }
+    .check {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 8px 0; border-bottom: 1px solid rgba(21,32,56,.08);
+      font-size: 14px; color: var(--muted);
+    }
+    .box {
+      width: 18px; height: 18px; border-radius: 5px;
+      border: 2px solid var(--blue); flex-shrink: 0; margin-top: 1px;
+    }
+    .heading { font-size: 16px; margin: 0 0 4px; }
+  </style>
+</head>
+<body>
+  <!-- 1 Catalogue -->
+  <div>
+    <div class="phone" id="shot-catalogue">
+      <div class="notch">ReadyPacks</div>
+      <div class="screen">
+        <h1>ReadyPacks</h1>
+        <p class="sub">Ready 4 life systems. Included in this version — App Store purchases are not enabled yet.</p>
+        <div class="tile">
+          <div class="icon">⌂</div>
+          <div>
+            <div class="chip">Free</div>
+            <h3>Ready 4 Home</h3>
+            <p>Calm home routines — daily reset, cleaning, bins…</p>
+          </div>
+        </div>
+        <div class="tile selected">
+            <div class="icon">S</div>
+          <div>
+            <div class="chip">Included · no charge yet</div>
+            <h3>Ready 4 Study</h3>
+            <p>Assignments, revision, exams and calm study routines — without shame around deadlines.</p>
+          </div>
+        </div>
+        <div class="tile">
+            <div class="icon">W</div>
+          <div>
+            <div class="chip">Free</div>
+            <h3>Ready 4 Wellbeing</h3>
+            <p>Gentle structure for mornings, hydration, movement…</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="label">1 · Catalogue (Ready 4 Study highlighted)</p>
+  </div>
+
+  <!-- 2 Preview -->
+  <div>
+    <div class="phone" id="shot-preview">
+      <div class="notch">Preview</div>
+      <div class="screen">
+        <h1>Ready 4 Study</h1>
+        <p class="sub">Assignments, revision, exams and calm study routines — without shame around deadlines.</p>
+        <div class="card">
+          <div class="caption">Version 1.0.0</div>
+          <p style="margin:6px 0;font-size:13px;color:var(--muted);line-height:1.45">
+            Assignment planner · Revision planner · Exam countdown · Lecture prep · Study routine · Weekly reset
+          </p>
+          <div class="caption">Included in this version — will not be charged</div>
+        </div>
+        <div class="card">
+          <div class="heading">What you will get</div>
+          <p class="sub" style="margin-bottom:6px">Everything stays editable after install.</p>
+          <div class="row"><span>What would help today?</span><span class="caption">list</span></div>
+          <div class="row"><span>Assignment due soon</span><span class="caption">task</span></div>
+          <div class="row"><span>Assignment tiny steps</span><span class="caption">list</span></div>
+          <div class="row"><span>Revision topic list</span><span class="caption">list</span></div>
+          <div class="row"><span>Exam day checklist</span><span class="caption">list</span></div>
+          <div class="row"><span>Class bag checklist</span><span class="caption">list</span></div>
+          <div class="row"><span>Study routine block</span><span class="caption">reminder</span></div>
+          <div class="row"><span>Week ahead glance</span><span class="caption">list</span></div>
+        </div>
+        <div class="btn">Install</div>
+        <div class="btn quiet">Back to catalogue</div>
+      </div>
+    </div>
+    <p class="label">2 · Pack preview + templates</p>
+  </div>
+
+  <!-- 3 Installed list template -->
+  <div>
+    <div class="phone" id="shot-template">
+      <div class="notch">My Nudges</div>
+      <div class="screen">
+        <div class="caption" style="margin-bottom:6px">From Ready 4 Study</div>
+        <h1>What would help today?</h1>
+        <p class="sub">Pick one. Missing a deadline does not mean you failed — edit and restart.</p>
+        <div class="card">
+          <div class="check"><div class="box"></div><span>Break one assignment into steps</span></div>
+          <div class="check"><div class="box"></div><span>A short revision block</span></div>
+          <div class="check"><div class="box"></div><span>Prep for class</span></div>
+          <div class="check"><div class="box"></div><span>Admin / form catch-up</span></div>
+          <div class="check"><div class="box"></div><span>Rest — also valid</span></div>
+        </div>
+        <div class="card">
+          <div class="heading">Also installed</div>
+          <div class="row"><span>Assignment due soon</span><span class="caption">task</span></div>
+          <div class="row"><span>Exam day checklist</span><span class="caption">list</span></div>
+          <div class="row"><span>Study routine block</span><span class="caption">reminder</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="label">3 · Example installed template</p>
+  </div>
+</body>
+</html>

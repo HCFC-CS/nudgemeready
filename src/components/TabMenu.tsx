@@ -3,6 +3,7 @@ import { useNavigation, useNavigationState } from "@react-navigation/native";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useAppearancePalette } from "../theme/AppearanceProvider";
 import { colors, shadows, spacing } from "../theme/theme";
 import type { TabParamList } from "../types/navigation";
 import type { IoniconName } from "./iconTypes";
@@ -35,6 +36,7 @@ export function TabMenu() {
   const insets = useSafeAreaInsets();
   const activeTab = useActiveTab();
   const { isSupporterOnly, activeProfile } = useCrew();
+  const palette = useAppearancePalette();
 
   const tabItems: TabItem[] = [
     { label: "Home", screen: "Home", icon: "home-outline" },
@@ -49,7 +51,13 @@ export function TabMenu() {
   ];
 
   return (
-    <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, spacing.sm) }]}>
+    <View
+      style={[
+        styles.container,
+        { paddingBottom: Math.max(insets.bottom, spacing.sm) },
+        palette && { backgroundColor: palette.surface, borderTopColor: palette.border }
+      ]}
+    >
       {tabItems.map((item) => {
         const isActive = activeTab === item.screen;
 
@@ -62,8 +70,8 @@ export function TabMenu() {
               onPress={() => navigation.navigate("Tabs", { screen: item.screen })}
               style={({ pressed }) => [styles.fabWrap, pressed && styles.pressed]}
             >
-              <View style={[styles.fab, isActive && styles.fabActive]}>
-                <Ionicons name="add" size={28} color={colors.onFab} />
+              <View style={[styles.fab, palette && { backgroundColor: palette.primary }, isActive && styles.fabActive]}>
+                <Ionicons name="add" size={28} color={palette?.onPrimary ?? colors.onFab} />
                 <AppText style={styles.fabLabel}>Add</AppText>
               </View>
             </Pressable>
@@ -82,7 +90,7 @@ export function TabMenu() {
             <Ionicons
               name={item.icon}
               size={22}
-              color={isActive ? colors.accent : colors.primary}
+              color={isActive ? (palette?.accent ?? colors.accent) : (palette?.primary ?? colors.primary)}
             />
             <AppText variant="caption" style={[styles.label, isActive && styles.labelActive]}>
               {item.label}

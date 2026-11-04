@@ -12,12 +12,14 @@ import { useNudgeHorizon } from "../hooks/useNudgeHorizon";
 import { useNudgeItems } from "../hooks/useNudgeItems";
 import { useProfile } from "../hooks/useProfile";
 import { useReadyPacks } from "../hooks/useReadyPacks";
+import { READY_4_LABEL, READY_4_PACKS_LABEL, READY_PACKS_SHOP_LABEL } from "../content/ready4Copy";
 import { useRewardBank } from "../hooks/useRewardBank";
 import { getPlannerConfig } from "../services/ready4PlannerConfigs";
 import {
   dismissSecurityLockPrompt,
   loadSecurityLockPromptState
 } from "../services/securityLockPrompt";
+import { useAppearancePreferences } from "../theme/AppearanceProvider";
 import { colors, radii, spacing } from "../theme/theme";
 
 function greetingForNow(date = new Date()) {
@@ -34,6 +36,7 @@ function greetingForNow(date = new Date()) {
 export function HomeScreen() {
   const navigation = useNavigation<any>();
   const { profile } = useProfile();
+  const appearance = useAppearancePreferences();
   const { isSupporterOnly, activeProfile, enableOwnNudgeWorld } = useCrew();
   const { items: nudges } = useNudgeItems();
   const { packs, isInstalled } = useReadyPacks();
@@ -97,8 +100,10 @@ export function HomeScreen() {
     <Screen>
       <PageHeader title="Home" showBack={false} />
       <AppText variant="caption" style={styles.greeting}>
+        {appearance.characterAvatar ? `${appearance.characterAvatar} ` : ""}
         {greetingForNow()}
         {firstName ? `, ${firstName}` : ""}
+        {appearance.characterName ? ` · ${appearance.characterName}` : ""}
       </AppText>
 
       {isSupporterOnly ? (
@@ -178,10 +183,10 @@ export function HomeScreen() {
 
       <SoftCard style={styles.card}>
         <View style={styles.headerRow}>
-          <AppText variant="heading">My Ready4 packs</AppText>
+          <AppText variant="heading">My {READY_4_PACKS_LABEL}</AppText>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Browse ReadyPacks"
+            accessibilityLabel={`Browse ${READY_PACKS_SHOP_LABEL}`}
             onPress={() => navigation.navigate("ReadyPacks")}
             hitSlop={8}
           >
@@ -207,7 +212,7 @@ export function HomeScreen() {
             ))}
           </View>
         ) : (
-          <AppText variant="muted">Install a Ready4 pack when you want a specialist planner.</AppText>
+          <AppText variant="muted">Install a {READY_4_LABEL} pack when you want a specialist planner.</AppText>
         )}
       </SoftCard>
     </Screen>

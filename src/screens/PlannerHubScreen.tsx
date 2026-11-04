@@ -55,7 +55,7 @@ export function PlannerHubScreen() {
     <Screen showTabMenu={false}>
       <PageHeader
         title="Today & this week"
-        subtitle="What you actually need to do — across your Ready4 planners."
+        subtitle="What you actually need to do — across your Ready 4 planners."
         showBack
         helpText="Pack planners hold the detail. This view pulls today's and this week's items together. Nothing here shames you for moving things."
       />
@@ -65,8 +65,8 @@ export function PlannerHubScreen() {
       {installedConfigs.length === 0 ? (
         <SoftCard style={styles.card}>
           <SectionHeading
-            title="No Ready4 planners yet"
-            info="Install a Ready4 pack to open its specialist planner. You can still browse ReadyPacks anytime."
+            title="No Ready 4 planners yet"
+            info="Install a Ready 4 pack to open its specialist planner. You can still browse ReadyPacks anytime."
           />
           <SecondaryButton onPress={() => navigation.navigate("ReadyPacks")}>Browse ReadyPacks</SecondaryButton>
         </SoftCard>

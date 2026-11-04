@@ -16,6 +16,7 @@ import {
 } from "../services/homeSettingsStorage";
 import { syncLeavingHomeGeofence } from "../services/leavingHomeGeofence";
 import { shouldPlayLeavingHomeReminder } from "../services/leavingHomeReminder";
+import { speechVoiceOptions } from "../services/textToSpeech";
 
 const WATCH_DISTANCE_METERS = 25;
 const WATCH_TIME_MS = 5000;
@@ -25,7 +26,7 @@ function playLeavingReminder(kind: PlaceKind, text: string) {
     return;
   }
   Speech.stop();
-  Speech.speak(text);
+  Speech.speak(text, speechVoiceOptions());
 }
 
 function createAtPlaceMap(value: boolean): Record<PlaceKind, boolean> {

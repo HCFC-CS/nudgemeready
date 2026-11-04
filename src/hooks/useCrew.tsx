@@ -3,10 +3,10 @@ import { createContext, type PropsWithChildren, useCallback, useContext, useEffe
 import type { CrewStoreState } from "../data/mockCrewData";
 import { CURRENT_USER_ID, defaultCrewStore } from "../data/mockCrewData";
 import {
-  attachInvitePayloadToInvitation,
+  applyInviteToken,
   buildInviteDraft,
   extendInviteExpiry,
-  type SharedInvitePayload
+  type InviteLinkAssessment
 } from "../services/crewInvites";
 import { getPrimaryCaptain } from "../services/crewCaptain";
 import { notifyCaptainOfNudgeDeleted } from "../services/captainAlerts";
@@ -69,7 +69,7 @@ type CrewContextValue = {
   requests: CrewRequest[];
   sendInvitation: (draft: InviteDraft, invitedByName: string) => CrewInvitation;
   resendInvitation: (membershipId: string, invitedByName?: string) => CrewInvitation;
-  importSharedInvitation: (payload: import("../services/crewInvites").SharedInvitePayload) => CrewInvitation;
+  importSharedInvitation: (token: string) => InviteLinkAssessment;
   findInvitation: (inviteId?: string) => CrewInvitation | undefined;
   acceptInvitation: (
     inviteId: string,
@@ -418,72 +418,14 @@ function useProvideCrew() {
     return invitation;
   }
 
-  const importSharedInvitation = useCallback((payload: SharedInvitePayload) => {
-    const invitation = {
-      ...payload.invitation,
-      inviteLink: attachInvitePayloadToInvitation(payload.invitation, payload).inviteLink
-    };
-
+  const importSharedInvitation = useCallback((token: string) => {
+    let assessment: InviteLinkAssessment = { status: "rejected", reason: "malformed" };
     setStore((current) => {
-      const hasInvite = current.invitations.some((entry) => entry.id === invitation.id);
-      const hasProfile = current.profiles.some((profile) => profile.id === payload.targetProfile.id);
-      const hasCrew = current.crews.some((crew) => crew.id === payload.crew.id);
-      const hasMembership = current.memberships.some((membership) => membership.id === invitation.membershipId);
-      const now = new Date().toISOString();
-
-      return {
-        ...current,
-        profiles: hasProfile
-          ? current.profiles
-          : [
-              ...current.profiles,
-              {
-                id: payload.targetProfile.id,
-                name: payload.targetProfile.name,
-                userId: `user-${payload.targetProfile.id}`,
-                isSelf: false,
-                avatarSymbol: payload.targetProfile.avatarSymbol ?? "💙"
-              }
-            ],
-        crews: hasCrew
-          ? current.crews
-          : [
-              ...current.crews,
-              {
-                id: payload.crew.id,
-                supportedProfileId: payload.crew.supportedProfileId,
-                name: payload.crew.name,
-                createdAt: invitation.createdAt ?? now,
-                updatedAt: now
-              }
-            ],
-        invitations: hasInvite
-          ? current.invitations.map((entry) => (entry.id === invitation.id ? invitation : entry))
-          : [...current.invitations, invitation],
-        memberships: hasMembership
-          ? current.memberships
-          : [
-              ...current.memberships,
-              {
-                id: invitation.membershipId,
-                crewId: payload.crew.id,
-                memberName: "Pending supporter",
-                email: invitation.email,
-                phone: invitation.phone,
-                roles: invitation.proposedRoles,
-                permissions: invitation.proposedPermissions,
-                inviteStatus: invitation.status === "accepted" ? "accepted" : "sent",
-                consentStatus: (invitation.proposedConsents ?? []).map((type) => ({ type, granted: false })),
-                relationship: "Crew invite",
-                isPrimaryCaptain: false,
-                createdAt: invitation.createdAt ?? now,
-                updatedAt: now
-              }
-            ]
-      };
+      const applied = applyInviteToken(current, token);
+      assessment = applied.assessment;
+      return applied.store;
     });
-
-    return invitation;
+    return assessment;
   }, []);
 
   const findInvitation = useCallback(

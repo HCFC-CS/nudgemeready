@@ -13,7 +13,7 @@ Maps the [Master Ready4 Platform Spec](./Ready4_Master_Platform_Spec.md) to the 
 | Spec area | Current state | Status |
 | --- | --- | --- |
 | Core nudges / Today / Capture / Focus | Strong | **Shipped** |
-| Ready4 pack catalogue + install | 15+ packs in `src/data/readyPacks/ready4/` | **Shipped** |
+| Ready 4 pack catalogue + install | 18 packs in `src/data/readyPacks/ready4/` | **Shipped** |
 | Crew | CrewHub + invite / roles / permissions | **Shipped** (deepen later) |
 | Lists / documents / calendar sync | Present on items | **Shipped** (unify later) |
 | Affiliate / shop suggestions | SubtleOutboundLinks | **Shipped** (quiet) |
@@ -40,7 +40,7 @@ Maps the [Master Ready4 Platform Spec](./Ready4_Master_Platform_Spec.md) to the 
 | Add | Add tab → Capture |
 | Working list | Nudges tab |
 | Life timeline | Coming Up (Home + Menu) |
-| Pack Today / week | Menu → Ready4 today & this week (when a planner pack is installed) |
+| Pack Today / week | Menu → Ready 4 today & this week (when a planner pack is installed) |
 | Money / Rewards / Crew / Packs | Menu |
 | Everything / Calendar / Documents | Menu hubs (browse engines already on items) |
 

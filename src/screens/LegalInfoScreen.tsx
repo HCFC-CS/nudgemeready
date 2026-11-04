@@ -44,12 +44,14 @@ export function LegalInfoScreen() {
         <AppText variant="heading">Privacy</AppText>
         <AppText variant="muted">
           Your nudges, notes, appointments, crew details, settings, and document attachments stay on this phone and
-          are encrypted at rest. We do not sync them to a cloud account yet.
+          are encrypted at rest. We do not sync them to a cloud account yet. App lock hides the screens when you
+          leave; it does not wrap the encryption key with your PIN. Anyone who can unlock this phone can open the
+          app after Face ID or device-passcode recovery.
         </AppText>
         <AppText variant="muted">
-          Optional app lock (Face ID, PIN, or password) keeps the app private when you leave it. Permissions
-          (contacts, calendars, location, microphone, notifications, camera) are only used for features you
-          turn on.
+          Permissions (contacts, calendars, location, microphone, notifications, camera) are only used for features
+          you turn on. Optional Alexa sends a short open-nudge snapshot if you enable it. Looking up an address
+          may use postcodes.io, Nominatim, or Overpass. Export and erase live in Settings.
         </AppText>
         <Button tone="quiet" onPress={() => void Linking.openURL(PRIVACY_URL)}>
           Open privacy policy
@@ -59,8 +61,8 @@ export function LegalInfoScreen() {
       <SoftCard>
         <AppText variant="heading">If you forget your PIN or password</AppText>
         <AppText variant="muted">
-          Recovery resets the lock only. It does not delete your nudges, profile, crew, or documents. Your data
-          stays on this phone until you uninstall the app (or use an explicit Clear action in Settings).
+          Recovery resets the lock only. It does not delete your nudges, profile, crew, or documents. Export a copy
+          from Settings if you want a file. Use Erase everything, or uninstall, to remove local data.
         </AppText>
       </SoftCard>
 
@@ -91,7 +93,7 @@ export function LegalInfoScreen() {
       </SoftCard>
 
       <SoftCard>
-        <AppText variant="heading">Health-related ReadyPacks</AppText>
+        <AppText variant="heading">Health-related Ready 4 packs</AppText>
         <AppText variant="muted">
           Packs that touch wellbeing or organisation around medication and emergencies are organisational support
           only. They do not diagnose, prescribe, or change medication. Always follow advice from your clinician.

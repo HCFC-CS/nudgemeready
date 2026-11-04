@@ -1,0 +1,107 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "nudge me ready",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "LinkAccountIntent",
+          "slots": [
+            {
+              "name": "code",
+              "type": "AMAZON.NUMBER"
+            }
+          ],
+          "samples": [
+            "link with code {code}",
+            "link code {code}",
+            "connect with code {code}",
+            "pair with code {code}",
+            "my code is {code}"
+          ]
+        },
+        {
+          "name": "AddNudgeIntent",
+          "slots": [
+            {
+              "name": "title",
+              "type": "AMAZON.SearchQuery",
+              "samples": []
+            }
+          ],
+          "samples": [
+            "add a nudge",
+            "add nudge",
+            "add a nudge {title}",
+            "add nudge {title}",
+            "create a nudge {title}",
+            "new nudge {title}",
+            "remind me to {title}",
+            "add {title}"
+          ]
+        },
+        {
+          "name": "ListNudgesIntent",
+          "slots": [],
+          "samples": [
+            "what are my nudges",
+            "what is on my nudges",
+            "list my nudges",
+            "tell me my nudges",
+            "read my nudges",
+            "what nudges do I have",
+            "my open nudges",
+            "what's on my list"
+          ]
+        }
+      ],
+      "types": []
+    },
+    "dialog": {
+      "intents": [
+        {
+          "name": "AddNudgeIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "title",
+              "type": "AMAZON.SearchQuery",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Slot.AddNudge.Title"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "prompts": [
+      {
+        "id": "Elicit.Slot.AddNudge.Title",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "What should I call this nudge?"
+          }
+        ]
+      }
+    ]
+  }
+}

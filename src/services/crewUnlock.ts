@@ -15,6 +15,7 @@ import { createEmailResetLink } from "./appSecurity";
 
 type ExtraConfig = {
   passwordResetApiUrl?: string;
+  passwordResetApiSecret?: string;
 };
 
 export type CrewUnlockStatus = "pending" | "approved" | "expired" | "unavailable";
@@ -28,8 +29,18 @@ export type RequestCrewUnlockResult = {
 };
 
 function getApiUrl(): string | undefined {
-  const url = (Constants.expoConfig?.extra as ExtraConfig | undefined)?.passwordResetApiUrl?.trim();
+  const extra = Constants.expoConfig?.extra as ExtraConfig | undefined;
+  const url = extra?.passwordResetApiUrl?.trim();
   return url || undefined;
+}
+
+function getApiSecret(): string | undefined {
+  const extra = Constants.expoConfig?.extra as ExtraConfig | undefined;
+  return extra?.passwordResetApiSecret?.trim() || undefined;
+}
+
+function workerOrigin(apiUrl: string) {
+  return apiUrl.replace(/\/reset\/?$/, "").replace(/\/+$/, "");
 }
 
 /**
@@ -42,7 +53,8 @@ export async function requestCrewUnlock(input: {
   userName: string;
 }): Promise<RequestCrewUnlockResult> {
   const apiUrl = getApiUrl();
-  if (!apiUrl) {
+  const apiSecret = getApiSecret();
+  if (!apiUrl || !apiSecret) {
     return {
       ok: false,
       message:
@@ -53,9 +65,13 @@ export async function requestCrewUnlock(input: {
   // Generate the reset links on this device so the token is tied to this phone.
   const reset = await createEmailResetLink();
 
-  const response = await fetch(`${apiUrl}/request-unlock`, {
+  const response = await fetch(`${workerOrigin(apiUrl)}/request-unlock`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-Nudge-Secret": apiSecret
+    },
     body: JSON.stringify({
       captainName: input.captainName,
       captainEmail: input.captainEmail,
@@ -69,11 +85,12 @@ export async function requestCrewUnlock(input: {
     return { ok: false, message: "Could not reach the unlock service. Check your internet connection." };
   }
 
-  const data = (await response.json()) as { ok?: boolean; expiresIn?: number; emailSent?: boolean };
+  const data = (await response.json()) as { ok?: boolean; expiresIn?: number; emailSent?: boolean; token?: string };
   const minutes = Math.round((data.expiresIn ?? 900) / 60);
 
   return {
     ok: true,
+    token: data.token,
     expiresIn: data.expiresIn,
     message: data.emailSent
       ? `An approval email has been sent to ${input.captainName}. Once they approve, this screen will update automatically. The link expires in ${minutes} minutes.`
@@ -90,7 +107,7 @@ export async function pollCrewUnlockApproval(token: string): Promise<CrewUnlockS
   if (!apiUrl || !token) return "unavailable";
 
   try {
-    const response = await fetch(`${apiUrl}/check-unlock?t=${encodeURIComponent(token)}`, {
+    const response = await fetch(`${workerOrigin(apiUrl)}/check-unlock?t=${encodeURIComponent(token)}`, {
       headers: { Accept: "application/json" }
     });
     if (!response.ok) return "pending";

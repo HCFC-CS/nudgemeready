@@ -1,0 +1,1880 @@
+===== Ready4Finance_UserFlow =====
+
+### sheet1
+Ready4Finance â€” User Journey |  |  |  |  |  |  | 
+Bills, subscriptions, renewals and a simple budget glance â€” organised calmly, not judged. |  |  |  |  |  |  | 
+Stage | User sees | User action | What the app does | Nudge / wording | Choice & control | Outcome | Future enhancement
+1. Welcome | A calm Ready4Finance home screen with four simple areas: Bills, Subscriptions, Renewals and Budget Glance. | Choose where to start or tap â€œSet me upâ€. | Explains that the pack is for organising money admin, not judging spending or telling the user what they should do. | â€œWeâ€™ll get the money admin out of your head.â€ | Skip anything, come back later, use one section only. | User understands the purpose without feeling overwhelmed. | Voice-led setup and accessibility preferences.
+2. Finance setup | Simple questions one at a time: payday/income frequency, regular bill account, preferred reminder style. | Add only the information they are comfortable sharing. | Creates the user's finance rhythm and default reminder timing. | â€œJust enough to make the nudges useful.â€ | All amounts optional; user can use dates only. | A lightweight personalised finance setup is created. | Optional bank/open-banking connection.
+3. Add bills | A quick-add bill card: name, amount, due date, frequency, payment method and optional category. | Add manually, from a template, or duplicate a similar bill. | Adds the bill to a recurring schedule and shows the next due date. | â€œWhat needs paying next?â€ | Mark as Direct Debit, manual payment, variable amount or unknown amount. | Bills are visible in one place. | Photo/email bill capture and automatic extraction.
+4. Bill reminders | Upcoming bills shown by date rather than warning status. | Tap Paid, Snooze, Needs checking, or Ask for help. | Schedules gentle reminders based on the chosen lead time and stops them when completed. | â€œCouncil Tax is due Friday â€” already sorted? Tap once and itâ€™s done.â€ | Snooze without penalty; change reminder frequency at any time. | Less chance of a payment being forgotten. | Smart reminders based on payment history.
+5. Subscriptions | A list of subscriptions with cost, frequency and next payment date. | Add, pause tracking, mark cancelled, or set a review date. | Calculates approximate monthly and annual cost where amounts are provided. | â€œStill useful to you?â€ rather than â€œYouâ€™re wasting Â£â€¦â€ | No automatic recommendation to cancel. | User can see recurring commitments without guilt. | Subscription detection from transactions.
+6. Subscription review | A calm review screen for subscriptions due for renewal or not reviewed recently. | Choose Keep, Review later, Cancelled, or Not sure. | Stores the decision and sets a future check-in if requested. | â€œNo decision today is also a decision â€” remind me later.â€ | User decides what value means to them. | Unused or forgotten subscriptions become easier to spot. | Cancellation links where safely available.
+7. Renewals | Renewal tracker for insurance, memberships, warranties, licences, contracts and other annual items. | Add renewal date, expected amount, provider and preferred warning period. | Creates staged nudges such as 30 days, 14 days and 3 days before renewal. | â€œCar insurance renews next month â€” want to look now or later?â€ | Choose auto-renew, shop around, renew manually or simply track. | Renewals stop arriving as surprises. | Price comparison / quote reminders.
+8. Budget glance | One simple view: money in, regular commitments, flexible spending allowance and what may be left. | Enter or adjust high-level figures only. | Calculates a simple indicative balance, not a detailed accounting budget. | â€œA glance, not a lecture.â€ | Hide categories, round figures, or leave amounts blank. | User gets a quick sense of the month without a complex spreadsheet. | Optional detailed budgeting pack or bank feed.
+9. This week / next up | A short list of the next few money-admin actions. | Tick off, snooze, reschedule or delegate. | Prioritises by due date and user-selected importance, keeping the visible list deliberately short. | â€œThree things worth knowing this week.â€ | User can reduce the list to one item. | Clear, manageable next actions. | Calendar integration.
+10. Ask the Crew | Optional â€œAsk for helpâ€ button on bills or renewals. | Choose a trusted Crew member and what help is needed. | Creates a shareable request without exposing unrelated finance information. | â€œCan you remind me / sit with me / help me check this?â€ | User chooses exactly what is shared. | Finance admin can become supported rather than isolating. | Permission-based shared finance admin.
+11. Completion | A quiet confirmation when something is paid, reviewed or renewed. | Tap Done or add a note. | Updates the item and removes unnecessary reminders. | â€œSorted.â€ / â€œThatâ€™s one less thing to carry.â€ | No streak loss, red warning or shame language. | Positive closure and reduced mental load. | Personalised positive reinforcement.
+12. Ongoing home | Dashboard showing: Next bill, Next renewal, Subscriptions to review, Budget glance and recently sorted. | Open only what needs attention. | Keeps the pack evergreen and rolls recurring dates forward automatically. | â€œHere when you need it. Quiet when you donâ€™t.â€ | Pause nudges, hide money amounts, change reminder tone. | A living finance organiser rather than another task list. | Monthly summary and optional household mode.
+Ready4Finance design principles |  |  |  |  |  |  | 
+Calm language | Never use shame, panic or judgement to drive action.
+Small next step | Show the next useful action rather than the whole financial workload.
+User-controlled | Every reminder can be snoozed, softened, paused or switched off.
+Privacy first | Finance information is private by default; Crew sharing is item-specific and permission-based.
+Flexible detail | Dates-only tracking must work even when the user does not want to enter amounts.
+Completion over perfection | Paid, checked, reviewed or consciously deferred all count as valid progress.
+### sheet2
+Ready4Finance â€” Visual User Flow |  |  |  |  |  |  |  |  |  | 
+A low-pressure route from money admin in your head â†’ organised â†’ nudged â†’ sorted. |  |  |  |  |  |  |  |  |  | 
+START
+Ready4Finance
+
+Choose a section or
+â€œSet me upâ€ |  | ADD / IMPORT
+
+Bills
+Subscriptions
+Renewals |  | SET YOUR RHYTHM
+
+Due dates
+Reminder timing
+Payday / income |  | HOME VIEW
+
+Whatâ€™s next?
+Whatâ€™s due?
+Budget glance | 
+ |  | â†’ |  |  | â†’ |  |  | â†’ |  | 
+ |  |  |  |  |  |  | 
+â†º
+Returns to the calm home view |  | â†“
+When something needs attention | 
+ |  |  | 
+SORTED
+
+One less thing
+to carry |  | UPDATE
+
+Roll recurring dates
+Stop reminders
+Save decision |  | ACTION
+
+Done
+Later
+Ask for help |  | GENTLE NUDGE
+
+Pay / review / renew
+Snooze
+Needs checking | 
+ |  | â† |  |  | â† |  |  | â† |  | 
+ |  |  |  |  |  |  | 
+Key user choices at every stage |  |  |  |  |  |  |  |  |  | 
+Snooze without penalty |  | Hide Â£ amounts |  | Dates-only mode |  | Change reminder tone |  | Pause a category |  | 
+Ask Crew for help |  | Mark â€œnot sureâ€ |  | Review later |  | Use only one module |  | No streaks / no shame |  | 
+
+
+
+===== Ready4Study_User_Journey_Process_Flow =====
+
+### sheet1
+Ready 4 Study â€” User Journey Process Flow |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+One continuous study-support journey â€” the right tool appears when the user needs it. |  |  |  |  |  |  |  |  | 
+1. ENTER READY 4 STUDY
+User activates the pack |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+â†“ |  |  |  |  |  |  |  |  | 
+2. CHOOSE WHAT HELP IS NEEDED
+Assignments â€¢ Classes â€¢ Revision â€¢ Exams â€¢ Weekly planning â€¢ Budget |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+â†“ |  |  |  |  |  |  |  |  | 
+3. QUICK SETUP
+Course â€¢ Study days â€¢ Reminder preference â€¢ Weekly reset
+All optional |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+â†“ |  |  |  |  |  |  |  |  | 
+4. READY 4 STUDY HOME
+Today â€¢ Coming Up â€¢ + Add Something â€¢ What Should I Do First? â€¢ I'm Overwhelmed |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+ASSIGNMENT JOURNEY |  |  | CLASS JOURNEY |  |  | EXAM & REVISION JOURNEY |  |  | 
+ |  |  |  |  |  |  |  |  | 
+Add Assignment
+Title + deadline |  |  | Add Class
+Day + time + repeat |  |  | Add Exam
+Subject + date + time + location |  |  | 
+ |  |  |  |  |  |  |  |  | 
+â†“ |  |  | â†“ |  |  | â†“ |  |  | 
+Assignment Breakdown
+Break into manageable actions |  |  | Class Prep
+Laptop â€¢ charger â€¢ ID â€¢ notes |  |  | Add Revision Topics |  |  | 
+ |  |  |  |  |  |  |  |  | 
+â†“ |  |  | â†“ |  |  | â†“ |  |  | 
+Tiny Steps
+Use when starting feels hard |  |  | Attend Class |  |  | Revision Blocks
+Short manageable sessions |  |  | 
+ |  |  |  |  |  |  |  |  | 
+â†“ |  |  | â†“ |  |  | â†“ |  |  | 
+Useful Nudges
+Next useful action |  |  | Anything to remember?
+Task â€¢ assignment â€¢ revision |  |  | Exam Approaching
+Shift from revision to preparation |  |  | 
+ |  |  |  |  |  |  |  |  | 
+â†“ |  |  | â†“ |  |  | â†“ |  |  | 
+Submitted âœ“
+Stop reminders |  |  | Next Class â†»
+Checklist resets |  |  | Exam Day
+Night-before + morning checklist |  |  | 
+ |  |  |  |  |  |  |  |  | 
+â†“ |  |  | 
+Exam Done âœ“ |  |  | 
+ |  |  | 
+SUPPORT AVAILABLE ACROSS THE WHOLE JOURNEY |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+WEEKLY RESET
+Pulls together assignments, classes, revision, exams and other tasks.
+Move â€¢ break down â€¢ plan â€¢ ask for help |  |  | I'M OVERWHELMED
+Available anywhere.
+Too much â†’ simplify â†’ one Tiny Step â†’ continue, pause or replan |  |  |  | WEEKLY BUDGET
+Optional student money support.
+Money available â€¢ next income â€¢ known spending |  | 
+ |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+ONGOING EXPERIENCE |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+User tells NMR what's happening |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+â†“ |  |  |  |  |  |  | 
+NMR selects the right Study tool |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+â†“ |  |  |  |  |  |  | 
+NMR surfaces what matters now |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+â†“ |  |  |  |  |  |  | 
+User responds: Do it â€¢ Move it â€¢ Make it smaller â€¢ Ask for help â€¢ Not today |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+â†“ |  |  |  |  |  |  | 
+NMR adapts and replans without guilt |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+â†“ |  |  |  |  |  |  | 
+Complete âœ“ â€” reminders stop and the next relevant item takes over |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+READY 4 STUDY IS NOT 8 SEPARATE TEMPLATES.
+It is one continuous support journey; the templates are tools Nudge Me Ready brings forward when useful. |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+### sheet2
+Stage | User Action / Input | What NMR Does | Tool / Template Activated | What User Sees Next | Outcome
+Enter Pack | Activates Ready 4 Study | Opens guided Study experience | Pack Home | Welcome + areas of support | One joined-up journey
+Select Help | Chooses areas of support | Activates relevant Study areas | Pack Configuration | Personalised home | Only useful areas surfaced
+Quick Setup | Optional course, study days and reminders | Stores preferences | Setup | Ready 4 Study Home | Lightweight, skippable setup
+Add Assignment | Title + deadline | Creates assignment and deadline | Assignment Breakdown | Offer to break it down | Assignment active
+Break Down | Accepts/edits steps | Creates manageable actions | Assignment Breakdown | Progress steps | Large task becomes smaller
+Can't Start | Signals task is too hard | Reduces next action | Tiny Steps | One small action only | Lower barrier to start
+Assignment Nudges | Responds to next action | Surfaces relevant next step | Nudges | Do / move / smaller / help / not today | Flexible plan
+Submit Assignment | Marks submitted | Stops reminders and closes steps | Completion | Done âœ“ | Leaves active workload
+Add Class | Day + time + repeat | Creates recurring class | Class Prep | Preparation checklist | Recurring support
+After Class | Adds follow-up | Routes to task, assignment or revision | Class Follow-up | Anything to remember? | Class feeds other workflows
+Add Exam | Subject + date + time + location | Creates exam journey | Exam + Revision | Offer revision topics | Exam active
+Revision | Adds topics and completes blocks | Schedules manageable study blocks | Revision Block | Short topic-focused sessions | Visible progress
+Exam Approaches | Continues revision | Shifts to practical preparation | Exam Day | Night-before + morning checklist | Exam readiness
+Exam Complete | Marks exam done | Stops exam/revision reminders | Completion | Exam done âœ“ | Leaves active workload
+Weekly Reset | Reviews coming week | Pulls all active Study items together | Weekly Reset | Full but simple week view | Move, simplify or plan
+Overwhelmed | Taps I'm Overwhelmed | Simplifies workload | Overwhelm + Tiny Steps | One manageable next action | Support without guilt
+Budget | Adds available money / next income / spending | Creates lightweight weekly view | Weekly Budget | Simple money glance | Optional support
+Ongoing | Adds items and responds to nudges | Selects right tool at right time | All Study Tools | Only relevant next action | One Study assistant
+### sheet3
+Component | Triggered By | Purpose in Journey | Can Appear From | Completion / Exit
+Assignment Breakdown | New assignment | Break a large assignment into manageable actions | Assignment journey | Assignment submitted
+Tiny Steps | Cannot start / overwhelmed | Reduce work to one small next action | Assignment, Revision, Overwhelm | Stops or asks for next step
+Class Prep | Upcoming class | Prepare practical items before attending | Class journey | Class occurs; resets
+Revision Block | Exam or revision topic | Create short manageable study sessions | Exam / Revision | Topic mastered or exam complete
+Exam Day | Exam approaching | Prepare night before and morning | Exam journey | Exam completed
+Weekly Reset | Chosen weekly cadence | Bring Study commitments together | Across whole pack | Week reviewed
+Weekly Budget | User activates money support | Simple student money visibility | Home / Weekly Reset | Ongoing optional
+Overwhelm Support | User taps I'm Overwhelmed | Simplify the whole experience | Anywhere | Continue, pause or replan
+
+
+
+===== Ready_4_Appointments_User_Flow =====
+
+### sheet1
+Ready 4 Appointments |  |  |  |  |  |  | 
+Countdown, prep, travel and follow-ups â€” arrive prepared without the last-minute scramble. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Appointments |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Countdown, prep, travel and follow-ups â€” arrive prepared without the last-minute scramble. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Add appointment | Enter date, time, place and purpose | Create appointment countdown | Save-confirmation nudge | Travel needed? | Invite support person | Appointment card
+2 | Prepare | Add questions, documents and items to bring | Build prep checklist | Advance prep nudge | Anything missing? | Crew can add agreed reminders | Prep list
+3 | Plan travel | Add transport, parking and check-in time | Create leave-by timeline | Travel reminder | Delay risk? | Crew can accompany/drive | Journey plan
+4 | Day of | Open compact ready checklist | Surface only essential next steps | Final nudge | Not ready? | Ask for help | Ready screen
+5 | Follow up | Capture actions, forms and next dates | Convert notes into tasks | Follow-up reminders | New appointment needed? | Assign support | Follow-up board
+6 | Close | Mark appointment admin complete | Archive while retaining user notes | None | Outstanding actions? | Share status if enabled | Completed record
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Appointments â€” End-to-End User Journey |  |  |  |  |  | 
+1. Add appointment
+Enter date, time, place and purpose
+â†’ Appointment card |  |  |  | 
+â†“
+2. Prepare
+Add questions, documents and items to bring
+â†’ Prep list |  |  |  | 
+â†“
+3. Plan travel
+Add transport, parking and check-in time
+â†’ Journey plan |  |  |  | 
+â†“
+4. Day of
+Open compact ready checklist
+â†’ Ready screen |  |  |  | 
+â†“
+5. Follow up
+Capture actions, forms and next dates
+â†’ Follow-up board |  |  |  | 
+â†“
+6. Close
+Mark appointment admin complete
+â†’ Completed record |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Baby_User_Flow =====
+
+### sheet1
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet10
+ |  |  |  |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+### sheet11
+ |  |  |  |  |  |  |  | 
+ |  | 0 |  |  |  |  |  | 
+ |  | 0 |  |  |  |  |  | 
+ |  | 0 |  |  |  |  |  | 
+ |  | 0 |  |  |  |  |  | 
+ |  | 0 |  |  |  |  |  | 
+ |  | 0 |  |  |  |  |  | 
+ |  | 0 |  |  |  |  |  | 
+ |  | 0 |  |  |  |  |  | 
+### sheet12
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 
+ |  |  |  |  | 
+### sheet13
+ |  |  | 
+ |  |  | 
+ |  |  | 
+ |  |  | 
+ |  |  | 
+ |  |  | 
+ |  |  | 
+ |  |  | 
+ |  |  | 
+### sheet14
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | 
+### sheet15
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+ |  |  |  |  |  | 
+### sheet16
+ | 
+ | 
+ | 
+ | 
+ | 
+ | 
+ | 
+ | 
+ | 
+ | 
+ | 
+### sheet2
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet3
+ |  |  |  |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ | 0 | 0 | 0 |  |  | 
+ |  |  |  |  |  | 
+### sheet4
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+ |  |  |  | 0 | 0 |  |  |  |  | 
+### sheet5
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+ |  |  |  |  | 0 |  |  | 
+### sheet6
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | 
+### sheet7
+ |  |  |  |  |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+ |  |  |  | 0 |  |  |  |  |  | 
+### sheet8
+ |  |  |  |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+### sheet9
+ |  |  |  |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+ |  | 0 | 0 |  |  |  |  | 
+
+
+
+===== Ready_4_Digital_Life_User_Flow =====
+
+### sheet1
+Ready 4 Digital Life |  |  |  |  |  |  | 
+Passwords, updates, subscriptions, backups and device health â€” digital admin in small steps. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Digital Life |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Passwords, updates, subscriptions, backups and device health â€” digital admin in small steps. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Digital check-in | Choose passwords, updates, backups, subscriptions or devices | Create a small admin queue | Choose-one-area prompt | Overwhelmed? | Optional trusted helper | Digital dashboard
+2 | Password admin | Record where credentials are managed and review dates | Track password tasks without unnecessarily storing secrets | Review reminder | Review due? | Trusted helper if chosen | Password admin checklist
+3 | Updates | List devices/apps needing updates | Create small update tasks | Low-frequency reminder | Deferred? | Delegate support | Update board
+4 | Backups | Record backup method and last confirmed check | Track backup check dates | Backup reminder | Check stale? | Helper can verify | Backup status
+5 | Subscriptions | Add digital subscriptions and renewal dates | Create renewal countdowns | Renewal nudge | Keep/cancel undecided? | Discuss/share | Subscription list
+6 | Device health | Run periodic storage/update/backup check | Create maintenance routine | Monthly prompt | Issue found? | Escalate to support person | Healthy digital routine
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Digital Life â€” End-to-End User Journey |  |  |  |  |  | 
+1. Digital check-in
+Choose passwords, updates, backups, subscriptions or devices
+â†’ Digital dashboard |  |  |  | 
+â†“
+2. Password admin
+Record where credentials are managed and review dates
+â†’ Password admin checklist |  |  |  | 
+â†“
+3. Updates
+List devices/apps needing updates
+â†’ Update board |  |  |  | 
+â†“
+4. Backups
+Record backup method and last confirmed check
+â†’ Backup status |  |  |  | 
+â†“
+5. Subscriptions
+Add digital subscriptions and renewal dates
+â†’ Subscription list |  |  |  | 
+â†“
+6. Device health
+Run periodic storage/update/backup check
+â†’ Healthy digital routine |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Emergencies_User_Flow =====
+
+### sheet1
+Ready 4 Emergencies |  |  |  |  |  |  | 
+Contacts, grab bag, home plan and document locations â€” preparation for peace of mind, not panic (not emergency services). |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Emergencies |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Contacts, grab bag, home plan and document locations â€” preparation for peace of mind, not panic (not emergency services). |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Set household plan | Add household members, key contacts and chosen scenarios | Create preparation workspace | Calm setup prompt | Immediate emergency happening? | Direct user to emergency services where appropriate | Preparedness dashboard
+2 | Contacts | Add chosen emergency, utility, school, vet and other key contacts | Create quick-access directory | Periodic verify prompt | Contact outdated? | Crew can maintain | Contact sheet
+3 | Grab bag | Choose user-defined essentials | Create checkable grab-bag list | Periodic check reminder | Item missing/expired? | Assign replenishment | Grab-bag list
+4 | Home plan | Record locations of shut-offs, meeting points and key instructions | Create simple household plan | Review prompt | Information missing? | Trusted Crew access if enabled | Home plan
+5 | Documents | Record where important documents/copies are kept | Create document-location index | Review reminder | Copy needed? | Delegate admin | Document map
+6 | Review | Run a calm readiness review | Surface stale/missing items only | Quarterly prompt | Plan needs update? | Crew review optional | Preparedness status
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Emergencies â€” End-to-End User Journey |  |  |  |  |  | 
+1. Set household plan
+Add household members, key contacts and chosen scenarios
+â†’ Preparedness dashboard |  |  |  | 
+â†“
+2. Contacts
+Add chosen emergency, utility, school, vet and other key contacts
+â†’ Contact sheet |  |  |  | 
+â†“
+3. Grab bag
+Choose user-defined essentials
+â†’ Grab-bag list |  |  |  | 
+â†“
+4. Home plan
+Record locations of shut-offs, meeting points and key instructions
+â†’ Home plan |  |  |  | 
+â†“
+5. Documents
+Record where important documents/copies are kept
+â†’ Document map |  |  |  | 
+â†“
+6. Review
+Run a calm readiness review
+â†’ Preparedness status |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Family_User_Flow =====
+
+### sheet1
+Ready 4 Family |  |  |  |  |  |  | 
+School, meals, chores and shared plans â€” so the mental load isnâ€™t only in one personâ€™s head. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Family |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | School, meals, chores and shared plans â€” so the mental load isnâ€™t only in one personâ€™s head. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Set household | Add people, roles and shared responsibilities | Create shared household workspace | Invite prompt | More than one household? | Crew roles by household | Family dashboard
+2 | School & activities | Add school dates, clubs, forms and payments | Create countdowns and reminders | Upcoming-date nudge | Form/payment outstanding? | Assign owner | School planner
+3 | Meals | Add simple weekly meals and preferences | Create reusable meal pattern | Meal planning prompt | No plan yet? | Share shopping task | Meal board
+4 | Chores | Add recurring household jobs | Assign, rotate or leave open | Gentle task nudge | Unclaimed chore? | Household member accepts | Shared chores
+5 | Shared plans | Add lifts, appointments and events | Combine into family timeline | Clash warning | Schedule conflict? | Ask someone else to cover | Shared plan
+6 | Weekly reset | Review next seven days together | Surface gaps, clashes and unowned tasks | Weekly reset prompt | Anything uncovered? | Request support | Calm week view
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Family â€” End-to-End User Journey |  |  |  |  |  | 
+1. Set household
+Add people, roles and shared responsibilities
+â†’ Family dashboard |  |  |  | 
+â†“
+2. School & activities
+Add school dates, clubs, forms and payments
+â†’ School planner |  |  |  | 
+â†“
+3. Meals
+Add simple weekly meals and preferences
+â†’ Meal board |  |  |  | 
+â†“
+4. Chores
+Add recurring household jobs
+â†’ Shared chores |  |  |  | 
+â†“
+5. Shared plans
+Add lifts, appointments and events
+â†’ Shared plan |  |  |  | 
+â†“
+6. Weekly reset
+Review next seven days together
+â†’ Calm week view |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Independence_User_Flow =====
+
+### sheet1
+Ready 4 Independence |  |  |  |  |  |  | 
+Morning/evening routines, safety checks and essential tasks for confident independent living. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Independence |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Morning/evening routines, safety checks and essential tasks for confident independent living. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Set routines | Choose morning, evening and essential routines | Create personalised routine | Start-small prompt | Support needed? | Invite trusted Crew | Routine dashboard
+2 | Morning routine | Work through user-defined morning steps | Show one step at a time | Timed nudge | Step not confirmed? | Crew alert only if configured | Morning complete
+3 | Safety checks | Confirm user-defined checks such as keys, doors or cooker | Checklist only; no false assurance | Leaving-home prompt | Check unresolved? | Ask trusted person | Safety checklist
+4 | Essential tasks | Add laundry, food, bins, admin and appointments | Break tasks into small actions | Gentle reminder | Overdue? | Request help | Task board
+5 | Evening routine | Run evening reset and tomorrow prep | Prepare next-day essentials | Evening prompt | Something missing? | Crew can assist | Evening complete
+6 | Confidence review | Review what is working independently | Show routines managed and areas needing support | Weekly review | Change support level? | Adjust Crew permissions | Updated plan
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Independence â€” End-to-End User Journey |  |  |  |  |  | 
+1. Set routines
+Choose morning, evening and essential routines
+â†’ Routine dashboard |  |  |  | 
+â†“
+2. Morning routine
+Work through user-defined morning steps
+â†’ Morning complete |  |  |  | 
+â†“
+3. Safety checks
+Confirm user-defined checks such as keys, doors or cooker
+â†’ Safety checklist |  |  |  | 
+â†“
+4. Essential tasks
+Add laundry, food, bins, admin and appointments
+â†’ Task board |  |  |  | 
+â†“
+5. Evening routine
+Run evening reset and tomorrow prep
+â†’ Evening complete |  |  |  | 
+â†“
+6. Confidence review
+Review what is working independently
+â†’ Updated plan |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Life_Admin_User_Flow =====
+
+### sheet1
+Ready 4 Life Admin |  |  |  |  |  |  | 
+Documents, renewals, vehicle and household admin â€” small important jobs that are easy to forget. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Life Admin |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Documents, renewals, vehicle and household admin â€” small important jobs that are easy to forget. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Choose admin area | Select documents, renewals, vehicle or household admin | Create a simple queue | Start-one-thing prompt | Urgent date? | Crew optional | Admin dashboard
+2 | Documents | Record locations and expiry/renewal dates | Create document index | Advance reminder | Document missing? | Ask Crew to help locate | Document register
+3 | Renewals | Add insurance, licences and memberships | Build countdowns | Renewal nudges | Decision needed? | Assign research/help | Renewal board
+4 | Vehicle | Add MOT, tax, service, insurance and parking admin | Create vehicle timeline | Due-date reminders | Booking required? | Delegate booking | Vehicle card
+5 | Household admin | Add utilities, warranties, certificates and services | Create household admin tasks | Periodic prompt | Anything overdue? | Request help | Household admin list
+6 | Monthly reset | Review next 30/60/90 days | Surface only upcoming admin | Monthly nudge | Capacity issue? | Delegate selected tasks | Calm admin view
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Life Admin â€” End-to-End User Journey |  |  |  |  |  | 
+1. Choose admin area
+Select documents, renewals, vehicle or household admin
+â†’ Admin dashboard |  |  |  | 
+â†“
+2. Documents
+Record locations and expiry/renewal dates
+â†’ Document register |  |  |  | 
+â†“
+3. Renewals
+Add insurance, licences and memberships
+â†’ Renewal board |  |  |  | 
+â†“
+4. Vehicle
+Add MOT, tax, service, insurance and parking admin
+â†’ Vehicle card |  |  |  | 
+â†“
+5. Household admin
+Add utilities, warranties, certificates and services
+â†’ Household admin list |  |  |  | 
+â†“
+6. Monthly reset
+Review next 30/60/90 days
+â†’ Calm admin view |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Medication_User_Flow =====
+
+### sheet1
+Ready 4 Medication |  |  |  |  |  |  | 
+Med organisation, refill checks and appointment prep â€” organisational only, not medical advice. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Medication |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Med organisation, refill checks and appointment prep â€” organisational only, not medical advice. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Open pack | Open the pack and choose Start / Today / Add | Show a calm overview and organisational-only boundary | Welcome nudge only | First-time setup complete? | Optional Crew support | Pack dashboard
+2 | Add medication admin | Enter medicine name, timing, stock and refill date | Create record and organisational schedule | Refill reminder | Refill date missing? | Crew can help with admin if invited | Medication organiser
+3 | Daily check | Mark organised / taken / skipped / not needed | Log status without giving clinical advice | Gentle reminder if user wants it | Unconfirmed item? | Optional share with Crew | Daily status
+4 | Refill planning | Confirm supply and refill timing | Create countdown to user's refill date | Advance refill nudge | Low supply? | Assign collection/admin help | Refill task
+5 | Appointment prep | Add appointment, questions and items to take | Build prep checklist | Countdown nudges | Anything missing? | Share prep list with Crew | Appointment prep
+6 | Review | Review medicines, refills and appointments | Surface outstanding admin only | Weekly calm review | Anything overdue? | Request help | Updated dashboard
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Medication â€” End-to-End User Journey |  |  |  |  |  | 
+1. Open pack
+Open the pack and choose Start / Today / Add
+â†’ Pack dashboard |  |  |  | 
+â†“
+2. Add medication admin
+Enter medicine name, timing, stock and refill date
+â†’ Medication organiser |  |  |  | 
+â†“
+3. Daily check
+Mark organised / taken / skipped / not needed
+â†’ Daily status |  |  |  | 
+â†“
+4. Refill planning
+Confirm supply and refill timing
+â†’ Refill task |  |  |  | 
+â†“
+5. Appointment prep
+Add appointment, questions and items to take
+â†’ Appointment prep |  |  |  | 
+â†“
+6. Review
+Review medicines, refills and appointments
+â†’ Updated dashboard |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Moving_User_Flow =====
+
+### sheet1
+Ready 4 Moving |  |  |  |  |  |  | 
+End-to-end moving-house organisation: property search, affordability, documents, legal/mortgage milestones, packing, suppliers, move day and settling in. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Moving |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | End-to-end moving-house organisation: property search, affordability, documents, legal/mortgage milestones, packing, suppliers, move day and settling in. |  |  |  |  |  | 
+Commercial model | Core planning tools + clearly labelled affiliate/provider discovery at the moment it is useful |  |  |  |  |  | 
+Design principle | Calm, practical, non-judgemental; user controls sharing and reminders |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Set the move | Choose buying/renting/selling status, target area, ideal move date, household and must-haves | Create move dashboard, master timeline and starting budget | Set target date | Buying, renting, selling or combination? | Invite partner/family/Crew | Move dashboard
+2 | Budget & affordability | Enter deposit/equity, target price/rent, moving-cost allowance and monthly comfort range | Build editable moving budget and cost categories | Budget check-in | Budget changed? | Share selected budget items | Budget view
+3 | Mortgage readiness | Record mortgage-in-principle status, lender/broker, expiry and documents needed | Create MIP checklist and expiry countdown; organisational only | MIP reminder | MIP obtained/expired? | Assign document gathering | Mortgage readiness
+4 | House search | Save property link/address, asking price, photos/notes, pros, cons, commute, work needed and viewing date | Create property shortlist and comparison log without ranking properties for user | Viewing reminder | Keep / revisit / archive? | Share shortlist | Property tracker
+5 | Viewing prep | Use reusable viewing checklist: condition, storage, parking, broadband, utilities, area, renovation notes | Create viewing notes per property | Viewing-day prompt | Second viewing needed? | Crew can add observations | Viewing record
+6 | Offer & progression | Record offer, acceptance, estate agent, solicitor/conveyancer, broker and chain milestones | Create progression timeline and chase list | Milestone nudges | Offer accepted? | Assign follow-ups | Progress tracker
+7 | Documents | Track ID, proof of address, bank statements, payslips/accounts, deposit evidence, MIP, surveys, searches, contracts and insurance | Create document checklist with status/location | Missing-doc nudge | Document outstanding? | Request help locating | Document hub
+8 | Suppliers & affiliate marketplace | Browse movers, solicitors, mortgage comparison/brokers, surveyors, decorators, cleaners, box suppliers, storage, utilities, broadband, insurance and locksmiths | Provide clearly labelled affiliate/provider links and save quotes | Quote follow-up | Quote saved/booked? | Share supplier task | Supplier hub
+9 | Packing plan | Choose room-by-room lists, declutter, donate/sell, box labels, essentials box and valuables/documents plan | Create packing countdown and room progress | Packing nudges | Room complete? | Assign rooms/items | Packing board
+10 | Move-day plan | Add mover arrival, keys, meter readings, parking, children/pets, food, chargers, cleaning and old/new property checks | Generate timed move-day checklist | Move-day prompts | Keys delayed/problem? | Crew roles | Move-day screen
+11 | Address & services | Track utilities, council tax, electoral roll, banks, DVLA, insurance, subscriptions, schools, GP/dentist and deliveries | Create change-of-address checklist | Post-move nudges | Still outstanding? | Delegate selected admin | Address-change board
+12 | Settle in | Unpack essentials, snagging, decorating, storage, security, returns and final budget review | Create first-night / first-week / first-month reset | Gentle follow-up | Anything unresolved? | Crew help | Settled-in dashboard
+### sheet3
+Category | Planned | Actual | Difference | Notes
+Deposit / upfront housing cost | 0 | 0 | 0 | 
+Mortgage / broker fees | 0 | 0 | 0 | 
+Survey / valuation | 0 | 0 | 0 | 
+Solicitor / conveyancing | 0 | 0 | 0 | 
+Searches / registration / taxes | 0 | 0 | 0 | 
+Moving company / van | 0 | 0 | 0 | 
+Boxes / packing materials | 0 | 0 | 0 | 
+Storage | 0 | 0 | 0 | 
+Cleaning | 0 | 0 | 0 | 
+Decorating / repairs | 0 | 0 | 0 | 
+New furniture / appliances | 0 | 0 | 0 | 
+Utilities / broadband setup | 0 | 0 | 0 | 
+Insurance / locksmith / security | 0 | 0 | 0 | 
+Contingency | 0 | 0 | 0 | 
+TOTAL | 0 | 0 | 0 | 
+### sheet4
+Need | Examples to surface | Affiliate / commercial rule
+Property search | Estate agents / property portals | Clearly label sponsored/affiliate destinations
+Mortgage | Mortgage comparison sites, brokers | No financial advice; comparison/navigation only
+Legal | Solicitors / conveyancers | Allow quote saving and status tracking
+Survey | Surveyors / specialist inspections | Save provider, quote and booking
+Moving | Removal companies / van hire | Quote comparison workspace
+Packing | Box and packing-material suppliers | Link directly from packing list
+Storage | Self-storage / container storage | Save size, dates and quote
+Home preparation | Decorators, cleaners, handymen | Book-before-move checklist
+Home setup | Utilities, broadband, insurance, locksmiths | Show at relevant timeline stage
+### sheet5
+Property / Link | Area | Asking Price | Viewing Date | Must-haves Met | Pros | Concerns | Work Needed | Estimated Works | Offer / Notes | Status
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+ |  |  |  |  |  |  |  | 0 |  | Saved
+### sheet6
+Room / Area | Item / Task | Pack / Donate / Sell / Bin | Box No. | Priority | Owner | Done
+Kitchen |  |  |  |  |  | No
+Kitchen |  |  |  |  |  | No
+Kitchen |  |  |  |  |  | No
+Kitchen |  |  |  |  |  | No
+Living Room |  |  |  |  |  | No
+Living Room |  |  |  |  |  | No
+Living Room |  |  |  |  |  | No
+Living Room |  |  |  |  |  | No
+Main Bedroom |  |  |  |  |  | No
+Main Bedroom |  |  |  |  |  | No
+Main Bedroom |  |  |  |  |  | No
+Main Bedroom |  |  |  |  |  | No
+Bedroom 2 |  |  |  |  |  | No
+Bedroom 2 |  |  |  |  |  | No
+Bedroom 2 |  |  |  |  |  | No
+Bedroom 2 |  |  |  |  |  | No
+Bedroom 3 |  |  |  |  |  | No
+Bedroom 3 |  |  |  |  |  | No
+Bedroom 3 |  |  |  |  |  | No
+Bedroom 3 |  |  |  |  |  | No
+Bathroom |  |  |  |  |  | No
+Bathroom |  |  |  |  |  | No
+Bathroom |  |  |  |  |  | No
+Bathroom |  |  |  |  |  | No
+Hall / Storage |  |  |  |  |  | No
+Hall / Storage |  |  |  |  |  | No
+Hall / Storage |  |  |  |  |  | No
+Hall / Storage |  |  |  |  |  | No
+Garage / Garden |  |  |  |  |  | No
+Garage / Garden |  |  |  |  |  | No
+Garage / Garden |  |  |  |  |  | No
+Garage / Garden |  |  |  |  |  | No
+Documents / Valuables |  |  |  |  |  | No
+Documents / Valuables |  |  |  |  |  | No
+Documents / Valuables |  |  |  |  |  | No
+Documents / Valuables |  |  |  |  |  | No
+First-Night Essentials |  |  |  |  |  | No
+First-Night Essentials |  |  |  |  |  | No
+First-Night Essentials |  |  |  |  |  | No
+First-Night Essentials |  |  |  |  |  | No
+### sheet7
+Document / Requirement | Needed? | Status | Where Kept | Due / Expiry | Owner | Notes
+Photo ID | Check | Not Started |  |  |  | 
+Proof of address | Check | Not Started |  |  |  | 
+Mortgage in Principle / Agreement in Principle | Check | Not Started |  |  |  | 
+Proof of deposit / source of funds | Check | Not Started |  |  |  | 
+Bank statements | Check | Not Started |  |  |  | 
+Payslips / accounts / income evidence | Check | Not Started |  |  |  | 
+Property particulars | Check | Not Started |  |  |  | 
+Survey / valuation | Check | Not Started |  |  |  | 
+Solicitor / conveyancer details | Check | Not Started |  |  |  | 
+Searches | Check | Not Started |  |  |  | 
+Contracts / transfer documents | Check | Not Started |  |  |  | 
+Buildings insurance | Check | Not Started |  |  |  | 
+Removal booking | Check | Not Started |  |  |  | 
+Utility account details | Check | Not Started |  |  |  | 
+Meter readings / photos | Check | Not Started |  |  |  | 
+### sheet8
+Ready 4 Moving â€” End-to-End Journey |  |  |  |  |  | 
+1. Set the move
+Choose buying/renting/selling status, target area, ideal move date, household and must-haves
+â†’ Move dashboard |  |  |  | 
+â†“
+2. Budget & affordability
+Enter deposit/equity, target price/rent, moving-cost allowance and monthly comfort range
+â†’ Budget view |  |  |  | 
+â†“
+3. Mortgage readiness
+Record mortgage-in-principle status, lender/broker, expiry and documents needed
+â†’ Mortgage readiness |  |  |  | 
+â†“
+4. House search
+Save property link/address, asking price, photos/notes, pros, cons, commute, work needed and viewing date
+â†’ Property tracker |  |  |  | 
+â†“
+5. Viewing prep
+Use reusable viewing checklist: condition, storage, parking, broadband, utilities, area, renovation notes
+â†’ Viewing record |  |  |  | 
+â†“
+6. Offer & progression
+Record offer, acceptance, estate agent, solicitor/conveyancer, broker and chain milestones
+â†’ Progress tracker |  |  |  | 
+â†“
+7. Documents
+Track ID, proof of address, bank statements, payslips/accounts, deposit evidence, MIP, surveys, searches, contracts and insurance
+â†’ Document hub |  |  |  | 
+â†“
+8. Suppliers & affiliate marketplace
+Browse movers, solicitors, mortgage comparison/brokers, surveyors, decorators, cleaners, box suppliers, storage, utilities, broadband, insurance and locksmiths
+â†’ Supplier hub |  |  |  | 
+â†“
+9. Packing plan
+Choose room-by-room lists, declutter, donate/sell, box labels, essentials box and valuables/documents plan
+â†’ Packing board |  |  |  | 
+â†“
+10. Move-day plan
+Add mover arrival, keys, meter readings, parking, children/pets, food, chargers, cleaning and old/new property checks
+â†’ Move-day screen |  |  |  | 
+â†“
+11. Address & services
+Track utilities, council tax, electoral roll, banks, DVLA, insurance, subscriptions, schools, GP/dentist and deliveries
+â†’ Address-change board |  |  |  | 
+â†“
+12. Settle in
+Unpack essentials, snagging, decorating, storage, security, returns and final budget review
+â†’ Settled-in dashboard |  |  |  | 
+### sheet9
+Build Area | Requirement
+Affiliate links | Affiliate/sponsored links must be clearly labelled and should appear contextually, not overwhelm the planning experience.
+Provider saving | Allow user to save provider, quote, contact, deposit, booking status and notes back into the relevant checklist.
+Crew | Partner/family/wedding or moving Crew can take multiple roles; sharing is permission-based.
+Reminders | Use countdowns and gentle prompts; overdue items should offer reschedule, delegate or dismiss.
+Documents | Track requirement/status/location; avoid asking users to store sensitive document contents unless necessary.
+Jurisdiction | Legal/marriage/mortgage requirements vary; app should ask location and direct users to current official requirements rather than assume one universal list.
+Cross-pack integration | Connect Travel, Shopping, Life Admin, Finance, Appointments, Pets and Family where useful without duplicating data.
+
+
+
+===== Ready_4_Pets_User_Flow =====
+
+### sheet1
+Ready 4 Pets |  |  |  |  |  |  | 
+Feeding, walks, vet plans, treatments and records â€” so pet care isnâ€™t only in your head. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Pets |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Feeding, walks, vet plans, treatments and records â€” so pet care isnâ€™t only in your head. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Add pets | Add pet name, routine and key care details | Create pet profile | Add-another prompt | Multiple carers? | Invite pet-care Crew | Pet dashboard
+2 | Daily care | Set feeding, walks and recurring routines | Create daily checklist | Routine nudges | Task not done? | Another carer can take it | Daily care board
+3 | Treatments | Record user-provided treatment schedule | Create organisational reminder only | Due-date reminder | Due/overdue? | Assign collection/admin | Treatment calendar
+4 | Vet planning | Add appointment, questions and travel details | Create prep checklist | Vet countdown | Transport needed? | Crew support | Vet card
+5 | Records | Store insurance, vaccination and microchip record locations | Create organised pet record index | Renewal reminder | Expiry coming? | Selective sharing | Pet records
+6 | Review | Review supplies and upcoming care | Surface what is coming next | Weekly prompt | Food/treatment low? | Assign purchase | Ready week
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Pets â€” End-to-End User Journey |  |  |  |  |  | 
+1. Add pets
+Add pet name, routine and key care details
+â†’ Pet dashboard |  |  |  | 
+â†“
+2. Daily care
+Set feeding, walks and recurring routines
+â†’ Daily care board |  |  |  | 
+â†“
+3. Treatments
+Record user-provided treatment schedule
+â†’ Treatment calendar |  |  |  | 
+â†“
+4. Vet planning
+Add appointment, questions and travel details
+â†’ Vet card |  |  |  | 
+â†“
+5. Records
+Store insurance, vaccination and microchip record locations
+â†’ Pet records |  |  |  | 
+â†“
+6. Review
+Review supplies and upcoming care
+â†’ Ready week |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Shopping_User_Flow =====
+
+### sheet1
+Ready 4 Shopping |  |  |  |  |  |  | 
+Reusable lists, household essentials and a calm shop plan â€” buy what you need without the mental load. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Shopping |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Reusable lists, household essentials and a calm shop plan â€” buy what you need without the mental load. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Open lists | Choose reusable list or start new | Load previous categories/items | Start-shop prompt | Recurring shop? | Share list | Shopping dashboard
+2 | Add items | Type or voice-add items | Categorise and prevent duplicates | No extra nudge | Already listed? | Others can add if permitted | Organised list
+3 | Essentials check | Review household staples | Surface user's own recurring essentials | Pre-shop essentials prompt | Running low? | Assign item | Complete list
+4 | Plan shop | Choose store/date and optional spend guide | Order list for calmer shopping | Pre-shop reminder | Multiple stores? | Split list | Shop plan
+5 | During shop | Tick items as bought | Keep remaining items visible | Minimal prompts | Unavailable item? | Move to later/substitute | Live list
+6 | Reset | Save reusable items and clear completed list | Prepare next template | Optional recurring reminder | Anything still needed? | Share remaining items | Reusable list
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Shopping â€” End-to-End User Journey |  |  |  |  |  | 
+1. Open lists
+Choose reusable list or start new
+â†’ Shopping dashboard |  |  |  | 
+â†“
+2. Add items
+Type or voice-add items
+â†’ Organised list |  |  |  | 
+â†“
+3. Essentials check
+Review household staples
+â†’ Complete list |  |  |  | 
+â†“
+4. Plan shop
+Choose store/date and optional spend guide
+â†’ Shop plan |  |  |  | 
+â†“
+5. During shop
+Tick items as bought
+â†’ Live list |  |  |  | 
+â†“
+6. Reset
+Save reusable items and clear completed list
+â†’ Reusable list |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Travel_User_Flow =====
+
+### sheet1
+Ready 4 Travel |  |  |  |  |  |  | 
+Passports, packing, transport, airport extras, stays and a calm return-home checklist. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Travel |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Passports, packing, transport, airport extras, stays and a calm return-home checklist. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Create trip | Add destination, dates and travellers | Create trip workspace and countdown | Trip setup prompt | Dates complete? | Invite travel Crew | Trip dashboard
+2 | Documents | Add passport/visa/insurance expiry and locations | Track organisational expiry dates | Early reminder | Expiry too close to travel? | Assign check | Document checklist
+3 | Transport | Add flights, trains, driving, transfers and parking | Build departure timeline | Travel reminder | Airport extras needed? | Share transport roles | Travel plan
+4 | Packing | Choose or create reusable packing lists | Create traveller and shared-item lists | Packing countdown | Item still unpacked? | Assign shared items | Packing board
+5 | Stay & extras | Add accommodation, check-in and confirmations | Consolidate trip details | Day-before summary | Anything missing? | Crew verifies selected items | Ready-to-go view
+6 | Return home | Run calm return checklist | Create unpacking/home-reset tasks | Return-day prompt | Admin still needed? | Delegate tasks | Home-again checklist
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Travel â€” End-to-End User Journey |  |  |  |  |  | 
+1. Create trip
+Add destination, dates and travellers
+â†’ Trip dashboard |  |  |  | 
+â†“
+2. Documents
+Add passport/visa/insurance expiry and locations
+â†’ Document checklist |  |  |  | 
+â†“
+3. Transport
+Add flights, trains, driving, transfers and parking
+â†’ Travel plan |  |  |  | 
+â†“
+4. Packing
+Choose or create reusable packing lists
+â†’ Packing board |  |  |  | 
+â†“
+5. Stay & extras
+Add accommodation, check-in and confirmations
+â†’ Ready-to-go view |  |  |  | 
+â†“
+6. Return home
+Run calm return checklist
+â†’ Home-again checklist |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Wedding_User_Flow =====
+
+### sheet1
+Ready 4 Wedding |  |  |  |  |  |  | 
+Complete wedding-planning workspace covering legal/admin preparation, budget, suppliers, wedding party, events, ceremony, reception, honeymoon and post-wedding tasks. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Wedding |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Complete wedding-planning workspace covering legal/admin preparation, budget, suppliers, wedding party, events, ceremony, reception, honeymoon and post-wedding tasks. |  |  |  |  |  | 
+Commercial model | Core planning tools + clearly labelled affiliate/provider discovery at the moment it is useful |  |  |  |  |  | 
+Design principle | Calm, practical, non-judgemental; user controls sharing and reminders |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Create wedding | Enter intended date/season, location, style, approximate guest count and planning team | Create wedding dashboard, countdown and master checklist | Planning kickoff | Date fixed or flexible? | Invite partner/wedding Crew | Wedding dashboard
+2 | Set budget | Enter total budget, contributions and priorities | Create category budget with planned/actual/paid/balance | Monthly budget review | Budget pressure? | Share selected categories | Wedding budget
+3 | Legal & registration | Record jurisdiction and ceremony type; track notice/licence/registration appointments and user-provided requirements | Create jurisdiction-sensitive admin checklist and prompt user to verify official local requirements | Advance legal-admin reminder | Documents/appointments complete? | Partner can co-own tasks | Legal/admin tracker
+4 | Documents | Track IDs and, where applicable, birth certificates, proof of address/status, divorce/death certificates, name details and other documents requested by authorities | Create secure document-location checklist | Missing-doc nudge | Original/certified copy needed? | Request help locating | Document hub
+5 | Guest list | Add guests, households, contact details, plus-ones, children, accessibility/dietary notes and RSVP status | Build guest list and counts | RSVP nudges | Capacity exceeded? | Assign guest follow-up | Guest tracker
+6 | Venue & date | Research ceremony/reception venues, capacity, packages, deposits, restrictions and availability | Create venue shortlist and quote tracker | Viewing/decision reminders | Venue booked? | Share shortlist | Venue planner
+7 | Suppliers & affiliate marketplace | Browse/save florists, photographers, videographers, caterers, cake makers, DJs/bands, stationery, decorators, cars, accommodation, hair/makeup, dress shops, suit hire, seamstresses and shoes | Surface clearly labelled affiliate/provider links at the relevant planning stage | Quote reminders | Supplier booked? | Assign research/bookings | Supplier hub
+8 | Wedding outfits | Plan dress/outfit, alterations, shoes, accessories, suits, fittings and collection dates | Create fitting and purchase timeline | Fitting reminders | Alterations complete? | Wedding party involvement | Outfit tracker
+9 | Bridesmaids / wedding party | Add bridesmaids/attendants, outfits, fittings, bouquets, responsibilities, travel and gifts | Create role-specific checklist | Role reminders | Anything unassigned? | Each person sees permitted tasks | Wedding-party board
+10 | Best man / groomsmen | Add best man/groomsmen, suits, fittings, rings, speech, transport and responsibilities | Create role-specific checklist | Role reminders | Speech/rings ready? | Assign tasks | Best-man board
+11 | Hen / bachelorette | Set organiser, attendees, budget, date, travel, stay, activities and payments | Create event checklist and payment tracker | Payment/travel nudges | Booking complete? | Event group roles | Event planner
+12 | Stag / bachelor | Set organiser, attendees, budget, date, travel, stay, activities and payments | Create event checklist and payment tracker | Payment/travel nudges | Booking complete? | Event group roles | Event planner
+13 | Ceremony details | Plan readings, vows, music, rings, order, witnesses, registrar/celebrant details and rehearsal | Create ceremony run sheet | Rehearsal nudge | All roles confirmed? | Share run sheet | Ceremony plan
+14 | Reception details | Plan seating, menu, drinks, cake, dÃ©cor, flowers, speeches, entertainment, timings and accessibility | Create reception run sheet and table plan tasks | Decision reminders | Final numbers confirmed? | Assign sections | Reception plan
+15 | Invitations & stationery | Plan save-the-dates, invitations, RSVP deadline, menus, place cards, signage and thank-you cards | Create stationery timeline | Send/RSVP reminders | Outstanding RSVPs? | Delegate chasing | Stationery board
+16 | Gift registry | Create registry links, preferences, charity option and thank-you tracking | Provide registry hub and guest-share controls | Thank-you reminder | Gift acknowledged? | Partner shares tasks | Registry
+17 | Honeymoon | Set destination, budget, passports, insurance, bookings, packing and travel admin | Create honeymoon countdown and packing list | Travel nudges | Documents valid? | Share travel tasks | Honeymoon planner
+18 | Final month | Confirm suppliers, final payments, numbers, fittings, licences/admin, emergency kit, timings and contact sheet | Generate 4-week / 1-week / day-before checklist | Countdown nudges | Anything unconfirmed? | Planning Crew escalation | Final countdown
+19 | Wedding day | Show compact run sheet, contacts, payments/tips, rings, documents and handover tasks | Surface only time-critical essentials | Timed prompts | Issue arises? | Named wedding Crew handles task | Wedding-day view
+20 | After wedding | Track returns, final invoices, thank-yous, photos, outfit care, gift acknowledgements, legal/name-change admin if chosen and honeymoon follow-ups | Create post-wedding reset | Gentle post-event prompts | Anything outstanding? | Delegate admin | Completed wedding record
+### sheet3
+Category | Planned | Actual | Paid | Balance | Notes
+Venue / ceremony | 0 | 0 | 0 | 0 | 
+Catering / drinks | 0 | 0 | 0 | 0 | 
+Dress / main outfit | 0 | 0 | 0 | 0 | 
+Alterations / seamstress | 0 | 0 | 0 | 0 | 
+Shoes / accessories | 0 | 0 | 0 | 0 | 
+Suits / hire | 0 | 0 | 0 | 0 | 
+Bridesmaids / attendants | 0 | 0 | 0 | 0 | 
+Flowers | 0 | 0 | 0 | 0 | 
+Photography / video | 0 | 0 | 0 | 0 | 
+Entertainment | 0 | 0 | 0 | 0 | 
+Cake | 0 | 0 | 0 | 0 | 
+Stationery | 0 | 0 | 0 | 0 | 
+Transport / car hire | 0 | 0 | 0 | 0 | 
+Hair / makeup | 0 | 0 | 0 | 0 | 
+Decor / rentals | 0 | 0 | 0 | 0 | 
+Accommodation | 0 | 0 | 0 | 0 | 
+Hen / bachelorette | 0 | 0 | 0 | 0 | 
+Stag / bachelor | 0 | 0 | 0 | 0 | 
+Gifts / favours | 0 | 0 | 0 | 0 | 
+Honeymoon | 0 | 0 | 0 | 0 | 
+Legal / registration fees | 0 | 0 | 0 | 0 | 
+Contingency | 0 | 0 | 0 | 0 | 
+TOTAL | 0 | 0 | 0 | 0 | 
+### sheet4
+Need | Examples to surface | Affiliate / commercial rule
+Venues | Ceremony and reception venues | Clearly label affiliate/sponsored links
+Flowers | Florists / artificial flowers | Save quote, deposit and contact
+Outfits | Dress shops, bridal boutiques, suit hire | Connect to outfit checklist
+Alterations | Seamstresses / tailors | Surface around fitting dates
+Shoes & accessories | Bridal/occasion retailers | Connect to purchase list
+Transport | Wedding cars, coaches, taxis | Save itinerary and quote
+Beauty | Hair, makeup, nails | Trials and wedding-day booking
+Photo/video | Photographers / videographers | Package and deposit tracker
+Entertainment | Bands, DJs, musicians | Contract and timing tracker
+Honeymoon | Travel providers / comparison sites | Travel planning, not travel advice
+Registry | Gift registry providers | User-controlled share links
+### sheet5
+Guest / Household | Side / Group | Email / Phone | Adults | Children | Plus One | Dietary / Accessibility | Invite Sent | RSVP | Meal Choice | Table | Gift / Thank You
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+ |  |  | 1 | 0 | No |  | No | Pending |  |  | 
+### sheet6
+Section | Person | Role | Outfit / Fitting | Key Responsibilities | Travel / Stay | Gift | Status
+Bridesmaids / Attendants |  |  |  |  |  |  | 
+Best Man / Groomsmen |  |  |  |  |  |  | 
+Parents / Family |  |  |  |  |  |  | 
+Readers / Witnesses |  |  |  |  |  |  | 
+Flower / Ring Roles |  |  |  |  |  |  | 
+### sheet7
+Document / Requirement | Needed? | Status | Where Kept | Due / Expiry | Owner | Notes
+Photo ID | Check | Not Started |  |  |  | 
+Proof of address / residence if required | Check | Not Started |  |  |  | 
+Birth certificate if required | Check | Not Started |  |  |  | 
+Divorce decree / final order if applicable | Check | Not Started |  |  |  | 
+Former spouse death certificate if applicable | Check | Not Started |  |  |  | 
+Name-change documents if applicable | Check | Not Started |  |  |  | 
+Notice / registration appointment | Check | Not Started |  |  |  | 
+Marriage licence/application where applicable | Check | Not Started |  |  |  | 
+Registrar / celebrant confirmation | Check | Not Started |  |  |  | 
+Witness details | Check | Not Started |  |  |  | 
+Venue documents / permissions | Check | Not Started |  |  |  | 
+Supplier contracts | Check | Not Started |  |  |  | 
+Wedding insurance details if used | Check | Not Started |  |  |  | 
+Passports for honeymoon | Check | Not Started |  |  |  | 
+Travel insurance / honeymoon documents | Check | Not Started |  |  |  | 
+### sheet8
+Ready 4 Wedding â€” End-to-End Journey |  |  |  |  |  | 
+1. Create wedding
+Enter intended date/season, location, style, approximate guest count and planning team
+â†’ Wedding dashboard |  |  |  | 
+â†“
+2. Set budget
+Enter total budget, contributions and priorities
+â†’ Wedding budget |  |  |  | 
+â†“
+3. Legal & registration
+Record jurisdiction and ceremony type; track notice/licence/registration appointments and user-provided requirements
+â†’ Legal/admin tracker |  |  |  | 
+â†“
+4. Documents
+Track IDs and, where applicable, birth certificates, proof of address/status, divorce/death certificates, name details and other documents requested by authorities
+â†’ Document hub |  |  |  | 
+â†“
+5. Guest list
+Add guests, households, contact details, plus-ones, children, accessibility/dietary notes and RSVP status
+â†’ Guest tracker |  |  |  | 
+â†“
+6. Venue & date
+Research ceremony/reception venues, capacity, packages, deposits, restrictions and availability
+â†’ Venue planner |  |  |  | 
+â†“
+7. Suppliers & affiliate marketplace
+Browse/save florists, photographers, videographers, caterers, cake makers, DJs/bands, stationery, decorators, cars, accommodation, hair/makeup, dress shops, suit hire, seamstresses and shoes
+â†’ Supplier hub |  |  |  | 
+â†“
+8. Wedding outfits
+Plan dress/outfit, alterations, shoes, accessories, suits, fittings and collection dates
+â†’ Outfit tracker |  |  |  | 
+â†“
+9. Bridesmaids / wedding party
+Add bridesmaids/attendants, outfits, fittings, bouquets, responsibilities, travel and gifts
+â†’ Wedding-party board |  |  |  | 
+â†“
+10. Best man / groomsmen
+Add best man/groomsmen, suits, fittings, rings, speech, transport and responsibilities
+â†’ Best-man board |  |  |  | 
+â†“
+11. Hen / bachelorette
+Set organiser, attendees, budget, date, travel, stay, activities and payments
+â†’ Event planner |  |  |  | 
+â†“
+12. Stag / bachelor
+Set organiser, attendees, budget, date, travel, stay, activities and payments
+â†’ Event planner |  |  |  | 
+â†“
+13. Ceremony details
+Plan readings, vows, music, rings, order, witnesses, registrar/celebrant details and rehearsal
+â†’ Ceremony plan |  |  |  | 
+â†“
+14. Reception details
+Plan seating, menu, drinks, cake, dÃ©cor, flowers, speeches, entertainment, timings and accessibility
+â†’ Reception plan |  |  |  | 
+â†“
+15. Invitations & stationery
+Plan save-the-dates, invitations, RSVP deadline, menus, place cards, signage and thank-you cards
+â†’ Stationery board |  |  |  | 
+â†“
+16. Gift registry
+Create registry links, preferences, charity option and thank-you tracking
+â†’ Registry |  |  |  | 
+â†“
+17. Honeymoon
+Set destination, budget, passports, insurance, bookings, packing and travel admin
+â†’ Honeymoon planner |  |  |  | 
+â†“
+18. Final month
+Confirm suppliers, final payments, numbers, fittings, licences/admin, emergency kit, timings and contact sheet
+â†’ Final countdown |  |  |  | 
+â†“
+19. Wedding day
+Show compact run sheet, contacts, payments/tips, rings, documents and handover tasks
+â†’ Wedding-day view |  |  |  | 
+â†“
+20. After wedding
+Track returns, final invoices, thank-yous, photos, outfit care, gift acknowledgements, legal/name-change admin if chosen and honeymoon follow-ups
+â†’ Completed wedding record |  |  |  | 
+### sheet9
+Build Area | Requirement
+Affiliate links | Affiliate/sponsored links must be clearly labelled and should appear contextually, not overwhelm the planning experience.
+Provider saving | Allow user to save provider, quote, contact, deposit, booking status and notes back into the relevant checklist.
+Crew | Partner/family/wedding or moving Crew can take multiple roles; sharing is permission-based.
+Reminders | Use countdowns and gentle prompts; overdue items should offer reschedule, delegate or dismiss.
+Documents | Track requirement/status/location; avoid asking users to store sensitive document contents unless necessary.
+Jurisdiction | Legal/marriage/mortgage requirements vary; app should ask location and direct users to current official requirements rather than assume one universal list.
+Cross-pack integration | Connect Travel, Shopping, Life Admin, Finance, Appointments, Pets and Family where useful without duplicating data.
+
+
+
+===== Ready_4_Wellbeing_User_Flow =====
+
+### sheet1
+Ready 4 Wellbeing |  |  |  |  |  |  | 
+Gentle structure for mornings, hydration, movement, sleep and gratitude â€” supportive, not pressured. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Wellbeing |  |  |  |  |  | 
+Tier | Free |  |  |  |  |  | 
+Purpose | Gentle structure for mornings, hydration, movement, sleep and gratitude â€” supportive, not pressured. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Choose focus | Select morning, hydration, movement, sleep or gratitude | Encourage only a few chosen anchors | Gentle setup prompt | Too much selected? | No Crew by default | Wellbeing home
+2 | Morning | Tick chosen morning anchors | Show one small step at a time | Optional morning prompt | Skipped? | No judgement | Morning card
+3 | Hydration | Choose reminder pattern if wanted | Send user-controlled prompts | Hydration nudge | Snooze/disable? | None | Simple log
+4 | Movement | Choose flexible movement goal | Offer a small scheduled prompt | Movement nudge | Not today? | Reschedule easily | Movement card
+5 | Evening | Select wind-down, gratitude or sleep-prep steps | Show short reset | Evening prompt | Skipped? | No penalty | Evening card
+6 | Reflect | Review what helped this week | Summarise patterns without scoring worth | Optional weekly reflection | Change routine? | None | Adjusted routine
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Wellbeing â€” End-to-End User Journey |  |  |  |  |  | 
+1. Choose focus
+Select morning, hydration, movement, sleep or gratitude
+â†’ Wellbeing home |  |  |  | 
+â†“
+2. Morning
+Tick chosen morning anchors
+â†’ Morning card |  |  |  | 
+â†“
+3. Hydration
+Choose reminder pattern if wanted
+â†’ Simple log |  |  |  | 
+â†“
+4. Movement
+Choose flexible movement goal
+â†’ Movement card |  |  |  | 
+â†“
+5. Evening
+Select wind-down, gratitude or sleep-prep steps
+â†’ Evening card |  |  |  | 
+â†“
+6. Reflect
+Review what helped this week
+â†’ Adjusted routine |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_4_Work_User_Flow =====
+
+### sheet1
+Ready 4 Work |  |  |  |  |  |  | 
+Top 3 priorities, meeting prep, follow-ups and breaks â€” structured workdays without overwhelm. |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Field | Detail |  |  |  |  |  | 
+Pack | Ready 4 Work |  |  |  |  |  | 
+Tier | Paid |  |  |  |  |  | 
+Purpose | Top 3 priorities, meeting prep, follow-ups and breaks â€” structured workdays without overwhelm. |  |  |  |  |  | 
+Design Principle | Calm, supportive, low-friction and non-judgemental |  |  |  |  |  | 
+Support Model | User remains in control; Crew/help is optional and permission-based |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+### sheet2
+Step | Stage | User Input / Action | App Logic / Response | Nudge / Prompt | Decision Point | Crew / Help Option | Output
+1 | Start day | Open today's work view | Show tasks, meetings and breaks in one calm screen | Morning prompt | Too much showing? | Optional support sharing | Today view
+2 | Choose Top 3 | Select three priorities | Pin Top 3 and park everything else | Focus nudge | Priority blocked? | Ask colleague/Crew for help | Top 3 board
+3 | Meeting prep | Open upcoming meeting and add key points | Create purpose / prep / documents mini-checklist | Pre-meeting nudge | Prep incomplete? | Delegate prep item | Meeting-ready card
+4 | Focus & breaks | Work through tasks and mark progress | Keep one-next-step visible | Break prompt | Long focus stretch? | None required | Progress view
+5 | Follow-ups | Capture actions after meetings/messages | Convert actions to owned tasks | Follow-up reminder | Owner unclear? | Assign or request help | Follow-up list
+6 | Close day | Review done / moved / carry-forward | Roll unfinished work forward without judgement | End-day reset | Tomorrow overloaded? | Delegate selected items | Tomorrow-ready view
+### sheet3
+Input Type | Examples | Required? | Used For | Validation / Guardrail | Stored / Reused
+Core details | Names, dates, times, categories | Usually | Build tasks and timelines | Ask only for what the feature needs | Yes where useful
+Recurring pattern | Daily / weekly / monthly / one-off | Optional | Create reminders and repeat cycles | Easy pause, edit and stop | Yes
+Priority / timing | Now, later, due date, countdown | Optional | Order what is shown | Avoid false urgency | Yes
+Crew / support | Invite, assign, share, request help | Optional | Shared responsibility | Permission-based and user-controlled | Yes
+Notes / documents | Questions, references, locations, attachments | Optional | Preparation and records | Minimise sensitive data | Yes
+Completion status | Done, skipped, snoozed, delegated | For tracked tasks | Update dashboard | No shame or streak punishment | Yes
+### sheet4
+Rule Area | Recommended Behaviour | Avoid
+Tone | Calm, practical, neutral and supportive | Guilt, judgement, panic or infantilising language
+Reminder frequency | User-controlled; sensible defaults; snooze and pause available | Notification overload
+Overdue items | Resurface gently and offer reschedule/delegate | Red warnings unless genuinely safety-critical
+Completion | Acknowledge simply and move on | Pressure-heavy streaks unless user opts in
+Crew escalation | Only when the user has enabled sharing/escalation | Automatic disclosure
+Safety / boundaries | Make pack boundaries explicit where relevant | Presenting organisational help as professional advice
+### sheet5
+Ready 4 Work â€” End-to-End User Journey |  |  |  |  |  | 
+1. Start day
+Open today's work view
+â†’ Today view |  |  |  | 
+â†“
+2. Choose Top 3
+Select three priorities
+â†’ Top 3 board |  |  |  | 
+â†“
+3. Meeting prep
+Open upcoming meeting and add key points
+â†’ Meeting-ready card |  |  |  | 
+â†“
+4. Focus & breaks
+Work through tasks and mark progress
+â†’ Progress view |  |  |  | 
+â†“
+5. Follow-ups
+Capture actions after meetings/messages
+â†’ Follow-up list |  |  |  | 
+â†“
+6. Close day
+Review done / moved / carry-forward
+â†’ Tomorrow-ready view |  |  |  | 
+### sheet6
+Build Area | Notes
+Navigation | Pack home should prioritise Today / Upcoming / Add / Review rather than dense settings.
+Progressive disclosure | Ask for the minimum first; reveal advanced options only when useful.
+Accessibility | Large tap targets, readable contrast, voice entry where possible, minimal cognitive load.
+Personalisation | User controls reminder timing, wording, frequency and visible sections.
+Crew | Optional, role-based and permission-based; support should never remove user control.
+Data | Store only what supports the feature and make edit/delete/export straightforward.
+Cross-pack reuse | Reuse dates, people, locations and recurring items across Ready4 packs where permitted.
+
+
+
+===== Ready_for_Home_User_Journey =====
+
+### sheet1
+READY FOR HOME â€” USER JOURNEY FLOW |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | 
+Daily reset, cleaning, bins, maintenance and bills â€” without overwhelm. |  |  |  |  |  |  |  |  | 
+Stage | User Moment | User Input | Nudge Me Ready Action | What User Sees | Choice / Decision | Next Step | Crew / Sharing | Outcome | Build Notes
+1. Activate | Adds Ready for Home | Tap Add ReadyPack | Activates pack and opens light setup | Welcome + pack benefits | Start setup / Skip | Quick Setup or Today | Optional | Immediately usable | Never force full onboarding
+2. Quick Setup | Adds household basics | Members, bins, bills, reset and nudge preferences | Creates initial household rhythm | One simple question at a time | Answer / Skip / Later | Today view | Invite Crew optional | Useful without overload | Progressive setup
+3. Today | Checks what matters | Usually none | Prioritises relevant home items | Reset â€¢ Bins â€¢ Home â€¢ Bills â€¢ One Thing | Now / Later / Skip / Help | Relevant tool | Crew where useful | Small manageable day | Do not show full backlog
+4. Daily Reset | Needs a baseline reset | 5 / 10 / 20 mins / Full | Builds short room-based sequence | One small action at a time | Done / Next / Stop | Return to Today | Can share | Home feels manageable | Stopping is valid
+5. Cleaning | A clean is due | Task/frequency or existing schedule | Spreads jobs realistically | One suggested cleaning job | Now / Tomorrow / Weekend / Skip | Complete or move | Assign / Ask Crew | Cleaning stays controlled | No red overdue warnings
+6. Bins | Collection approaching | Collection pattern entered once | Calculates next bin reminder | Tonight / bedtime / morning nudge | Done / Later | Next collection | Shared reminder optional | Bins remembered | Support alternate weeks
+7. Quick Capture | Notices a job at wrong time | Type or voice the issue | Classifies and stores it | Captured â€” nothing needed now | Leave / Set reminder | Maintenance queue | Can send to Crew | Leaves user's head | Natural language first
+8. Maintenance | Repair/service needs action | Job + optional date/photo/note | Tracks and resurfaces sensibly | Maintenance card | Do / Find someone / Crew / Later | Complete or move | Crew ownership | Jobs aren't forgotten | Recurring service support
+9. Bills | Payment/renewal approaching | Bill, date, frequency, DD/manual | Uses payment-type reminder logic | Due soon / account ready / pay now | Paid / Good / Later / Crew | Next due date | Optional shared admin | Bills remembered | Not a budgeting app
+10. Overwhelm | Feels unable to face list | Tap I'm overwhelmed | Hides backlog and shrinks tasks | One tiny action | Done / Another / Enough | Return when ready | Ask Crew | Pressure reduces | Override normal task view
+11. Energy Mode | Capacity is limited | 5 mins / 15 mins / Some energy | Filters by effort/capacity | Realistic small choices | Pick one / Not today | Complete or return | Shared tasks possible | Home adapts to user | Capacity before task list
+12. Weekly Reset | Looks at week ahead | Optional check-in | Summarises next 7 days | Cleaning â€¢ Bins â€¢ Maintenance â€¢ Bills | Prioritise / Move / Share / Ignore | New week Today | Crew ownership visible | Knows what matters | Keep summary small
+13. Completion | Task done, moved or skipped | Tap outcome | Updates future reminders | Short positive acknowledgement | No further action | Back to Today | Notify Crew if relevant | No repeated nagging | Done must stop reminders
+### sheet2
+READY FOR HOME â€” AT-A-GLANCE PROCESS |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+ACTIVATE  â†’  LIGHT SETUP  â†’  TODAY  â†’  RIGHT TOOL  â†’  CHOICE  â†’  DONE / MOVED / SHARED  â†’  READY FOR NEXT TIME |  |  |  |  |  |  | 
+TODAY |  | What does my home need today? |  |  |  |  | 
+ |  | Shows only what matters now. |  |  |  |  | 
+ |  | Reset â€¢ Bins â€¢ Home â€¢ Bills â€¢ One Thing |  |  |  |  | 
+DAILY RESET |  | Make the home manageable |  |  |  |  | 
+ |  | 5 / 10 / 20 mins or Full Reset. |  |  |  |  | 
+ |  | One small action at a time |  |  |  |  | 
+CLEANING |  | Keep on top without a huge schedule |  |  |  |  | 
+ |  | Jobs spread realistically. |  |  |  |  | 
+ |  | Now â€¢ Tomorrow â€¢ Weekend â€¢ Skip |  |  |  |  | 
+BINS |  | Remember collection days |  |  |  |  | 
+ |  | Pattern entered once. |  |  |  |  | 
+ |  | Timely reminders, then stop |  |  |  |  | 
+QUICK CAPTURE |  | Get it out of my head |  |  |  |  | 
+ |  | Type it or say it. |  |  |  |  | 
+ |  | Store now â€” decide later |  |  |  |  | 
+MAINTENANCE |  | Don't lose household jobs |  |  |  |  | 
+ |  | Repairs, servicing and renewals. |  |  |  |  | 
+ |  | Do â€¢ Find someone â€¢ Crew â€¢ Later |  |  |  |  | 
+BILLS |  | Remember household admin |  |  |  |  | 
+ |  | DD and manual logic differ. |  |  |  |  | 
+ |  | Paid â€¢ All good â€¢ Remind me |  |  |  |  | 
+OVERWHELM |  | Make today smaller |  |  |  |  | 
+ |  | Hide the backlog. |  |  |  |  | 
+ |  | One tiny action â€” enough |  |  |  |  | 
+ENERGY MODE |  | Match home to capacity |  |  |  |  | 
+ |  | 5 mins â€¢ 15 mins â€¢ Some energy |  |  |  |  | 
+ |  | Offer realistic tasks only |  |  |  |  | 
+WEEKLY RESET |  | See the week ahead |  |  |  |  | 
+ |  | Small summary across the home. |  |  |  |  | 
+ |  | Prioritise â€¢ Move â€¢ Share â€¢ Ignore |  |  |  |  | 
+### sheet3
+READY FOR HOME â€” BUILD / PRODUCT LOGIC |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 
+Module | Trigger | Required Inputs | Optional Inputs | System Behaviour | Primary Actions | Guardrail | Data to Retain
+Today | App open / scheduled nudge | Active Home pack | Current capacity | Rank and show small number of relevant items | Open / Later / Skip | No giant backlog | Choices + task state
+Daily Reset | User selects reset | Time available | Rooms | Generate short ordered reset | Done / Next / Stop | Stopping is valid | Preference + completion
+Cleaning | Due rule / added job | Task | Frequency / room | Spread workload | Now / Move / Skip | No shame language | Last done + next due
+Bins | Collection approaching | Waste type + schedule | Reminder time | Calculate next collection | Done / Later | Stop after done | Collection pattern
+Quick Capture | Text / voice | Natural-language item | Date / photo / note | Classify and store | Leave / Remind / Share | No forced planning | Captured item
+Maintenance | Due / captured job | Job | Target / recurrence | Resurface sensibly | Do / Find / Crew / Later | Avoid nagging | Status + owner + date
+Bills | Due date approaching | Bill + date + type | Amount / frequency | DD/manual reminders | Paid / Good / Later | Not budgeting | Next due + status
+Overwhelm | User taps overwhelm | None | Today items | Hide normal list and simplify | Done / Another / Enough | One action at a time | Minimal session state
+Energy Mode | Capacity selected | Capacity band | Preferences | Filter tasks by effort | Pick / Not today | Capacity beats urgency except safety | Capacity preference
+Weekly Reset | Weekly prompt | Active tasks | Crew ownership | Summarise next 7 days | Prioritise / Move / Share | Keep it small | Weekly decisions
+

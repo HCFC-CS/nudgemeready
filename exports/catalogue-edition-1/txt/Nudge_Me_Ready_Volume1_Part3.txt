@@ -1,0 +1,17 @@
+Nudge Me ReadyVolume 1 • Brand Book & Platform GuidePart 3
+The Nudge Ecosystem
+Nudge Me Ready is built as an ecosystem rather than a single reminder tool. Every feature is designed to work together so users receive the right support at the right moment.Core pillars:• ReadyPacks• Smart Nudges• AI Coach• Crew• Calendar & Task Management• Voice Capture• Location Awareness• Rewards & Progress• Integrations
+Feature Architecture
+ReadyPacks provide structured routines. AI Coach personalises advice. Crew enables trusted collaboration. Smart Nudges deliver reminders at the best time, while location services, voice capture and calendar integration reduce manual effort.
+Subscription Model
+Free• Core reminders• Limited ReadyPacks• Basic AI interactionsPremium• Unlimited ReadyPacks• Advanced AI Coach• Unlimited Crew• Location automations• Voice features• Personal insightsProfessional• Multi-user management• Client dashboards• Reporting• Organisation-wide ReadyPack deployment• Priority support
+Privacy & Trust
+Privacy is fundamental. Users control who can view or interact with their information. Data sharing is always explicit, transparent and revocable. Sensitive information is protected using modern security practices and privacy-by-design principles.
+Visual Identity
+Primary Palette• Warm Taupe• Baby Blue• Soft Grey• Accent GoldThe interface should feel calm, welcoming and uncluttered with generous spacing, rounded corners and accessible typography.
+Iconography
+The product uses simple, recognisable icons to communicate quickly:🤖 AI Coach👥 Crew📍 Location🎙 Voice✅ ReadyPack⭐ Achievements📅 Calendar💊 Medication🏠 Home💼 Work
+Publication Style Guide
+All future publications should maintain:• Clean editorial layouts• Large headings• Minimalist colour use• High-quality illustrations• Consistent feature badges• Product-card layouts• Ample white space• Professional photography or illustrations
+Transition to Volume 2
+Volume 2 begins the commercial ReadyPack Collection. Each ReadyPack will be presented as a premium product with dedicated pages covering benefits, included content, AI support, Crew features, in-app purchase positioning and bundle recommendations.

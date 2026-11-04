@@ -33,6 +33,7 @@ const roleCycle: CrewRole[] = ["captain", "guardian", "guide", "anchor", "cheerl
 
 /**
  * Single Crew area: people supporting you, people you support, and organisation (when available).
+ * Invite is the hub action. Ask for help stays on Capture / the item Ask chip — not here.
  */
 export function CrewHubScreen() {
   const navigation = useNavigation<any>();

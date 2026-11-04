@@ -61,6 +61,20 @@ describe("appointmentReminders", () => {
     expect(next.cancel[0]?.sourceTemplateId).toBe("appt-pre-1d");
   });
 
+  it("creates the same pre-reminder chips for events", () => {
+    const parent = createItem({ title: "Concert", type: "event", startDate: "2026-06-15T18:00:00.000Z" });
+    const eventAt = new Date("2026-06-15T18:00:00.000Z");
+    const children = syncAppointmentReminderChildren({
+      parent,
+      appointmentAt: eventAt,
+      selected: ["1 day before"],
+      existingChildren: []
+    });
+    expect(children.upsert).toHaveLength(1);
+    expect(children.upsert[0]?.notes).toMatch(/event/i);
+    expect(children.upsert[0]?.parentId).toBe(parent.id);
+  });
+
   it("detects selected chips from existing children", () => {
     const child = createItem({
       title: "1 day before — Dentist",

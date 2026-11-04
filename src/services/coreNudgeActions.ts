@@ -10,7 +10,7 @@ export const NUDGE_INTENT_CATEGORIES: NudgeIntentCategory[] = [
   {
     intent: "remember",
     title: "Remember it",
-    subtitle: "Don't let me forget",
+    subtitle: "Help me remember",
     icon: "notifications-outline"
   },
   {

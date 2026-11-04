@@ -17,6 +17,8 @@ import { useNudgeItems } from "../hooks/useNudgeItems";
 import { useProfile } from "../hooks/useProfile";
 import { useReadyPacks } from "../hooks/useReadyPacks";
 import { READY_PACK_STORE_BILLING_ENABLED } from "../services/readyPackEntitlements";
+import { eraseLocalAppData, shareLocalDataExport } from "../services/localDataPortability";
+import { READY_PACKS_SHOP_LABEL } from "../content/ready4Copy";
 import { useVoiceCaptureSettings } from "../hooks/useVoiceCaptureSettings";
 import { formatAlexaLinkCodeForSpeech } from "../services/alexaBridge";
 import {
@@ -63,6 +65,8 @@ export function SettingsScreen() {
   } = useAlexaLink();
   const [isClearingNudges, setIsClearingNudges] = useState(false);
   const [isRestoringPurchases, setIsRestoringPurchases] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
+  const [isErasing, setIsErasing] = useState(false);
 
   const [prefsDraft, setPrefsDraft] = useState<AppPreferences>(defaultAppPreferences);
   const [savedPrefsSnapshot, setSavedPrefsSnapshot] = useState<AppPreferences>(defaultAppPreferences);
@@ -285,6 +289,12 @@ export function SettingsScreen() {
           onValueChange={(value) => void handlePushNotifications(value)}
         />
         <ToggleRow
+          label="Hide reminder text on lock screen"
+          value={prefsDraft.hideLockScreenContent}
+          onValueChange={(value) => patchPrefs({ hideLockScreenContent: value })}
+          helpText="Shows a generic Nudge me Ready banner instead of the nudge title."
+        />
+        <ToggleRow
           label="Quiet hours"
           value={prefsDraft.quietHours}
           onValueChange={(value) => void handleQuietHours(value)}
@@ -472,7 +482,7 @@ export function SettingsScreen() {
       <SoftCard>
         <SectionHeading
           title="Privacy & support"
-          info="Your data is encrypted on this phone. Open privacy & support for how app lock and permissions work, or help with sign-in, invites, or TestFlight. Terms of Use cover missed reminders and location features."
+          info="Your data is encrypted on this phone. App lock hides the screens; it does not re-encrypt the data with your PIN. Open privacy & support for permissions, optional Alexa, and how to export or erase data."
         />
         <Button tone="quiet" onPress={() => navigation.navigate("LegalInfo")}>
           Open privacy & support
@@ -485,7 +495,7 @@ export function SettingsScreen() {
       <SoftCard>
         <SectionHeading
           title="Data and backup"
-          info="Cloud backup is not available yet. Your data stays on this phone. Clearing nudges cannot be undone."
+          info="Cloud backup is not available yet. Your data stays on this phone. Export copies what is stored here. Clearing or erasing cannot be undone."
         />
         <ToggleRow
           label="Backup Nudge me Ready data"
@@ -494,6 +504,25 @@ export function SettingsScreen() {
           note="Not available yet"
           disabled
         />
+        <Button
+          tone="quiet"
+          disabled={isExporting}
+          onPress={() => {
+            void (async () => {
+              setIsExporting(true);
+              try {
+                await shareLocalDataExport();
+                setNotice("Export ready. Keep the file somewhere private.");
+              } catch (caught) {
+                setNotice(caught instanceof Error ? caught.message : "Could not export just now.");
+              } finally {
+                setIsExporting(false);
+              }
+            })();
+          }}
+        >
+          {isExporting ? "Preparing export…" : "Export my data"}
+        </Button>
         <AppText variant="caption" style={styles.placeMeta}>
           {items.length
             ? `${items.length} nudge${items.length === 1 ? "" : "s"} on this device`
@@ -693,15 +722,57 @@ export function SettingsScreen() {
         >
           {isClearingNudges ? "Clearing…" : "Clear all nudges"}
         </Button>
+        <Button
+          tone="warning"
+          disabled={isErasing}
+          onPress={() => {
+            Alert.alert(
+              "Erase everything on this phone?",
+              "This removes nudges, crew, money, packs, rewards, attachments, profile, and app lock from this device. It cannot be undone. Close the app fully afterwards.",
+              [
+                { text: "Cancel", style: "cancel" },
+                {
+                  text: "Erase everything",
+                  style: "destructive",
+                  onPress: () => {
+                    Alert.alert("Please confirm", "Erase all Nudge me Ready data on this phone?", [
+                      { text: "Cancel", style: "cancel" },
+                      {
+                        text: "Erase",
+                        style: "destructive",
+                        onPress: () => {
+                          void (async () => {
+                            setIsErasing(true);
+                            try {
+                              await clearAllNudgeItems();
+                              await eraseLocalAppData();
+                              setNotice("Everything on this phone was removed. Close the app fully, then open it again.");
+                            } catch {
+                              setNotice("Could not erase everything. Try closing the app and trying again.");
+                            } finally {
+                              setIsErasing(false);
+                            }
+                          })();
+                        }
+                      }
+                    ]);
+                  }
+                }
+              ]
+            );
+          }}
+        >
+          {isErasing ? "Erasing…" : "Erase everything on this phone"}
+        </Button>
       </SoftCard>
 
       <SoftCard>
         <SectionHeading
-          title="ReadyPack purchases"
+          title={`${READY_PACKS_SHOP_LABEL} purchases`}
           info={
             READY_PACK_STORE_BILLING_ENABLED
-              ? "Restore ReadyPack purchases you already made on this Apple ID or Google account."
-              : "App Store and Play Billing purchases are not enabled in this version. Included ReadyPacks install for free — you will not be charged. Restore purchases will appear here when store billing goes live."
+              ? `Restore ${READY_PACKS_SHOP_LABEL} purchases you already made on this Apple ID or Google account.`
+              : `App Store and Play Billing purchases are not enabled in this version. Included ${READY_PACKS_SHOP_LABEL} install for free — you will not be charged. Restore purchases will appear here when store billing goes live.`
           }
         />
         {READY_PACK_STORE_BILLING_ENABLED ? (

@@ -74,6 +74,7 @@ export function SplashScreen({ navigation, route }: Props) {
     beginForgotPasswordWithRecoveryCode,
     beginForgotPasswordWithEmailLink,
     beginForgotPasswordWithEmailToken,
+    authorizeCrewUnlockRecovery,
     emailSupportForRecovery,
     cancelPasswordRecovery,
     completePasswordReset,
@@ -602,6 +603,7 @@ export function SplashScreen({ navigation, route }: Props) {
           setCrewUnlockStatus("approved");
           // Small delay so the user sees the "Approved!" message before moving on.
           setTimeout(() => {
+            authorizeCrewUnlockRecovery();
             setResetType(settings.credentialType);
             setStep("reset");
             setMessage("Your captain approved. Choose a new PIN or password.");

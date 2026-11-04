@@ -2,6 +2,8 @@ import * as Notifications from "expo-notifications";
 import * as Speech from "expo-speech";
 
 import { resolveItemCreator } from "./itemPermissions";
+import { lockScreenNotificationCopy } from "./lockScreenNotificationCopy";
+import { speechVoiceOptions } from "./textToSpeech";
 import { adjustDateForQuietHours, shouldAllowNotifications } from "./notificationPrefs";
 import type { NudgeItem } from "../types/nudge";
 
@@ -21,7 +23,7 @@ export function playSpeakingReminder(item: NudgeItem) {
     return;
   }
   Speech.stop();
-  Speech.speak(text);
+  Speech.speak(text, speechVoiceOptions());
 }
 
 export async function cancelSpeakingReminderNotifications(item: NudgeItem) {
@@ -75,7 +77,7 @@ export async function syncSpeakingReminderNotifications(item: NudgeItem): Promis
   if (hasValidDate && reminderDate) {
     ids.push(
       await Notifications.scheduleNotificationAsync({
-        content: buildNudgeeNotificationContent(item, speakingText, "initial"),
+        content: buildNudgeeNotificationContent(item, speakingText, "initial", gate.prefs),
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminderDate }
       })
     );
@@ -84,7 +86,7 @@ export async function syncSpeakingReminderNotifications(item: NudgeItem): Promis
   if (item.nudgeEveryTenMinutesUntilDone) {
     ids.push(
       await Notifications.scheduleNotificationAsync({
-        content: buildNudgeeNotificationContent(item, speakingText, "repeat"),
+        content: buildNudgeeNotificationContent(item, speakingText, "repeat", gate.prefs),
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
           seconds: TEN_MINUTES_SECONDS,
@@ -95,11 +97,16 @@ export async function syncSpeakingReminderNotifications(item: NudgeItem): Promis
   }
 
   if (item.notifyNudgerIfNotDone) {
+    const nudgerCopy = lockScreenNotificationCopy(
+      gate.prefs,
+      "Gentle check-in",
+      `${item.title} is still open if you need it — no pressure.`
+    );
     ids.push(
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: "Gentle check-in",
-          body: `${item.title} is still open if you need it — no pressure.`,
+          title: nudgerCopy.title,
+          body: nudgerCopy.body,
           data: {
             itemId: item.id,
             role: "nudger",
@@ -156,7 +163,7 @@ export function handleSpeakingReminderNotification(
   const speakText = data.speakText ?? notification.request.content.body;
   if (speakText) {
     Speech.stop();
-    Speech.speak(String(speakText));
+    Speech.speak(String(speakText), speechVoiceOptions());
   }
   return undefined;
 }
@@ -164,7 +171,8 @@ export function handleSpeakingReminderNotification(
 function buildNudgeeNotificationContent(
   item: NudgeItem,
   speakingText: string,
-  phase: "initial" | "repeat"
+  phase: "initial" | "repeat",
+  prefs: { hideLockScreenContent: boolean }
 ) {
   const title = phase === "initial" ? item.title : `Reminder: ${item.title}`;
   const body =
@@ -172,10 +180,11 @@ function buildNudgeeNotificationContent(
     (phase === "repeat"
       ? "This reminder repeats every 10 minutes until you mark it done."
       : "Your reminder is ready.");
+  const visible = lockScreenNotificationCopy(prefs, title, body);
 
   return {
-    title,
-    body,
+    title: visible.title,
+    body: visible.body,
     sound: true,
     data: {
       itemId: item.id,

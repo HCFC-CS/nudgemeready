@@ -4,6 +4,8 @@ const APP_PREFERENCES_KEY = "nudge-me:app-preferences";
 
 export type AppPreferences = {
   pushNotifications: boolean;
+  /** Hide nudge titles and notes on the lock-screen banner. */
+  hideLockScreenContent: boolean;
   emailNotifications: boolean;
   quietHours: boolean;
   dailySummary: boolean;
@@ -11,6 +13,12 @@ export type AppPreferences = {
   cloudBackup: boolean;
   tone: string;
   appearance: string;
+  voiceLanguage?: string;
+  voicePitch?: number;
+  voiceRate?: number;
+  characterKey?: string;
+  characterName?: string;
+  characterAvatar?: string;
   focusTimer: string;
   defaultReminder: string;
   voiceCapture: boolean;
@@ -22,6 +30,7 @@ export type AppPreferences = {
 
 export const defaultAppPreferences: AppPreferences = {
   pushNotifications: false,
+  hideLockScreenContent: false,
   emailNotifications: false,
   quietHours: true,
   dailySummary: false,
@@ -50,6 +59,18 @@ export async function loadAppPreferences(): Promise<AppPreferences> {
   }
 }
 
+const preferenceListeners = new Set<(preferences: AppPreferences) => void>();
+
+export function subscribeAppPreferences(listener: (preferences: AppPreferences) => void) {
+  preferenceListeners.add(listener);
+  return () => {
+    preferenceListeners.delete(listener);
+  };
+}
+
 export async function saveAppPreferences(preferences: AppPreferences) {
   await setEncryptedItem(APP_PREFERENCES_KEY, JSON.stringify(preferences));
+  for (const listener of preferenceListeners) {
+    listener(preferences);
+  }
 }

@@ -71,6 +71,7 @@ export function NudgeFlowActions({
           onPress={onLater}
           disabled={!editable}
           tone="quiet"
+          accessibilityLabel="Later — choose 15 minutes, 1 hour, or tomorrow morning"
         />
         <ActionChip
           icon="people-outline"
@@ -96,13 +97,15 @@ function ActionChip({
   label,
   onPress,
   disabled,
-  tone
+  tone,
+  accessibilityLabel
 }: {
   icon: keyof typeof Ionicons.glyphMap;
   label: string;
   onPress: () => void;
   disabled?: boolean;
   tone: "save" | "done" | "quiet" | "danger";
+  accessibilityLabel?: string;
 }) {
   const iconColor =
     tone === "save"
@@ -116,7 +119,7 @@ function ActionChip({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
