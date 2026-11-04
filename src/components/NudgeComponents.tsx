@@ -1,6 +1,6 @@
-import { useEffect, useId, useMemo, useRef, useState, type PropsWithChildren } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type PropsWithChildren } from "react";
 import { Pressable, StyleSheet, TextInput, Vibration, View, type PressableProps, type StyleProp, type ViewStyle } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { type MockContact } from "../data/mockData";
@@ -18,7 +18,9 @@ import {
   type DeviceContact
 } from "../services/deviceContacts";
 import { contactFavoriteKey, toggleFavoriteContactKey } from "../services/favoriteContactsStorage";
+import { isFieldEditable, isMutationDisabled } from "../services/itemPermissions";
 import { speakListeningHint, speakToggleAccessibilityLabel } from "../services/speechCapture";
+import { speechAvailability, speechUnavailableCopy } from "../services/speechRecognition";
 import { releasePlaybackForMicrophone } from "../services/textToSpeech";
 import { colors, radii, shadows, spacing } from "../theme/theme";
 import { Button } from "./Button";
@@ -133,7 +135,7 @@ export function PrimaryButton(
   props: PropsWithChildren<Omit<PressableProps, "style"> & { style?: StyleProp<ViewStyle>; size?: "default" | "compact" }>
 ) {
   const edit = useOptionalItemEdit();
-  const disabled = props.disabled ?? (edit ? !edit.editable : false);
+  const disabled = isMutationDisabled(props.disabled, edit?.editable);
   return <Button {...props} tone="primary" disabled={disabled} />;
 }
 
@@ -141,7 +143,7 @@ export function SecondaryButton(
   props: PropsWithChildren<Omit<PressableProps, "style"> & { style?: StyleProp<ViewStyle>; size?: "default" | "compact" }>
 ) {
   const edit = useOptionalItemEdit();
-  const disabled = props.disabled ?? (edit ? !edit.editable : false);
+  const disabled = isMutationDisabled(props.disabled, edit?.editable);
   return <Button {...props} tone="quiet" disabled={disabled} />;
 }
 
@@ -157,7 +159,7 @@ export function CategoryChip({
   disabled?: boolean;
 }) {
   const edit = useOptionalItemEdit();
-  const isDisabled = disabled ?? (edit ? !edit.editable : false);
+  const isDisabled = isMutationDisabled(disabled, edit?.editable);
 
   return (
     <Button tone={selected ? "primary" : "quiet"} style={styles.chip} onPress={onPress} disabled={isDisabled || !onPress}>
@@ -372,10 +374,14 @@ export function VoiceCaptureButton({
   const edit = useOptionalItemEdit();
   const isEditable = edit?.editable ?? true;
   const voiceEnabled = voiceSettings?.enabled ?? true;
-  const useSpeech = voiceEnabled && speech.isAvailable;
+  const availability = speechAvailability(voiceEnabled);
+  const useSpeech = availability === "ready";
+  const unavailableCopy = speechUnavailableCopy(availability);
   const isListening = useSpeech ? speech.isListening || speech.isEngaged : fallbackListening;
   const liveText = useSpeech ? speech.transcript : fallbackInput;
   const mountedRef = useRef(true);
+  const editableRef = useRef(isEditable);
+  editableRef.current = isEditable;
   const resetRef = useRef(speech.reset);
   resetRef.current = speech.reset;
 
@@ -387,6 +393,14 @@ export function VoiceCaptureButton({
     };
   }, []);
 
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        resetRef.current();
+      };
+    }, [])
+  );
+
   useEffect(() => {
     if (!voiceEnabled || !isEditable) {
       resetRef.current();
@@ -394,12 +408,19 @@ export function VoiceCaptureButton({
   }, [voiceEnabled, isEditable]);
 
   async function startListening() {
-    if (!isEditable || speech.isBusyElsewhere) {
+    if (!mountedRef.current || !editableRef.current || speech.isBusyElsewhere) {
       return;
     }
     await releasePlaybackForMicrophone();
+    if (!mountedRef.current || !editableRef.current) {
+      return;
+    }
     if (useSpeech) {
       const started = await speech.start();
+      if (!mountedRef.current || !editableRef.current) {
+        resetRef.current();
+        return;
+      }
       if (started) {
         Vibration.vibrate(100);
       }
@@ -424,7 +445,7 @@ export function VoiceCaptureButton({
   async function captureText() {
     if (useSpeech) {
       const { capturedText, voiceNoteUrl } = await speech.finish();
-      if (!mountedRef.current || !capturedText) {
+      if (!mountedRef.current || !editableRef.current || !capturedText) {
         return;
       }
       onCaptured?.(capturedText, voiceNoteUrl);
@@ -436,7 +457,7 @@ export function VoiceCaptureButton({
     if (!capturedText) {
       return;
     }
-    onCaptured?.(capturedText, `mock-voice-note://${Date.now()}`);
+    onCaptured?.(capturedText, "");
     setFallbackInput("");
     setFallbackListening(false);
     Vibration.vibrate(160);
@@ -459,7 +480,8 @@ export function VoiceCaptureButton({
       <View style={styles.compactVoice}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={speakLabel}
+          accessibilityLabel={useSpeech ? speakLabel : unavailableCopy}
+          accessibilityState={{ disabled: !isEditable || speech.isBusyElsewhere, busy: isListening }}
           onPress={toggleSpeak}
           disabled={!isEditable}
           style={({ pressed }) => [
@@ -499,10 +521,10 @@ export function VoiceCaptureButton({
       return (
         <View style={styles.heroMicWrap}>
           <AppText variant="heading" style={styles.heroMicLabel}>
-            Voice works on iPhone
+            Type it instead
           </AppText>
           <AppText variant="muted" style={styles.heroMicHint}>
-            On this device, type what you want to remember. The microphone is for iPhone and iPad.
+            {unavailableCopy}
           </AppText>
           <TextInput
             value={fallbackInput}
@@ -519,7 +541,7 @@ export function VoiceCaptureButton({
               if (!capturedText || !isEditable) {
                 return;
               }
-              onCaptured?.(capturedText, `typed-note://${Date.now()}`);
+              onCaptured?.(capturedText, "");
               setFallbackInput("");
             }}
             disabled={!isEditable}
@@ -534,6 +556,7 @@ export function VoiceCaptureButton({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={speakLabel}
+          accessibilityState={{ disabled: !isEditable || speech.isBusyElsewhere, busy: isListening }}
           onPress={toggleSpeak}
           disabled={!isEditable}
           style={({ pressed }) => [
@@ -585,6 +608,7 @@ export function VoiceCaptureButton({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={speakLabel}
+          accessibilityState={{ disabled: !isEditable || speech.isBusyElsewhere, busy: isListening }}
         onPress={toggleSpeak}
         disabled={!isEditable}
         style={styles.voiceHero}
@@ -605,6 +629,7 @@ export function VoiceCaptureButton({
       </Pressable>
       <Button
         accessibilityLabel={speakLabel}
+          accessibilityState={{ disabled: !isEditable || speech.isBusyElsewhere, busy: isListening }}
         tone={isListening ? "primary" : idleTone}
         onPress={toggleSpeak}
         disabled={!isEditable}
@@ -702,7 +727,7 @@ const styles = StyleSheet.create({
     opacity: 0.82
   },
   backLabel: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "600"
   },
   softCard: {

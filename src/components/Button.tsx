@@ -26,7 +26,11 @@ export function Button({
   return (
     <Pressable
       {...props}
-      accessibilityRole="button"
+      accessibilityRole={props.accessibilityRole ?? "button"}
+      accessibilityState={{
+        ...props.accessibilityState,
+        disabled: Boolean(props.disabled) || Boolean(props.accessibilityState?.disabled)
+      }}
       style={({ pressed }) => [
         styles.base,
         styles[tone],
@@ -51,7 +55,7 @@ const styles = StyleSheet.create({
     justifyContent: "center"
   },
   compact: {
-    minHeight: 40,
+    minHeight: 44,
     paddingHorizontal: 12,
     borderRadius: radii.sm
   },
@@ -103,6 +107,6 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     fontSize: 15,
     textAlign: "center",
-    color: colors.danger
+    color: colors.warningInk
   }
 });

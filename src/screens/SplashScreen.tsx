@@ -1465,7 +1465,7 @@ const styles = StyleSheet.create({
   },
   profileName: {
     textAlign: "center",
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "600"
   },
   subtitle: {
@@ -1590,7 +1590,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs
   },
   linkLabel: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "600"
   },
   hint: {

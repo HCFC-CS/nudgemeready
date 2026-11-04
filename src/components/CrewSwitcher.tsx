@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md
   },
   closeLabel: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   }
 });

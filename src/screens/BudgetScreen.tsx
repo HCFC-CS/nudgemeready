@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     color: colors.primaryDark
   },
   toneSave: {
-    color: colors.accent
+    color: colors.text
   },
   leftBlock: {
     marginTop: spacing.sm,

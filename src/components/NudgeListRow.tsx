@@ -117,9 +117,11 @@ export function NudgeListRow({
         accessibilityState={{ checked: isDone }}
         onPress={onToggleDone}
         disabled={!onToggleDone}
-        style={[styles.check, isDone && styles.checkDone]}
+        style={styles.checkHit}
       >
-        {isDone ? <Ionicons name="checkmark" size={16} color={colors.onPrimary} /> : null}
+        <View style={[styles.check, isDone && styles.checkDone]}>
+          {isDone ? <Ionicons name="checkmark" size={16} color={colors.onPrimary} /> : null}
+        </View>
       </Pressable>
       <View style={styles.iconWrap}>
         <Ionicons name={icon} size={20} color={colors.accent} />
@@ -233,7 +235,7 @@ const styles = StyleSheet.create({
   typeLabel: {
     fontWeight: "700",
     letterSpacing: 0.6,
-    color: colors.accent,
+    color: colors.text,
     textTransform: "uppercase"
   },
   swipeWrap: {
@@ -289,7 +291,8 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs
   },
   actionChip: {
-    minHeight: 32,
+    minHeight: 44,
+    minWidth: 44,
     paddingHorizontal: spacing.sm,
     borderRadius: radii.pill,
     borderWidth: 1,
@@ -302,6 +305,12 @@ const styles = StyleSheet.create({
     color: colors.primaryDark,
     fontWeight: "700",
     fontSize: 12
+  },
+  checkHit: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center"
   },
   check: {
     width: 26,

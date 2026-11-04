@@ -414,7 +414,7 @@ const styles = StyleSheet.create({
     color: colors.mutedText
   },
   warning: {
-    color: colors.danger
+    color: colors.warningInk
   },
   error: {
     color: colors.danger

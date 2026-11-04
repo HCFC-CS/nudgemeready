@@ -313,7 +313,7 @@ export function HomeScreen() {
 
 const styles = StyleSheet.create({
   greeting: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700",
     letterSpacing: 0.3
   },

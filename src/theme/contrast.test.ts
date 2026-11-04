@@ -29,6 +29,14 @@ describe("action chip contrast", () => {
     expect(save.backgroundColor.toLowerCase()).not.toBe(brand.babyBlueSoft.toLowerCase());
   });
 
+  it("keeps small ink and warning text readable on ivory and the warning fill", () => {
+    expect(contrastRatio(brand.midnightBlue, brand.warmIvory)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(brand.midnightBlue, brand.ivoryElevated)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(brand.softRoseInk, brand.softRoseMuted)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(brand.softRoseInk, brand.warmIvory)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(brand.softGold, brand.warmIvory)).toBeLessThan(4.5);
+  });
+
   it("keeps Save, Sorted, Later, Ask, and Remove readable on the chip and taupe", () => {
     for (const palette of Object.values(actionChipColors)) {
       expect(contrastRatio(palette.color, palette.backgroundColor)).toBeGreaterThanOrEqual(4.5);

@@ -16,6 +16,11 @@ Notifications.setNotificationHandler({
   }
 });
 
+export async function hasNotificationPermission() {
+  const current = await Notifications.getPermissionsAsync();
+  return Boolean(current.granted);
+}
+
 export async function ensureNotificationPermission() {
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) {

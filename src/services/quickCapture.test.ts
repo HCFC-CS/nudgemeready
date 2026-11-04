@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 
 import { CORE_NUDGE_ACTIONS } from "./coreNudgeActions";
-import { applyDefaultWhen, canQuickSave, defaultWhenIso, ensureFutureWhen, nextAfterQuickCapture } from "./quickCapture";
+import {
+  acceptCaptureSave,
+  applyDefaultWhen,
+  canQuickSave,
+  defaultWhenIso,
+  ensureFutureWhen,
+  nextAfterQuickCapture,
+  planCaptureFinish
+} from "./quickCapture";
 
 describe("quickCapture", () => {
   it("saves when there is a title", () => {
@@ -62,5 +70,34 @@ describe("quickCapture", () => {
     const now = new Date(2026, 8, 10, 11, 0, 0);
     const future = new Date(2026, 8, 11, 19, 0, 0).toISOString();
     expect(ensureFutureWhen(future, now)).toBe(future);
+  });
+
+  it("adds two hours without dropping the minutes", () => {
+    const nearSix = new Date(2026, 8, 10, 17, 40, 30);
+    const at = new Date(defaultWhenIso(nearSix));
+    expect(at.getHours()).toBe(19);
+    expect(at.getMinutes()).toBe(40);
+
+    const evening = new Date(2026, 8, 10, 18, 15, 0);
+    const later = new Date(defaultWhenIso(evening));
+    expect(later.getHours()).toBe(20);
+    expect(later.getMinutes()).toBe(15);
+  });
+
+  it("keeps a date the person already gave, even when it is in the past", () => {
+    const now = new Date(2026, 8, 10, 11, 0, 0);
+    const past = new Date(2020, 0, 1, 15, 0, 0).toISOString();
+    const fields = applyDefaultWhen({ reminderDate: past }, "reminder", now);
+    expect(fields.reminderDate).toBe(past);
+    expect(ensureFutureWhen(past, now)).toBe(past);
+  });
+
+  it("does not save a bare remind me, and ignores a second save tap", () => {
+    expect(planCaptureFinish("remind me")).toBe("stay");
+    expect(planCaptureFinish("Remind me to call mum")).toBe("save");
+    const first = acceptCaptureSave(false);
+    const second = acceptCaptureSave(first.inFlight);
+    expect(first.accepted).toBe(true);
+    expect(second.accepted).toBe(false);
   });
 });

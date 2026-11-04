@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Alert, Pressable, StyleSheet, TextInput, View } from "react-native";
 
 import { BackButton, PageHeader, PrimaryButton, SecondaryButton, SoftCard, VoiceCaptureButton } from "../components/NudgeComponents";
@@ -15,13 +15,17 @@ import {
   resolveSomethingElse,
   type UnifiedNudgeAction
 } from "../services/nudgeIntentCatalog";
-import { buildCapturePreview, resolveCaptureSave } from "../services/capturePreview";
+import { buildCapturePreview, captureSavedCopy, resolveCaptureSave } from "../services/capturePreview";
 import { playConfirmHaptic } from "../services/confirmHaptic";
 import { createItem } from "../services/nudgeItems";
+import { loadAppPreferences } from "../services/appPreferencesStorage";
+import { hasNotificationPermission } from "../services/notifications";
 import {
+  acceptCaptureSave,
   applyDefaultWhen,
   formatNudgeWhen,
-  nextAfterQuickCapture
+  isBareRemindMe,
+  planCaptureFinish
 } from "../services/quickCapture";
 import {
   enableGentleNudges,
@@ -45,6 +49,8 @@ export function CaptureScreen() {
   const [composeText, setComposeText] = useState("");
   const [voiceNoteUrl, setVoiceNoteUrl] = useState<string | undefined>();
   const [previewTitle, setPreviewTitle] = useState("");
+  const [frozenPreview, setFrozenPreview] = useState<ReturnType<typeof buildCapturePreview> | null>(null);
+  const savingRef = useRef(false);
 
   const installedPackIds = useMemo(
     () => packs.filter((pack) => pack.kind === "content" && isInstalled(pack.id)).map((pack) => pack.id),
@@ -65,12 +71,18 @@ export function CaptureScreen() {
     setStep("intent");
   }
 
-  function goHome() {
+  function clearCaptureDraft() {
+    savingRef.current = false;
     setStep("home");
     setActiveIntent(null);
     setComposeText("");
     setVoiceNoteUrl(undefined);
     setPreviewTitle("");
+    setFrozenPreview(null);
+  }
+
+  function goHome() {
+    clearCaptureDraft();
   }
 
   function goToNudges() {
@@ -78,22 +90,39 @@ export function CaptureScreen() {
   }
 
   async function offerAfterSave(item: NudgeItem) {
-    const when = formatNudgeWhen(item.reminderDate ?? item.startDate ?? item.dueDate);
-    const ask = await shouldOfferGentleNudgeAsk();
+    const whenIso = item.reminderDate ?? item.startDate ?? item.dueDate;
+    const when = formatNudgeWhen(whenIso);
+    const prefs = await loadAppPreferences();
+    let granted = false;
+    if (prefs.pushNotifications) {
+      try {
+        granted = await hasNotificationPermission();
+      } catch {
+        granted = false;
+      }
+    }
+    const copy = captureSavedCopy({
+      title: item.title,
+      whenLabel: when,
+      whenIso,
+      pushEnabled: prefs.pushNotifications,
+      permissionGranted: granted
+    });
+    const ask = !copy.canPromise && (await shouldOfferGentleNudgeAsk());
+    const body = ask
+      ? `${copy.body} Would you like a quiet reminder on this phone when it’s time?`
+      : copy.body;
     const change = {
       text: "Change",
       onPress: () => navigation.navigate("ItemDetails", { draft: item })
     };
     if (!ask) {
-      Alert.alert("Saved", `“${item.title}” is on your list. We’ll nudge you ${when}.`, [
-        change,
-        { text: "OK" }
-      ]);
+      Alert.alert("Saved", body, [change, { text: "OK" }]);
       return;
     }
     Alert.alert(
       "Saved",
-      `“${item.title}” is on your list. We’ll nudge you ${when}. Would you like a quiet reminder on this phone when it’s time?`,
+      body,
       [
         change,
         {
@@ -117,20 +146,22 @@ export function CaptureScreen() {
   }
 
   function finishDraft(draft: NudgeItem, promptTitle?: string) {
-    const next = nextAfterQuickCapture(draft.title, promptTitle);
-    if (next === "add") {
-      playConfirmHaptic();
-      saveItem(draft);
-      goHome();
-      void offerAfterSave(draft);
+    const plan = planCaptureFinish(draft.title, promptTitle);
+    if (plan === "stay") {
       return;
     }
-    if (next === "details") {
+    if (plan === "details") {
       navigation.navigate("ItemDetails", { draft });
+      return;
+    }
+    const claim = acceptCaptureSave(savingRef.current);
+    savingRef.current = claim.inFlight;
+    if (!claim.accepted) {
       return;
     }
     playConfirmHaptic();
     saveItem(draft);
+    clearCaptureDraft();
     goToNudges();
     void offerAfterSave(draft);
   }
@@ -208,19 +239,34 @@ export function CaptureScreen() {
     if (!text) {
       return;
     }
-    if (nextAfterQuickCapture(text) === "add") {
-      goHome();
+    if (isBareRemindMe(text)) {
+      setComposeText(text);
+      setFrozenPreview(null);
+      setStep("compose");
       return;
     }
     const preview = buildCapturePreview(text, installedPackIds);
+    if (isBareRemindMe(preview.title)) {
+      setComposeText(text);
+      setFrozenPreview(null);
+      setStep("compose");
+      return;
+    }
     setComposeText(text);
     setPreviewTitle(preview.title);
+    setFrozenPreview(preview);
     setVoiceNoteUrl(capturedVoiceUrl);
     setStep("confirm");
   }
 
   function saveConfirmed() {
-    const resolved = resolveCaptureSave(composeText, previewTitle, installedPackIds);
+    if (!frozenPreview || isBareRemindMe(previewTitle) || isBareRemindMe(composeText)) {
+      return;
+    }
+    const resolved = {
+      ...frozenPreview.resolved,
+      title: previewTitle.trim() || frozenPreview.title
+    };
     const draft = createItem({
       title: resolved.title,
       type: resolved.itemType,
@@ -270,8 +316,8 @@ export function CaptureScreen() {
     );
   }
 
-  if (step === "confirm") {
-    const preview = buildCapturePreview(composeText.trim() || previewTitle, installedPackIds);
+  if (step === "confirm" && frozenPreview) {
+    const preview = frozenPreview;
     return (
       <Screen>
         <BackButton onPress={() => setStep("compose")} />
@@ -287,11 +333,13 @@ export function CaptureScreen() {
           />
           <AppText variant="heading">{preview.whenLabel}</AppText>
           <AppText variant="muted">
-            {preview.inferredWhen
-              ? "We’ll use this time unless you add details. Nothing else was guessed."
-              : preview.classified.extractedTime
-                ? "Time taken from what you said."
-                : "Date taken from what you said."}
+            {preview.needsWhenClarification
+              ? "That time has already passed. Save it as you said it, or edit the words and try again."
+              : preview.inferredWhen
+                ? "We’ll use this time unless you add details. Nothing else was guessed."
+                : preview.classified.extractedTime
+                  ? "Time taken from what you said."
+                  : "Date taken from what you said."}
           </AppText>
           {preview.packId ? (
             <AppText variant="caption" style={styles.hint}>
@@ -303,7 +351,9 @@ export function CaptureScreen() {
           </PrimaryButton>
           <SecondaryButton
             onPress={() => {
-              const resolved = resolveCaptureSave(composeText, previewTitle, installedPackIds);
+              const resolved = frozenPreview
+                ? { ...frozenPreview.resolved, title: previewTitle.trim() || frozenPreview.title }
+                : resolveCaptureSave(composeText, previewTitle, installedPackIds);
               const fields = resolved.suggestedFields;
               const draft = createItem({
                 title: resolved.title,
@@ -330,6 +380,7 @@ export function CaptureScreen() {
               setComposeText("");
               setPreviewTitle("");
               setVoiceNoteUrl(undefined);
+              setFrozenPreview(null);
               setStep("compose");
             }}
           >
@@ -514,7 +565,7 @@ const styles = StyleSheet.create({
     fontWeight: "600"
   },
   badge: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   card: {

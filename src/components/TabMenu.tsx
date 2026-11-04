@@ -3,6 +3,7 @@ import { useNavigation, useNavigationState } from "@react-navigation/native";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { resolveActiveTab } from "../services/tabNavigation";
 import { colors, shadows, spacing } from "../theme/theme";
 import type { TabParamList } from "../types/navigation";
 import type { IoniconName } from "./iconTypes";
@@ -19,15 +20,7 @@ type TabItem = {
 };
 
 function useActiveTab(): keyof TabParamList | null {
-  return useNavigationState((state) => {
-    const tabsRoute = state.routes.find((route) => route.name === "Tabs");
-    if (!tabsRoute?.state) {
-      return state.routes[state.index]?.name === "Tabs" ? "Home" : null;
-    }
-    const tabState = tabsRoute.state;
-    const tabRoute = tabState.routes[tabState.index ?? 0];
-    return tabRoute?.name as keyof TabParamList;
-  });
+  return useNavigationState((state) => resolveActiveTab(state));
 }
 
 export function TabMenu() {
@@ -59,6 +52,7 @@ export function TabMenu() {
               key={item.screen}
               accessibilityRole="button"
               accessibilityLabel="Add a nudge"
+              accessibilityState={{ selected: isActive }}
               onPress={() => navigation.navigate("Tabs", { screen: item.screen })}
               style={({ pressed }) => [styles.fabWrap, pressed && styles.pressed]}
             >
@@ -150,6 +144,6 @@ const styles = StyleSheet.create({
     fontSize: 12
   },
   labelActive: {
-    color: colors.accent
+    color: colors.text
   }
 });

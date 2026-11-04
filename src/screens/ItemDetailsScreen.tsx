@@ -1283,7 +1283,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
         )}
 
         {notice ? (
-          <AppText variant="small" style={{ paddingHorizontal: spacing.sm, color: colors.accent }}>
+          <AppText variant="small" style={{ paddingHorizontal: spacing.sm, color: colors.text }}>
             {notice}
           </AppText>
         ) : null}
@@ -2217,7 +2217,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.secondary
   },
   openToolLabel: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700",
     fontSize: 12
   },
@@ -2461,7 +2461,7 @@ const ls = StyleSheet.create({
     backgroundColor: colors.secondary
   },
   openToolLabel: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700",
     fontSize: 12
   },
@@ -2510,7 +2510,7 @@ const ls = StyleSheet.create({
     justifyContent: "space-between"
   },
   addAll: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   suggestScroll: {
@@ -2669,7 +2669,7 @@ const rs = StyleSheet.create({
     fontWeight: "600"
   },
   toggleLabelActive: {
-    color: colors.accent
+    color: colors.text
   },
   dropdown: {
     gap: spacing.xs
@@ -2710,7 +2710,7 @@ const rs = StyleSheet.create({
     backgroundColor: `${colors.accent}12`
   },
   dropdownItemTextActive: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "600"
   },
   optionScroll: {

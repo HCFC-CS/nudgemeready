@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from "react-native";
 
 import { useOptionalItemEdit } from "../hooks/useItemEdit";
+import { isFieldEditable } from "../services/itemPermissions";
 import { getLocationLabel, openInMaps, searchPlaces, toNudgeLocation } from "../services/placeSearch";
 import { colors, radii, spacing } from "../theme/theme";
 import type { NudgeLocation } from "../types/nudge";
@@ -29,7 +30,7 @@ export function LocationFinderField({
   showDirectionsOptions = false
 }: LocationFinderFieldProps) {
   const edit = useOptionalItemEdit();
-  const isEditable = editable ?? edit?.editable ?? true;
+  const isEditable = isFieldEditable(editable, edit?.editable);
   const [query, setQuery] = useState(getLocationLabel(value));
   const [results, setResults] = useState<Awaited<ReturnType<typeof searchPlaces>>>([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -238,7 +239,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.secondary
   },
   mapsLabel: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   error: {

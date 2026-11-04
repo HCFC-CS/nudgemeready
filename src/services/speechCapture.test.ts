@@ -240,6 +240,12 @@ describe("speech session stays with the field that started it", () => {
 
   it("tells the person, in plain language, when a capture is stopped", () => {
     expect(speechErrorCopy("aborted")).toMatch(/you can type it instead/i);
+    expect(speechErrorCopy("unknown", "ExpoSpeechRecognizer failed: kAFAssistantErrorDomain")).toMatch(
+      /type it instead/i
+    );
+    expect(speechErrorCopy("unknown", "ExpoSpeechRecognizer failed: kAFAssistantErrorDomain")).not.toMatch(
+      /ExpoSpeech|kAFAssistant/i
+    );
     expect(speechErrorCopy("no-speech")).not.toMatch(/blame|fault|should have/i);
   });
 });

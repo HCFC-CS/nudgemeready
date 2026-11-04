@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
 
 import { useOptionalItemEdit } from "../hooks/useItemEdit";
+import { isFieldEditable } from "../services/itemPermissions";
 import {
   formatDateInput,
   formatDisplayDate,
@@ -38,7 +39,7 @@ export function DatePickerField({
   variant = "field"
 }: DatePickerFieldProps) {
   const edit = useOptionalItemEdit();
-  const isEditable = editable ?? edit?.editable ?? true;
+  const isEditable = isFieldEditable(editable, edit?.editable);
   const [isOpen, setIsOpen] = useState(false);
   const selectedDate = getDateFromInput(value);
   const today = new Date();

@@ -26,9 +26,14 @@ export function SearchBar({
         placeholderTextColor={colors.mutedText}
         style={styles.searchInput}
       />
-      <VoiceFieldActions value={value} onChangeText={onChangeText} size={26} />
+      <VoiceFieldActions value={value} onChangeText={onChangeText} size={44} fieldLabel="search" />
       {value ? (
-        <Pressable accessibilityRole="button" onPress={() => onChangeText("")} hitSlop={8}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Clear search"
+          onPress={() => onChangeText("")}
+          style={styles.clearSearch}
+        >
           <Ionicons name="close-circle" size={18} color={colors.mutedText} />
         </Pressable>
       ) : null}
@@ -86,6 +91,9 @@ export function FilterScroll({
         return (
           <Pressable
             key={option}
+            accessibilityRole="button"
+            accessibilityLabel={isActive ? `${option}, selected` : option}
+            accessibilityState={{ selected: isActive }}
             onPress={() => onSelect(option)}
             style={[styles.filterChip, isActive && styles.filterChipActive]}
           >
@@ -120,9 +128,15 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceMuted,
     borderRadius: radii.lg,
     paddingHorizontal: spacing.md,
-    minHeight: 48,
+    minHeight: 52,
     borderWidth: 1,
     borderColor: colors.borderLight
+  },
+  clearSearch: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center"
   },
   searchInput: {
     flex: 1,
@@ -164,6 +178,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs
   },
   filterChip: {
+    minHeight: 44,
+    justifyContent: "center",
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     borderRadius: radii.pill,
@@ -180,7 +196,7 @@ const styles = StyleSheet.create({
     color: colors.mutedText
   },
   filterLabelActive: {
-    color: colors.accent
+    color: colors.text
   },
   statPill: {
     flex: 1,

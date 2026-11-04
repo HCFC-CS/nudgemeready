@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.secondary
   },
   chipLabel: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   pressed: {

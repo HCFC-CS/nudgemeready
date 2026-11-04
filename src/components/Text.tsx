@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     letterSpacing: 0.4,
     textTransform: "uppercase",
-    color: colors.accent
+    color: colors.text
   },
   body: {
     fontSize: typography.body,
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     fontSize: typography.body,
     lineHeight: 24,
     fontWeight: "600",
-    color: colors.accent
+    color: colors.text
   },
   timer: {
     fontSize: typography.timer,

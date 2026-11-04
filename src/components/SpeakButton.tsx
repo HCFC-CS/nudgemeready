@@ -1,34 +1,44 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useEffect, useId, useRef } from "react";
+import { useFocusEffect } from "@react-navigation/native";
+import { useCallback, useEffect, useId, useRef } from "react";
 import { AccessibilityInfo, Alert, Pressable, StyleSheet, Vibration, View } from "react-native";
 
 import { useSpeechCapture } from "../hooks/useSpeechCapture";
 import { useOptionalVoiceCaptureSettings } from "../hooks/useVoiceCaptureSettings";
 import { speakToggleAccessibilityLabel } from "../services/speechCapture";
-import { isSpeechRecognitionSupported } from "../services/speechRecognition";
+import { speechAvailability, speechUnavailableCopy } from "../services/speechRecognition";
 import { releasePlaybackForMicrophone } from "../services/textToSpeech";
 import { colors } from "../theme/theme";
 import { AppText } from "./Text";
 
 export function SpeakButton({
   onTranscript,
-  size = 28,
+  size = 44,
   disabled,
-  captureId
+  captureId,
+  fieldLabel
 }: {
   onTranscript: (text: string) => void;
   size?: number;
   disabled?: boolean;
   captureId?: string;
+  fieldLabel?: string;
 }) {
   const generatedId = useId();
   const targetId = captureId ?? generatedId;
   const settings = useOptionalVoiceCaptureSettings();
   const speech = useSpeechCapture(targetId);
   const enabled = settings?.enabled ?? true;
-  const supported = isSpeechRecognitionSupported();
-  const iconSize = size <= 28 ? 16 : 18;
+  const availability = speechAvailability(enabled);
+  const supported = availability === "ready";
+  const unavailableCopy = speechUnavailableCopy(availability);
+  const touch = Math.max(size, 44);
+  const iconSize = touch <= 44 ? 18 : 20;
   const mountedRef = useRef(true);
+  const enabledRef = useRef(enabled);
+  const disabledRef = useRef(disabled);
+  enabledRef.current = enabled;
+  disabledRef.current = disabled;
   const resetRef = useRef(speech.reset);
   resetRef.current = speech.reset;
   const showListening = speech.isListening || speech.isEngaged;
@@ -40,6 +50,14 @@ export function SpeakButton({
       resetRef.current();
     };
   }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        resetRef.current();
+      };
+    }, [])
+  );
 
   useEffect(() => {
     if (!enabled || disabled) {
@@ -57,18 +75,22 @@ export function SpeakButton({
     return null;
   }
 
+  function stillOwnsField() {
+    return mountedRef.current && enabledRef.current && !disabledRef.current;
+  }
+
   async function handlePress() {
+    if (!stillOwnsField()) {
+      return;
+    }
     if (!supported) {
-      Alert.alert(
-        "Voice to text",
-        "Speech input needs a development or TestFlight build. It is not available in Expo Go."
-      );
+      Alert.alert("Voice to text", unavailableCopy);
       return;
     }
 
     if (speech.isListening) {
       const { capturedText } = await speech.finish();
-      if (!mountedRef.current || !capturedText) {
+      if (!stillOwnsField() || !capturedText) {
         return;
       }
       onTranscript(capturedText);
@@ -81,23 +103,41 @@ export function SpeakButton({
     }
 
     await releasePlaybackForMicrophone();
+    if (!stillOwnsField()) {
+      return;
+    }
     const started = await speech.start();
+    if (!stillOwnsField()) {
+      resetRef.current();
+      return;
+    }
     if (started) {
       Vibration.vibrate(100);
     }
   }
 
-  const idleLabel = speakToggleAccessibilityLabel(showListening);
+  const idleLabel = speakToggleAccessibilityLabel(
+    showListening,
+    fieldLabel ? `Speak into ${fieldLabel}` : "Tap to speak"
+  );
+  const accessibilityLabel = !supported
+    ? unavailableCopy
+    : speech.isBusyElsewhere
+      ? `${idleLabel}. Voice is busy in another field.`
+      : speech.error
+        ? `${idleLabel}. ${speech.error}`
+        : idleLabel;
 
   return (
     <View style={styles.wrap}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={speech.error ? `${idleLabel}. ${speech.error}` : idleLabel}
+        accessibilityLabel={accessibilityLabel}
+        accessibilityState={{ disabled: !supported || Boolean(speech.isBusyElsewhere), busy: showListening }}
         onPress={() => void handlePress()}
         style={({ pressed }) => [
           styles.button,
-          { width: size, height: size, borderRadius: size / 2 },
+          { width: touch, height: touch, borderRadius: touch / 2 },
           showListening && styles.buttonActive,
           (!supported || speech.isBusyElsewhere) && styles.buttonMuted,
           pressed && styles.buttonPressed

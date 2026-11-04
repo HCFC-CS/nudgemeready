@@ -492,7 +492,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   subtitle: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700",
     marginTop: 2
   },
@@ -509,7 +509,7 @@ const styles = StyleSheet.create({
     borderColor: colors.borderLight
   },
   exampleLabel: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   panel: {
@@ -536,7 +536,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm
   },
   estimateText: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   estimateBtn: {
@@ -546,7 +546,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.secondary
   },
   estimateBtnLabel: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   estimateError: {
@@ -607,7 +607,7 @@ const styles = StyleSheet.create({
     color: colors.onPrimary
   },
   segmentLabelEstimate: {
-    color: colors.accent
+    color: colors.text
   },
   stepsBody: {
     backgroundColor: colors.card,
@@ -630,7 +630,7 @@ const styles = StyleSheet.create({
   },
   stepTime: {
     width: 58,
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   stepInput: {
@@ -731,7 +731,7 @@ const styles = StyleSheet.create({
   },
   milestoneTime: {
     width: 58,
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   milestoneText: {

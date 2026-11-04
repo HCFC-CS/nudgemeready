@@ -54,6 +54,7 @@ export const colors = {
   progress: brand.softGold,
   danger: brand.softRose,
   dangerSoft: brand.softRoseMuted,
+  warningInk: brand.softRoseInk,
   done: brand.calmGreen,
   doneSoft: brand.calmGreenSoft,
   ivoryElevated: brand.ivoryElevated,

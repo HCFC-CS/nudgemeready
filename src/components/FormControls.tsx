@@ -2,6 +2,7 @@ import { useId } from "react";
 import { StyleSheet, Switch, TextInput, View, type TextInputProps } from "react-native";
 
 import { useOptionalItemEdit } from "../hooks/useItemEdit";
+import { isFieldEditable } from "../services/itemPermissions";
 import { colors, radii, spacing } from "../theme/theme";
 import { HelpTip } from "./HelpTip";
 import { AppText } from "./Text";
@@ -9,10 +10,7 @@ import { VoiceFieldActions } from "./VoiceFieldActions";
 
 function useFieldEditable(editable?: boolean) {
   const edit = useOptionalItemEdit();
-  if (editable !== undefined) {
-    return editable;
-  }
-  return edit?.editable ?? true;
+  return isFieldEditable(editable, edit?.editable);
 }
 
 export function Field({
@@ -64,6 +62,7 @@ export function Field({
             onChangeText={onChangeText}
             editable={isEditable}
             captureId={fieldCaptureId}
+            fieldLabel={label}
           />
         ) : null}
       </View>

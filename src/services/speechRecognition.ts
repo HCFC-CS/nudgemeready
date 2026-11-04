@@ -36,6 +36,43 @@ export function getSpeechRecognitionModule(): SpeechRecognitionModule | null {
   }
 }
 
+export type SpeechAvailability = "ready" | "disabled" | "unsupported" | "missing";
+
+export function speechAvailability(voiceEnabled: boolean): SpeechAvailability {
+  if (!voiceEnabled) {
+    return "disabled";
+  }
+  try {
+    if (!requireOptionalNativeModule("ExpoSpeechRecognition")) {
+      return "missing";
+    }
+  } catch {
+    return "missing";
+  }
+  const module = getSpeechRecognitionModule();
+  if (!module) {
+    return "missing";
+  }
+  try {
+    return module.isRecognitionAvailable() ? "ready" : "unsupported";
+  } catch {
+    return "unsupported";
+  }
+}
+
+export function speechUnavailableCopy(reason: SpeechAvailability) {
+  switch (reason) {
+    case "disabled":
+      return "Voice is turned off in Settings. You can type it instead.";
+    case "missing":
+      return "Voice input isn't in this copy of the app yet. You can type it instead.";
+    case "unsupported":
+      return "This phone can't use voice input right now. You can type it instead.";
+    default:
+      return "";
+  }
+}
+
 export function isSpeechRecognitionSupported() {
   try {
     if (!requireOptionalNativeModule("ExpoSpeechRecognition")) {

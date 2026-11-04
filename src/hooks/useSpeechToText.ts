@@ -17,6 +17,13 @@ import {
   type SpeechSession
 } from "../services/speechCapture";
 import {
+  armSpeechEngine,
+  createSpeechEngineGate,
+  noteSpeechEngineCancelled,
+  reduceSpeechEngineEvent,
+  type SpeechEngineEventName
+} from "../services/speechEngineGate";
+import {
   getSpeechRecognitionModule,
   isSpeechRecognitionSupported
 } from "../services/speechRecognition";
@@ -28,7 +35,7 @@ export function useSpeechToText() {
   const [isAvailable, setIsAvailable] = useState(false);
   const sessionRef = useRef(session);
   const recordingUriRef = useRef("");
-  const armedGenerationRef = useRef<number | null>(null);
+  const gateRef = useRef(createSpeechEngineGate());
 
   const commit = useCallback((next: SpeechSession) => {
     sessionRef.current = next;
@@ -37,7 +44,19 @@ export function useSpeechToText() {
   }, []);
 
   const disarm = useCallback(() => {
-    armedGenerationRef.current = null;
+    gateRef.current = noteSpeechEngineCancelled(gateRef.current);
+  }, []);
+
+  const takeEngineEvent = useCallback((event: SpeechEngineEventName) => {
+    const reduced = reduceSpeechEngineEvent(gateRef.current, event);
+    gateRef.current = reduced.gate;
+    if (!reduced.deliver || reduced.gate.armedGeneration === null) {
+      return null;
+    }
+    if (sessionRef.current.generation !== reduced.gate.armedGeneration) {
+      return null;
+    }
+    return reduced.gate.armedGeneration;
   }, []);
 
   useEffect(() => {
@@ -54,47 +73,44 @@ export function useSpeechToText() {
         return;
       }
 
-      const acceptEngineEvent = () => {
-        const current = sessionRef.current;
-        return (
-          armedGenerationRef.current !== null &&
-          armedGenerationRef.current === current.generation &&
-          current.phase !== "idle"
-        );
-      };
-
       const listeners = [
         module.addListener("start", () => {
-          if (!acceptEngineEvent()) {
+          const reduced = reduceSpeechEngineEvent(gateRef.current, "start");
+          gateRef.current = reduced.gate;
+          const generation = reduced.gate.armedGeneration;
+          if (!reduced.gate.accepting || generation === null || sessionRef.current.generation !== generation) {
             return;
           }
-          commit(confirmSpeechStart(sessionRef.current, sessionRef.current.generation));
+          commit(confirmSpeechStart(sessionRef.current, generation));
         }),
         module.addListener("end", () => {
-          if (!acceptEngineEvent()) {
+          const generation = takeEngineEvent("end");
+          if (generation === null) {
             return;
           }
-          const next = noteSpeechEngineEnd(sessionRef.current, sessionRef.current.generation);
+          const next = noteSpeechEngineEnd(sessionRef.current, generation);
           if (next.phase === "idle") {
             disarm();
           }
           commit(next);
         }),
         module.addListener("result", (event) => {
-          if (!acceptEngineEvent()) {
+          const generation = takeEngineEvent("result");
+          if (generation === null) {
             return;
           }
           const text = resultTranscript(event);
-          commit(applySpeechResult(sessionRef.current, sessionRef.current.generation, text));
+          commit(applySpeechResult(sessionRef.current, generation, text));
         }),
         module.addListener("audioend", (event) => {
-          if (!event.uri || !acceptEngineEvent()) {
+          if (!event.uri || takeEngineEvent("audioend") === null) {
             return;
           }
           recordingUriRef.current = event.uri;
         }),
         module.addListener("nomatch", () => {
-          if (!acceptEngineEvent()) {
+          const generation = takeEngineEvent("error");
+          if (generation === null) {
             return;
           }
           const current = sessionRef.current;
@@ -102,10 +118,11 @@ export function useSpeechToText() {
             return;
           }
           disarm();
-          commit(failSpeechSession(current, current.generation, speechErrorCopy("nomatch")));
+          commit(failSpeechSession(current, generation, speechErrorCopy("nomatch")));
         }),
         module.addListener("error", (event) => {
-          if (!acceptEngineEvent()) {
+          const generation = takeEngineEvent("error");
+          if (generation === null) {
             return;
           }
           const current = sessionRef.current;
@@ -113,7 +130,7 @@ export function useSpeechToText() {
             return;
           }
           disarm();
-          commit(failSpeechSession(current, current.generation, speechErrorCopy(event.error, event.message)));
+          commit(failSpeechSession(current, generation, speechErrorCopy(event.error)));
         })
       ];
 
@@ -123,14 +140,18 @@ export function useSpeechToText() {
     } catch {
       setIsAvailable(false);
     }
-  }, [commit, disarm]);
+  }, [commit, disarm, takeEngineEvent]);
 
-  const stop = useCallback(() => {
+  const stop = useCallback((mode: "finish" | "cancel" = "finish") => {
     const module = getSpeechRecognitionModule();
     if (!module) {
       return;
     }
     try {
+      if (mode === "cancel" && typeof module.abort === "function") {
+        module.abort();
+        return;
+      }
       module.stop();
     } catch {
       // The session state already says whether capture is still open.
@@ -155,14 +176,22 @@ export function useSpeechToText() {
             failSpeechSession(
               sessionRef.current,
               generation,
-              "Speech recognition needs a development build of this app."
+              "Voice input isn't in this copy of the app yet. You can type it instead."
             )
           );
         }
         return false;
       }
 
-      const permission = await module.requestPermissionsAsync();
+      let permission: { granted: boolean };
+      try {
+        permission = await module.requestPermissionsAsync();
+      } catch {
+        if (sessionRef.current.generation === generation) {
+          commit(failSpeechSession(sessionRef.current, generation, speechErrorCopy("not-allowed")));
+        }
+        return false;
+      }
       if (sessionRef.current.generation !== generation) {
         return false;
       }
@@ -221,12 +250,12 @@ export function useSpeechToText() {
       }
 
       try {
-        armedGenerationRef.current = generation;
+        gateRef.current = armSpeechEngine(gateRef.current, generation);
         module.start(buildSpeechStartOptions({ persistRecording, onDevice: false }));
         if (sessionRef.current.generation !== generation) {
-          if (armedGenerationRef.current === generation) {
+          if (gateRef.current.armedGeneration === generation) {
             disarm();
-            stop();
+            stop("cancel");
           }
           return false;
         }
@@ -269,7 +298,7 @@ export function useSpeechToText() {
         recordingUriRef.current = "";
         return { capturedText: "", voiceNoteUrl: "" };
       }
-      const voiceNoteUrl = recordingUriRef.current || `voice://${Date.now()}`;
+      const voiceNoteUrl = recordingUriRef.current;
       recordingUriRef.current = "";
       return { capturedText: completed.capturedText, voiceNoteUrl };
     },
@@ -285,7 +314,7 @@ export function useSpeechToText() {
       disarm();
       commit(next);
       recordingUriRef.current = "";
-      stop();
+      stop("cancel");
     },
     [commit, disarm, stop]
   );

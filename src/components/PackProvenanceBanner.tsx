@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   link: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "600"
   }
 });

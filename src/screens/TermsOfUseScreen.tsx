@@ -60,5 +60,5 @@ export function TermsOfUseScreen() {
 
 const styles = StyleSheet.create({
   footer: { alignItems: "center", paddingVertical: spacing.sm },
-  back: { color: colors.accent, fontWeight: "600" }
+  back: { color: colors.text, fontWeight: "600" }
 });

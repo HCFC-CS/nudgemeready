@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.xs
   },
   label: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700",
     textTransform: "uppercase",
     letterSpacing: 0.4

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildCapturePreview, resolveCaptureSave } from "./capturePreview";
+import { buildCapturePreview, captureSavedCopy, resolveCaptureSave } from "./capturePreview";
 
 describe("buildCapturePreview", () => {
   it("summarises a dated reminder without inventing a pack", () => {
@@ -36,5 +36,38 @@ describe("buildCapturePreview", () => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     expect(at.getDate()).toBe(tomorrow.getDate());
+  });
+
+  it("shows and saves the same past time the person said", () => {
+    const text = "Remind me 1 January 2020 at 3pm to call the bank";
+    const preview = buildCapturePreview(text, []);
+    expect(preview.needsWhenClarification).toBe(true);
+    expect(preview.resolved.suggestedFields.reminderDate).toBe(preview.whenIso);
+    const at = new Date(preview.whenIso!);
+    expect(at.getFullYear()).toBe(2020);
+    expect(at.getHours()).toBe(15);
+  });
+
+  it("does not promise a nudge when notifications are off", () => {
+    const saved = captureSavedCopy({
+      title: "Bins",
+      whenLabel: "tomorrow at 6pm",
+      whenIso: new Date(Date.now() + 86_400_000).toISOString(),
+      pushEnabled: false,
+      permissionGranted: false
+    });
+    expect(saved.canPromise).toBe(false);
+    expect(saved.body.toLowerCase()).not.toContain("we’ll nudge you");
+    expect(saved.body.toLowerCase()).toContain("notifications are not on");
+
+    const promised = captureSavedCopy({
+      title: "Bins",
+      whenLabel: "tomorrow at 6pm",
+      whenIso: new Date(Date.now() + 86_400_000).toISOString(),
+      pushEnabled: true,
+      permissionGranted: true
+    });
+    expect(promised.canPromise).toBe(true);
+    expect(promised.body).toContain("We’ll nudge you tomorrow at 6pm");
   });
 });

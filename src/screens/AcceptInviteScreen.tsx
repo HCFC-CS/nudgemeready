@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   commitment: { gap: 2, marginTop: spacing.sm },
   commitmentTitle: { fontWeight: "700", color: colors.text },
   termsLink: { marginTop: spacing.sm, alignSelf: "flex-start" },
-  linkLabel: { color: colors.accent, fontWeight: "600" },
+  linkLabel: { color: colors.text, fontWeight: "600" },
   checkboxRow: {
     flexDirection: "row",
     alignItems: "flex-start",

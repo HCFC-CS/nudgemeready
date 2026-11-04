@@ -18,7 +18,17 @@ describe("classifyCaptureText", () => {
     expect(result.suggestedFields.reminderDate).toBeTruthy();
     const at = new Date(result.suggestedFields.reminderDate!);
     expect(at.getHours()).toBe(16);
-    expect(at.getTime()).toBeGreaterThan(Date.now() - 1000);
+    expect(at.getMinutes()).toBe(0);
+    expect(at.getDay()).toBe(4);
+  });
+
+  it("keeps an explicit past date instead of moving it forward", () => {
+    const result = classifyCaptureText("Remind me 1 January 2020 at 3pm to call the bank");
+    const at = new Date(result.suggestedFields.reminderDate!);
+    expect(at.getFullYear()).toBe(2020);
+    expect(at.getMonth()).toBe(0);
+    expect(at.getDate()).toBe(1);
+    expect(at.getHours()).toBe(15);
   });
 
   it("treats Friday afternoon as a dated reminder at 14:00", () => {

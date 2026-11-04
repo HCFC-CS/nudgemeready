@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 
 import { useOptionalItemEdit } from "../hooks/useItemEdit";
+import { isFieldEditable } from "../services/itemPermissions";
 import { formatDisplayTime } from "../services/reminderDates";
 import { colors, radii, shadows, spacing } from "../theme/theme";
 import { AppText } from "./Text";
@@ -29,7 +30,7 @@ export function TimePickerField({
   variant = "field"
 }: TimePickerFieldProps) {
   const edit = useOptionalItemEdit();
-  const isEditable = editable ?? edit?.editable ?? true;
+  const isEditable = isFieldEditable(editable, edit?.editable);
   const [isOpen, setIsOpen] = useState(false);
   const parsed = useMemo(() => parseTimeValue(value), [value]);
   const [hour, setHour] = useState(parsed.hour);

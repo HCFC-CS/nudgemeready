@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     fontWeight: "600"
   },
   value: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   trackHit: {

@@ -614,7 +614,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap"
   },
   dateLine: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "600",
     textTransform: "uppercase",
     letterSpacing: 0.6

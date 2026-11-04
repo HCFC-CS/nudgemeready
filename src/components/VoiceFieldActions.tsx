@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { HearButton } from "./HearButton";
@@ -10,9 +11,10 @@ export function VoiceFieldActions({
   value,
   onChangeText,
   editable = true,
-  size = 28,
+  size = 44,
   replaceOnSpeak = false,
-  captureId
+  captureId,
+  fieldLabel
 }: {
   value: string;
   onChangeText?: (text: string) => void;
@@ -21,15 +23,20 @@ export function VoiceFieldActions({
   /** When true, spoken text replaces the field instead of appending */
   replaceOnSpeak?: boolean;
   captureId?: string;
+  fieldLabel?: string;
 }) {
+  const valueRef = useRef(value);
+  valueRef.current = value;
+
   return (
     <View style={styles.row}>
       {editable && onChangeText ? (
         <SpeakButton
           size={size}
           captureId={captureId}
+          fieldLabel={fieldLabel}
           onTranscript={(spoken) =>
-            onChangeText(replaceOnSpeak ? spoken.trim() : appendSpokenText(value, spoken))
+            onChangeText(replaceOnSpeak ? spoken.trim() : appendSpokenText(valueRef.current, spoken))
           }
         />
       ) : null}

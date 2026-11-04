@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primarySoft
   },
   itemTextActive: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   },
   pressed: {

@@ -392,7 +392,7 @@ function formatType(type: string) {
 
 const styles = StyleSheet.create({
   eyebrow: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700",
     textTransform: "uppercase",
     letterSpacing: 0.4
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm
   },
   adjustToggleLabel: {
-    color: colors.accent,
+    color: colors.text,
     fontWeight: "700"
   }
 });

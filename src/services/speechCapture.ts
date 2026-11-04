@@ -27,7 +27,7 @@ export function buildSpeechStartOptions(options?: {
   };
 }
 
-export function speechErrorCopy(code?: string, message?: string): string {
+export function speechErrorCopy(code?: string, _message?: string): string {
   switch (code) {
     case "no-speech":
     case "speech-timeout":
@@ -48,7 +48,7 @@ export function speechErrorCopy(code?: string, message?: string): string {
     case "aborted":
       return "The microphone stopped. You can type it instead.";
     default:
-      return message?.trim() || "Voice didn't catch that. You can type it instead.";
+      return "Voice didn't catch that. You can type it instead.";
   }
 }
 

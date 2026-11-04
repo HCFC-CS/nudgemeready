@@ -14,10 +14,13 @@ import { READY_PACKS_SHOP_LABEL } from "../content/ready4Copy";
 import { useAlexaLink } from "../hooks/useAlexaLink";
 import { useHomeSettings } from "../hooks/useHomeSettings";
 import { persistPayLaterEnabled } from "../hooks/usePayLaterMonitor";
+import { useNudgeActor } from "../hooks/useNudgeActor";
 import { useNudgeItems } from "../hooks/useNudgeItems";
 import { useProfile } from "../hooks/useProfile";
 import { useReadyPacks } from "../hooks/useReadyPacks";
 import { playConfirmHaptic } from "../services/confirmHaptic";
+import { canEditItem } from "../services/itemPermissions";
+import { clearOutcomeNotice } from "../services/nudgeItemSync";
 import { READY_PACK_STORE_BILLING_ENABLED } from "../services/readyPackEntitlements";
 import { useVoiceCaptureSettings } from "../hooks/useVoiceCaptureSettings";
 import { formatAlexaLinkCodeForSpeech } from "../services/alexaBridge";
@@ -54,6 +57,7 @@ export function SettingsScreen() {
   const { profile } = useProfile();
   const { homeSettings, setEnabled } = useHomeSettings();
   const { setEnabled: setVoiceCapture, setReadAloudEnabled } = useVoiceCaptureSettings();
+  const actor = useNudgeActor();
   const { items, clearAllNudgeItems, clearCompletedNudgeItems, clearNudgeItemsByTypes } = useNudgeItems();
   const { restore } = useReadyPacks();
   const {
@@ -518,9 +522,9 @@ export function SettingsScreen() {
         </AppText>
         <Button
           tone="quiet"
-          disabled={isClearingNudges || items.every((item) => item.status !== "done")}
+          disabled={isClearingNudges || items.every((item) => item.status !== "done" || !canEditItem(item, actor))}
           onPress={() => {
-            const completedCount = items.filter((item) => item.status === "done").length;
+            const completedCount = items.filter((item) => item.status === "done" && canEditItem(item, actor)).length;
             Alert.alert(
               "Clear completed nudges?",
               `This removes ${completedCount} completed nudge${completedCount === 1 ? "" : "s"}. It cannot be undone.`,
@@ -533,11 +537,13 @@ export function SettingsScreen() {
                     void (async () => {
                       setIsClearingNudges(true);
                       try {
-                        const removed = await clearCompletedNudgeItems();
+                        const result = await clearCompletedNudgeItems();
                         setNotice(
-                          removed
-                            ? `Cleared ${removed} completed nudge${removed === 1 ? "" : "s"}.`
-                            : "No completed nudges to clear."
+                          clearOutcomeNotice(
+                            result,
+                            `Cleared ${result.removed} completed nudge${result.removed === 1 ? "" : "s"}.`,
+                            "No completed nudges to clear."
+                          )
                         );
                       } finally {
                         setIsClearingNudges(false);
@@ -553,7 +559,7 @@ export function SettingsScreen() {
         </Button>
         <Button
           tone="quiet"
-          disabled={isClearingNudges || items.length === 0}
+          disabled={isClearingNudges || !items.some((item) => canEditItem(item, actor))}
           onPress={() => {
             Alert.alert("Clear nudges by type", "Choose which kind of nudges to remove.", [
               { text: "Cancel", style: "cancel" },
@@ -562,7 +568,7 @@ export function SettingsScreen() {
                 onPress: () => {
                   Alert.alert(
                     "Clear all reminders?",
-                    "This removes every reminder on this device. It cannot be undone.",
+                    "This removes reminders you can change. A locked nudge from someone else stays. It cannot be undone.",
                     [
                       { text: "Cancel", style: "cancel" },
                       {
@@ -572,11 +578,13 @@ export function SettingsScreen() {
                           void (async () => {
                             setIsClearingNudges(true);
                             try {
-                              const removed = await clearNudgeItemsByTypes(["reminder"]);
+                              const result = await clearNudgeItemsByTypes(["reminder"]);
                               setNotice(
-                                removed
-                                  ? `Cleared ${removed} reminder${removed === 1 ? "" : "s"}.`
-                                  : "No reminders to clear."
+                                clearOutcomeNotice(
+                                  result,
+                                  `Cleared ${result.removed} reminder${result.removed === 1 ? "" : "s"}.`,
+                                  "No reminders to clear."
+                                )
                               );
                             } finally {
                               setIsClearingNudges(false);
@@ -591,7 +599,7 @@ export function SettingsScreen() {
               {
                 text: "Notes",
                 onPress: () => {
-                  Alert.alert("Clear all notes?", "This removes every note on this device. It cannot be undone.", [
+                  Alert.alert("Clear all notes?", "This removes notes you can change. A locked note from someone else stays. It cannot be undone.", [
                     { text: "Cancel", style: "cancel" },
                     {
                       text: "Clear notes",
@@ -600,9 +608,13 @@ export function SettingsScreen() {
                         void (async () => {
                           setIsClearingNudges(true);
                           try {
-                            const removed = await clearNudgeItemsByTypes(["note"]);
+                            const result = await clearNudgeItemsByTypes(["note"]);
                             setNotice(
-                              removed ? `Cleared ${removed} note${removed === 1 ? "" : "s"}.` : "No notes to clear."
+                              clearOutcomeNotice(
+                                result,
+                                `Cleared ${result.removed} note${result.removed === 1 ? "" : "s"}.`,
+                                "No notes to clear."
+                              )
                             );
                           } finally {
                             setIsClearingNudges(false);
@@ -618,7 +630,7 @@ export function SettingsScreen() {
                 onPress: () => {
                   Alert.alert(
                     "Clear appointments & events?",
-                    "This removes every appointment and event on this device. It cannot be undone.",
+                    "This removes appointments and events you can change. A locked one from someone else stays. It cannot be undone.",
                     [
                       { text: "Cancel", style: "cancel" },
                       {
@@ -628,11 +640,13 @@ export function SettingsScreen() {
                           void (async () => {
                             setIsClearingNudges(true);
                             try {
-                              const removed = await clearNudgeItemsByTypes(["appointment", "event"]);
+                              const result = await clearNudgeItemsByTypes(["appointment", "event"]);
                               setNotice(
-                                removed
-                                  ? `Cleared ${removed} appointment${removed === 1 ? "" : "s"}/event${removed === 1 ? "" : "s"}.`
-                                  : "No appointments or events to clear."
+                                clearOutcomeNotice(
+                                  result,
+                                  `Cleared ${result.removed} appointment${result.removed === 1 ? "" : "s"} or event${result.removed === 1 ? "" : "s"}.`,
+                                  "No appointments or events to clear."
+                                )
                               );
                             } finally {
                               setIsClearingNudges(false);
@@ -649,7 +663,7 @@ export function SettingsScreen() {
                 onPress: () => {
                   Alert.alert(
                     "Clear tasks & chores?",
-                    "This removes every task, subtask, and chore on this device. It cannot be undone.",
+                    "This removes tasks and chores you can change. A locked one from someone else stays. It cannot be undone.",
                     [
                       { text: "Cancel", style: "cancel" },
                       {
@@ -659,11 +673,13 @@ export function SettingsScreen() {
                           void (async () => {
                             setIsClearingNudges(true);
                             try {
-                              const removed = await clearNudgeItemsByTypes(["task", "subtask", "chore"]);
+                              const result = await clearNudgeItemsByTypes(["task", "subtask", "chore"]);
                               setNotice(
-                                removed
-                                  ? `Cleared ${removed} item${removed === 1 ? "" : "s"}.`
-                                  : "No tasks or chores to clear."
+                                clearOutcomeNotice(
+                                  result,
+                                  `Cleared ${result.removed} item${result.removed === 1 ? "" : "s"}.`,
+                                  "No tasks or chores to clear."
+                                )
                               );
                             } finally {
                               setIsClearingNudges(false);
@@ -682,11 +698,11 @@ export function SettingsScreen() {
         </Button>
         <Button
           tone="warning"
-          disabled={isClearingNudges || items.length === 0}
+          disabled={isClearingNudges || !items.some((item) => canEditItem(item, actor))}
           onPress={() => {
             Alert.alert(
               "Clear all nudges?",
-              "This removes every reminder, task, list, and other nudge on this device. It cannot be undone.",
+              "This removes nudges you can change. A locked nudge from someone else stays. It cannot be undone.",
               [
                 { text: "Cancel", style: "cancel" },
                 {
@@ -696,8 +712,14 @@ export function SettingsScreen() {
                     void (async () => {
                       setIsClearingNudges(true);
                       try {
-                        await clearAllNudgeItems();
-                        setNotice("All nudges cleared.");
+                        const result = await clearAllNudgeItems();
+                        setNotice(
+                          clearOutcomeNotice(
+                            result,
+                            result.removed === 1 ? "Cleared 1 nudge." : `Cleared ${result.removed} nudges.`,
+                            "No nudges to clear."
+                          )
+                        );
                       } finally {
                         setIsClearingNudges(false);
                       }

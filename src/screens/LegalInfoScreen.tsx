@@ -128,6 +128,6 @@ export function LegalInfoScreen() {
 
 const styles = StyleSheet.create({
   footer: { alignItems: "center", paddingVertical: spacing.sm, gap: spacing.sm },
-  back: { color: colors.accent, fontWeight: "600" },
+  back: { color: colors.text, fontWeight: "600" },
   version: { color: colors.mutedText }
 });

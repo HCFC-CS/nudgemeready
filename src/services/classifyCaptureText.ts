@@ -301,27 +301,18 @@ function combineDateAndTime(date?: string, time?: string, now = new Date()) {
   if (!date && !time) {
     return undefined;
   }
-  const day = date ?? offsetDate(0, now);
-  const clock = time ?? "09:00";
+  if (date && !time) {
+    return localDateTime(date, "18:00");
+  }
+  return localDateTime(date ?? offsetDate(0, now), time!);
+}
+
+function localDateTime(day: string, clock: string) {
   const [year, month, dayNum] = day.split("-").map(Number);
   const [hour, minute] = clock.split(":").map(Number);
   const at = new Date(year, month - 1, dayNum, hour, minute, 0, 0);
   if (Number.isNaN(at.getTime())) {
     return undefined;
-  }
-  if (at.getTime() <= now.getTime()) {
-    if (!time) {
-      const laterToday = new Date(now);
-      laterToday.setHours(18, 0, 0, 0);
-      laterToday.setSeconds(0, 0);
-      if (laterToday.getTime() > now.getTime()) {
-        return laterToday.toISOString();
-      }
-      laterToday.setDate(laterToday.getDate() + 1);
-      laterToday.setHours(9, 0, 0, 0);
-      return laterToday.toISOString();
-    }
-    at.setDate(at.getDate() + 1);
   }
   return at.toISOString();
 }

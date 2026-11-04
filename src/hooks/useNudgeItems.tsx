@@ -1,16 +1,24 @@
-import { createContext, type PropsWithChildren, useContext, useEffect, useState } from "react";
+import { createContext, type PropsWithChildren, useContext, useEffect, useRef, useState } from "react";
 
-import { canEditItem } from "../services/itemPermissions";
+import { cleanupAttachmentsForItem } from "../services/documentAttachments";
+import { syncDailySummaryNotification } from "../services/dailySummary";
+import { completeItem, deleteItem, updateItem, upsertNudgeItem } from "../services/nudgeItems";
+import { loadNudgeItems, saveNudgeItems } from "../services/nudgeItemsStorage";
+import {
+  actorMayMutate,
+  NUDGE_PERSIST_FAILED,
+  preserveUneditableItems,
+  reminderIdsIfCurrent,
+  retainDuringBulkClear,
+  itemsActorMayClear,
+  type NudgeClearResult
+} from "../services/nudgeItemSync";
+import { markPackItemEdited } from "../services/readyPackInstall";
 import {
   cancelSpeakingReminderNotifications,
   resyncTimedNudges,
   syncSpeakingReminderNotifications
 } from "../services/speakingReminders";
-import { completeItem, deleteItem, updateItem, upsertNudgeItem } from "../services/nudgeItems";
-import { markPackItemEdited } from "../services/readyPackInstall";
-import { cleanupAttachmentsForItem } from "../services/documentAttachments";
-import { clearNudgeItemsStorage, loadNudgeItems, saveNudgeItems } from "../services/nudgeItemsStorage";
-import { syncDailySummaryNotification } from "../services/dailySummary";
 import { useCrew } from "./useCrew";
 import { useNudgeActor } from "./useNudgeActor";
 import type { NudgeItem, NudgeItemStatus, NudgeItemType } from "../types/nudge";
@@ -25,12 +33,14 @@ type NudgeItemsContextValue = {
   setItemStatus: (itemId: string, status: NudgeItemStatus) => void;
   completeNudgeItem: (itemId: string) => void;
   deleteNudgeItem: (itemId: string) => void;
-  clearAllNudgeItems: () => Promise<void>;
-  clearCompletedNudgeItems: () => Promise<number>;
-  clearNudgeItemsByTypes: (types: NudgeItemType[]) => Promise<number>;
+  clearAllNudgeItems: () => Promise<NudgeClearResult>;
+  clearCompletedNudgeItems: () => Promise<NudgeClearResult>;
+  clearNudgeItemsByTypes: (types: NudgeItemType[]) => Promise<NudgeClearResult>;
 };
 
 const NudgeItemsContext = createContext<NudgeItemsContextValue | undefined>(undefined);
+
+const CLOSED_STATUSES = new Set<NudgeItemStatus>(["done", "cancelled", "paused"]);
 
 export function NudgeItemsProvider({ children }: PropsWithChildren) {
   const [items, setItems] = useState<NudgeItem[]>([]);
@@ -38,12 +48,62 @@ export function NudgeItemsProvider({ children }: PropsWithChildren) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const actor = useNudgeActor();
   const { reportNudgeDeleted } = useCrew();
+  const itemsRef = useRef<NudgeItem[]>([]);
+  const scheduleGen = useRef<Record<string, number>>({});
+  const persistChain = useRef(Promise.resolve());
+  const persistEnabled = useRef(false);
+
+  function commit(next: NudgeItem[]) {
+    persistEnabled.current = true;
+    itemsRef.current = next;
+    setItems(next);
+  }
+
+  function claimSchedule(itemId: string) {
+    const next = (scheduleGen.current[itemId] ?? 0) + 1;
+    scheduleGen.current[itemId] = next;
+    return next;
+  }
+
+  function enqueuePersist() {
+    const run = persistChain.current.then(async () => {
+      await saveNudgeItems(itemsRef.current);
+    });
+    persistChain.current = run.then(
+      () => undefined,
+      () => undefined
+    );
+    return run;
+  }
+
+  function applyScheduleResult(itemId: string, ids: string[], generation: number) {
+    if (scheduleGen.current[itemId] !== generation) {
+      return;
+    }
+    commit(reminderIdsIfCurrent(itemsRef.current, itemId, ids, generation, scheduleGen.current[itemId] ?? 0));
+  }
+
+  async function scheduleSavedItem(item: NudgeItem, generation: number) {
+    try {
+      const ids = await syncSpeakingReminderNotifications(item);
+      applyScheduleResult(item.id, ids, generation);
+      if (scheduleGen.current[item.id] !== generation) {
+        return;
+      }
+      await syncDailySummaryNotification(itemsRef.current);
+    } catch {
+      if (scheduleGen.current[item.id] === generation) {
+        setLoadError("This nudge is saved, but the reminder could not be scheduled.");
+      }
+    }
+  }
 
   useEffect(() => {
     let active = true;
     loadNudgeItems()
       .then((loaded) => {
         if (active) {
+          itemsRef.current = loaded.items;
           setItems(loaded.items);
           setLoadError(loaded.error ?? null);
         }
@@ -59,10 +119,12 @@ export function NudgeItemsProvider({ children }: PropsWithChildren) {
   }, []);
 
   useEffect(() => {
-    if (!isReady) {
+    if (!isReady || !persistEnabled.current) {
       return;
     }
-    void saveNudgeItems(items);
+    void enqueuePersist().catch(() => {
+      setLoadError(NUDGE_PERSIST_FAILED);
+    });
   }, [isReady, items]);
 
   useEffect(() => {
@@ -70,164 +132,155 @@ export function NudgeItemsProvider({ children }: PropsWithChildren) {
       return;
     }
     let cancelled = false;
-    const snapshot = items;
+    const snapshot = itemsRef.current;
+    const claimed = snapshot.map((item) => ({ id: item.id, generation: claimSchedule(item.id) }));
     void (async () => {
-      const idsByItem = await resyncTimedNudges(snapshot);
-      if (cancelled) {
-        return;
-      }
-      setItems((current) => {
-        let next = current;
-        let changed = false;
-        for (const item of current) {
-          const ids = idsByItem[item.id];
+      try {
+        const idsByItem = await resyncTimedNudges(snapshot);
+        if (cancelled) {
+          return;
+        }
+        let next = itemsRef.current;
+        for (const entry of claimed) {
+          const ids = idsByItem[entry.id];
           if (!ids) {
             continue;
           }
-          const prev = item.reminderNotificationIds ?? [];
-          if (ids.join() !== prev.join()) {
-            next = updateItem(next, item.id, { reminderNotificationIds: ids });
-            changed = true;
-          }
+          next = reminderIdsIfCurrent(next, entry.id, ids, entry.generation, scheduleGen.current[entry.id] ?? 0);
         }
-        return changed ? next : current;
-      });
-      await syncDailySummaryNotification(snapshot);
+        if (next !== itemsRef.current) {
+          commit(next);
+        }
+        if (!cancelled) {
+          await syncDailySummaryNotification(itemsRef.current);
+        }
+      } catch {
+        if (!cancelled) {
+          setLoadError("Reminders could not be refreshed just now.");
+        }
+      }
     })();
     return () => {
       cancelled = true;
     };
-    // Reschedule once after load — saveItem keeps each nudge in sync after that.
+    // Reschedule once after load — later saves keep each nudge in sync.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isReady]);
 
   function saveItem(item: NudgeItem) {
-    setItems((current) => {
-      const exists = current.some((candidate) => candidate.id === item.id);
-      if (exists) {
-        const existing = current.find((candidate) => candidate.id === item.id);
-        if (existing && !canEditItem(existing, actor)) {
-          return current;
-        }
-        const nextItem =
-          existing?.sourcePackId || item.sourcePackId
-            ? markPackItemEdited(
-                {
-                  ...item,
-                  sourcePackId: item.sourcePackId ?? existing?.sourcePackId,
-                  sourceTemplateId: item.sourceTemplateId ?? existing?.sourceTemplateId
-                },
-                existing
-              )
-            : item;
-        return upsertNudgeItem(current, nextItem);
-      }
-      return upsertNudgeItem(current, item);
-    });
-
-    void (async () => {
-      const notificationIds = await syncSpeakingReminderNotifications(item);
-      let latest: NudgeItem[] = [];
-      setItems((current) => {
-        latest = updateItem(current, item.id, { reminderNotificationIds: notificationIds });
-        return latest;
-      });
-      await syncDailySummaryNotification(latest.length ? latest : undefined);
-    })();
+    const existing = itemsRef.current.find((candidate) => candidate.id === item.id);
+    if (!actorMayMutate(existing, actor)) {
+      return;
+    }
+    const nextItem =
+      existing && (existing.sourcePackId || item.sourcePackId)
+        ? markPackItemEdited(
+            {
+              ...item,
+              sourcePackId: item.sourcePackId ?? existing.sourcePackId,
+              sourceTemplateId: item.sourceTemplateId ?? existing.sourceTemplateId
+            },
+            existing
+          )
+        : item;
+    commit(upsertNudgeItem(itemsRef.current, nextItem));
+    const generation = claimSchedule(item.id);
+    void scheduleSavedItem(nextItem, generation);
   }
 
   function replaceItems(next: NudgeItem[]) {
-    setItems(next);
+    commit(preserveUneditableItems(itemsRef.current, next, actor));
   }
 
   function setItemStatus(itemId: string, status: NudgeItemStatus) {
-    setItems((current) => {
-      const existing = current.find((candidate) => candidate.id === itemId);
-      if (!existing) {
-        return current;
-      }
-      if (!canEditItem(existing, actor)) {
-        return current;
-      }
-
-      const next = updateItem(current, itemId, { status });
-
-      if (status === "done" || status === "cancelled" || status === "paused") {
-        void cancelSpeakingReminderNotifications(existing);
-        return updateItem(next, itemId, { reminderNotificationIds: [] });
-      }
-
-      if (status === "open" && existing.status !== "open") {
-        void (async () => {
-          const notificationIds = await syncSpeakingReminderNotifications({ ...existing, status: "open" });
-          setItems((latest) => updateItem(latest, itemId, { reminderNotificationIds: notificationIds }));
-        })();
-      }
-
-      return next;
-    });
+    const existing = itemsRef.current.find((candidate) => candidate.id === itemId);
+    if (!existing || !actorMayMutate(existing, actor)) {
+      return;
+    }
+    claimSchedule(itemId);
+    if (CLOSED_STATUSES.has(status)) {
+      commit(updateItem(itemsRef.current, itemId, { status, reminderNotificationIds: [] }));
+      void cancelSpeakingReminderNotifications(existing);
+      return;
+    }
+    commit(updateItem(itemsRef.current, itemId, { status }));
+    if (status === "open" && existing.status !== "open") {
+      const generation = claimSchedule(itemId);
+      void scheduleSavedItem({ ...existing, status: "open" }, generation);
+    }
   }
 
   function completeNudgeItem(itemId: string) {
-    setItems((current) => {
-      const existing = current.find((candidate) => candidate.id === itemId);
-      if (!existing) {
-        return current;
-      }
-      void cancelSpeakingReminderNotifications(existing);
-      const nextItems = completeItem(current, itemId);
-      return updateItem(nextItems, itemId, { reminderNotificationIds: [] });
-    });
+    const existing = itemsRef.current.find((candidate) => candidate.id === itemId);
+    if (!existing || !actorMayMutate(existing, actor)) {
+      return;
+    }
+    claimSchedule(itemId);
+    const completed = completeItem(itemsRef.current, itemId);
+    commit(updateItem(completed, itemId, { reminderNotificationIds: [] }));
+    void cancelSpeakingReminderNotifications(existing);
   }
 
   function deleteNudgeItem(itemId: string) {
-    const existing = items.find((candidate) => candidate.id === itemId);
-    if (existing && !canEditItem(existing, actor)) {
+    const existing = itemsRef.current.find((candidate) => candidate.id === itemId);
+    if (!existing || !actorMayMutate(existing, actor)) {
       return;
     }
-    if (!existing) {
-      return;
-    }
-
+    claimSchedule(itemId);
     void cancelSpeakingReminderNotifications(existing);
-
-    setItems((current) => deleteItem(current, itemId));
-
+    commit(deleteItem(itemsRef.current, itemId));
     void cleanupAttachmentsForItem(itemId, existing.attachments);
     reportNudgeDeleted(existing.title, actor.name || "Someone");
   }
 
-  async function clearAllNudgeItems() {
-    const snapshot = items;
-    for (const item of snapshot) {
-      await cancelSpeakingReminderNotifications(item);
-      await cleanupAttachmentsForItem(item.id, item.attachments);
+  async function clearPlanned(planned: NudgeItem[]): Promise<NudgeClearResult> {
+    for (const item of planned) {
+      claimSchedule(item.id);
     }
-    setItems([]);
-    await clearNudgeItemsStorage();
-    await saveNudgeItems([]);
+    for (const item of planned) {
+      try {
+        await cancelSpeakingReminderNotifications(item);
+      } catch {
+        setLoadError("A reminder may still be scheduled. The list itself is updated.");
+      }
+      try {
+        await cleanupAttachmentsForItem(item.id, item.attachments);
+      } catch {
+        setLoadError("A saved file for one nudge could not be removed.");
+      }
+    }
+    const plannedIds = new Set(planned.map((item) => item.id));
+    const next = retainDuringBulkClear(
+      itemsRef.current,
+      planned.map((item) => ({ id: item.id, updatedAt: item.updatedAt }))
+    );
+    commit(next);
+    for (const item of next) {
+      if (!plannedIds.has(item.id) || CLOSED_STATUSES.has(item.status)) {
+        continue;
+      }
+      const generation = claimSchedule(item.id);
+      void scheduleSavedItem(item, generation);
+    }
+    try {
+      await enqueuePersist();
+      return { removed: planned.length, saved: true };
+    } catch {
+      return { removed: planned.length, saved: false, message: NUDGE_PERSIST_FAILED };
+    }
   }
 
-  async function clearItemsMatching(predicate: (item: NudgeItem) => boolean) {
-    const snapshot = items;
-    const toRemove = snapshot.filter(predicate);
-    for (const item of toRemove) {
-      await cancelSpeakingReminderNotifications(item);
-      await cleanupAttachmentsForItem(item.id, item.attachments);
-    }
-    const remaining = snapshot.filter((item) => !predicate(item));
-    setItems(remaining);
-    await saveNudgeItems(remaining);
-    return toRemove.length;
+  async function clearAllNudgeItems() {
+    return clearPlanned(itemsActorMayClear(itemsRef.current, actor, () => true));
   }
 
   async function clearCompletedNudgeItems() {
-    return clearItemsMatching((item) => item.status === "done");
+    return clearPlanned(itemsActorMayClear(itemsRef.current, actor, (item) => item.status === "done"));
   }
 
   async function clearNudgeItemsByTypes(types: NudgeItemType[]) {
     const typeSet = new Set(types);
-    return clearItemsMatching((item) => typeSet.has(item.type));
+    return clearPlanned(itemsActorMayClear(itemsRef.current, actor, (item) => typeSet.has(item.type)));
   }
 
   return (
