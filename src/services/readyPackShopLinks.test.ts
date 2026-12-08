@@ -31,7 +31,9 @@ describe("readyPackShopLinks", () => {
     expect(packIds).not.toContain("ready4-travel");
   });
 
-  it.each(packIds)("returns affiliate-ready shop links for %s via pack-shop template", (packId) => {
+  it.each(packIds.filter((packId) => packId !== "ready4-medication" && packId !== "ready4-emergencies"))(
+    "returns shop links for %s via pack-shop template",
+    (packId) => {
     const sections = getReadyPackShopSections({
       sourcePackId: packId,
       sourceTemplateId: "pack-shop",
@@ -61,6 +63,18 @@ describe("readyPackShopLinks", () => {
       notes: "One calm look at the week."
     });
     expect(sections).toHaveLength(0);
+  });
+
+  it("hides shop links on medication and emergency journeys", () => {
+    for (const packId of ["ready4-medication", "ready4-emergencies"]) {
+      const sections = getReadyPackShopSections({
+        sourcePackId: packId,
+        sourceTemplateId: "pack-shop",
+        title: "Optional shop",
+        notes: "private health note that must not be sent"
+      });
+      expect(sections).toHaveLength(0);
+    }
   });
 
   it("shows pet care shop links", () => {

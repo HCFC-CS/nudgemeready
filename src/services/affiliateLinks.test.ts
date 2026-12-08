@@ -21,7 +21,7 @@ describe("affiliateLinks", () => {
     expect(findAffiliatePartner("https://www.google.com/search?q=taxi")).toBeUndefined();
   });
 
-  it("appends configured params and skips empty ones", () => {
+  it("still adds a programme id when one is configured", () => {
     const withTag = applyAffiliateParams("https://www.amazon.co.uk/s?k=mug", {
       id: "amazon",
       label: "Amazon",
@@ -34,19 +34,18 @@ describe("affiliateLinks", () => {
     expect(withTag).toContain("utm_campaign=nudge_me_ready");
   });
 
-  it("still adds configured soft attribution when programme IDs are empty", () => {
+  it("leaves unconfigured partner links as ordinary URLs", () => {
     const url = "https://www.booking.com/searchresults.html?ss=Lisbon";
     const resolved = withAffiliate(url);
-    expect(resolved).toContain("ss=Lisbon");
-    expect(resolved).toContain("label=nudgemeready");
-    expect(resolved).toContain("utm_campaign=nudge_me_ready");
-    // Programme aid stays off until configured
+    expect(resolved).toBe(url);
     expect(resolved).not.toContain("aid=");
+    expect(resolved).not.toContain("utm_campaign=");
   });
 
-  it("uses pending disclosure while programme IDs are empty", () => {
+  it("uses an ordinary-link disclosure while programme IDs are empty", () => {
     expect(hasLiveAffiliateCommissionTracking()).toBe(false);
-    expect(getAffiliateDisclosureShort()).toMatch(/not fully active|may not earn/i);
+    expect(getAffiliateDisclosureShort()).toMatch(/ordinary web pages/i);
+    expect(getAffiliateDisclosureShort()).not.toMatch(/commission/i);
     expect(getAffiliateDisclosureLong()).toMatch(/organisational support only/i);
   });
 });

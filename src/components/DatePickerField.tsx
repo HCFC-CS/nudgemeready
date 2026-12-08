@@ -106,7 +106,7 @@ export function DatePickerField({
               {label ?? "Date"}
             </AppText>
             <View style={styles.triggerValueRow}>
-              <Ionicons name="calendar-outline" size={18} color={colors.accent} />
+              <Ionicons name="calendar-outline" size={18} color={colors.goldInk} />
               <AppText style={[styles.triggerValue, !displayValue && styles.placeholder]} numberOfLines={1}>
                 {displayValue || placeholder}
               </AppText>
@@ -114,7 +114,7 @@ export function DatePickerField({
           </>
         ) : (
           <>
-            <Ionicons name="calendar-outline" size={20} color={colors.accent} />
+            <Ionicons name="calendar-outline" size={20} color={colors.goldInk} />
             <AppText style={[styles.triggerValue, !displayValue && styles.placeholder]} numberOfLines={1}>
               {displayValue || placeholder}
             </AppText>
@@ -135,13 +135,13 @@ export function DatePickerField({
 
             <View style={styles.calendarHeader}>
               <Pressable accessibilityRole="button" onPress={() => moveMonth(-1)} style={styles.arrowBtn}>
-                <Ionicons name="chevron-back" size={22} color={colors.accent} />
+                <Ionicons name="chevron-back" size={22} color={colors.goldInk} />
               </Pressable>
               <AppText variant="heading" style={styles.calendarMonth}>
                 {formatMonthTitle(visibleMonth)}
               </AppText>
               <Pressable accessibilityRole="button" onPress={() => moveMonth(1)} style={styles.arrowBtn}>
-                <Ionicons name="chevron-forward" size={22} color={colors.accent} />
+                <Ionicons name="chevron-forward" size={22} color={colors.goldInk} />
               </Pressable>
             </View>
 

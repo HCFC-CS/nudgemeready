@@ -20,9 +20,18 @@ import { RecoveryCodeSaveCard } from "../components/RecoveryCodeSaveCard";
 import { FixedScreen } from "../components/Screen";
 import { AppText } from "../components/Text";
 import { useAppSecurity } from "../hooks/useAppSecurity";
+import { useReduceMotion } from "../hooks/useReduceMotion";
+import { decorativePress } from "../services/pressFeedback";
 import { useCrew } from "../hooks/useCrew";
 import { type AuthProvider, type ProfileIcon, useProfile } from "../hooks/useProfile";
-import { createEmailResetLink, credentialLabel, SUPPORT_EMAIL, type CredentialType } from "../services/appSecurity";
+import {
+  createEmailResetLink,
+  credentialLabel,
+  isLockSetupDeferred,
+  postponeAppLockSetup,
+  SUPPORT_EMAIL,
+  type CredentialType
+} from "../services/appSecurity";
 import { playConfirmHaptic } from "../services/confirmHaptic";
 import { pollCrewUnlockApproval, requestCrewUnlock } from "../services/crewUnlock";
 import { isDevAdminAvailable } from "../services/devAdmin";
@@ -78,8 +87,10 @@ export function SplashScreen({ navigation, route }: Props) {
     emailSupportForRecovery,
     cancelPasswordRecovery,
     completePasswordReset,
-    finishPasswordReset
+    finishPasswordReset,
+    refresh
   } = useAppSecurity();
+  const reduceMotion = useReduceMotion();
 
   const [step, setStep] = useState<SignInStep>("welcome");
   const [credentialType, setCredentialType] = useState<CredentialType>("password");
@@ -135,7 +146,12 @@ export function SplashScreen({ navigation, route }: Props) {
   const resetIsPassword = resetType === "password";
   const bootReady = isReady && isProfileReady;
   const needsSecuritySetup =
-    bootReady && !needsRegistration && !settings.hasCredential && !needsUnlock;
+    bootReady &&
+    !needsRegistration &&
+    !settings.hasCredential &&
+    !settings.lockSetupPostponed &&
+    !isLockSetupDeferred() &&
+    !needsUnlock;
 
   useEffect(() => {
     if (!bootReady) return;
@@ -263,13 +279,37 @@ export function SplashScreen({ navigation, route }: Props) {
     setMessage("");
   }
 
+  async function skipLockSetup() {
+    setBusy(true);
+    setError("");
+    try {
+      await postponeAppLockSetup();
+      await refresh();
+      if (needsFirstRun) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "FirstRun" }]
+        });
+        return;
+      }
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Tabs", params: { screen: "Home" } }]
+      });
+    } catch {
+      setError("That could not be saved. You can try again, or set a password now.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function enterApp(screen: "Home" | "Today" | "Capture" = "Home") {
     if (needsUnlock) return;
     if (needsRegistration) {
       setStep("register");
       return;
     }
-    if (needsSecuritySetup || !settings.hasCredential) {
+    if (needsSecuritySetup) {
       setStep("setup");
       setRecoveryEmail(profile.email || recoveryEmail);
       setEnableFaceId(biometricsAvailable);
@@ -763,15 +803,15 @@ export function SplashScreen({ navigation, route }: Props) {
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => enterApp("Home")}
-                  style={({ pressed }) => [styles.primaryAction, pressed && styles.pressed]}
+                  style={({ pressed }) => [styles.primaryAction, decorativePress(pressed && styles.pressed, reduceMotion)]}
                 >
                   <Ionicons name="sunny-outline" size={22} color={colors.onPrimary} />
-                  <AppText style={styles.primaryLabel}>See my day</AppText>
+                  <AppText style={styles.primaryLabel}>Continue</AppText>
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => enterApp("Capture")}
-                  style={({ pressed }) => [styles.secondaryAction, pressed && styles.pressed]}
+                  style={({ pressed }) => [styles.secondaryAction, decorativePress(pressed && styles.pressed, reduceMotion)]}
                 >
                   <Ionicons name="add-circle-outline" size={22} color={colors.primaryDark} />
                   <AppText style={styles.secondaryLabel}>Add a nudge</AppText>
@@ -787,9 +827,9 @@ export function SplashScreen({ navigation, route }: Props) {
                       setRecoveryEmail(profile.email || recoveryEmail);
                       setStep("setup");
                     }}
-                    style={({ pressed }) => [styles.linkBtn, pressed && styles.pressed]}
+                    style={({ pressed }) => [styles.linkBtn, decorativePress(pressed && styles.pressed, reduceMotion)]}
                   >
-                    <Ionicons name={hasFaceId ? "scan-outline" : "lock-closed-outline"} size={18} color={colors.accent} />
+                    <Ionicons name={hasFaceId ? "scan-outline" : "lock-closed-outline"} size={18} color={colors.goldInk} />
                     <AppText style={styles.linkLabel}>
                       Set up {hasFaceId ? "Face ID, " : ""}PIN or password
                     </AppText>
@@ -808,7 +848,7 @@ export function SplashScreen({ navigation, route }: Props) {
                 <AppText variant="muted" style={styles.centerCopy}>
                   {peekPendingInvite()
                     ? "You’re joining to support someone. Create your profile first — details stay on your phone."
-                    : "Create your account. Name, email and date of birth are required. Details stay on your phone."}
+                    : "Set up this phone. Name, email and date of birth stay here. This does not create a cloud account."}
                 </AppText>
 
                 <View style={styles.ssoRow}>
@@ -818,27 +858,29 @@ export function SplashScreen({ navigation, route }: Props) {
                       accessibilityLabel="Sign in with Apple"
                       disabled={busy}
                       onPress={() => void applySocialSignIn("apple")}
-                      style={({ pressed }) => [styles.ssoButton, pressed && styles.pressed]}
+                      style={({ pressed }) => [styles.ssoButton, decorativePress(pressed && styles.pressed, reduceMotion)]}
                     >
                       <Ionicons name="logo-apple" size={20} color={colors.text} />
                       <AppText style={styles.ssoLabel}>Apple</AppText>
                     </Pressable>
                   ) : null}
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel="Sign in with Google"
-                    disabled={busy}
-                    onPress={() => void applySocialSignIn("google")}
-                    style={({ pressed }) => [styles.ssoButton, pressed && styles.pressed]}
-                  >
-                    <Ionicons name="logo-google" size={20} color={colors.text} />
-                    <AppText style={styles.ssoLabel}>Google</AppText>
-                  </Pressable>
+                  {isGoogleSignInConfigured() ? (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel="Sign in with Google"
+                      disabled={busy}
+                      onPress={() => void applySocialSignIn("google")}
+                      style={({ pressed }) => [styles.ssoButton, decorativePress(pressed && styles.pressed, reduceMotion)]}
+                    >
+                      <Ionicons name="logo-google" size={20} color={colors.text} />
+                      <AppText style={styles.ssoLabel}>Google</AppText>
+                    </Pressable>
+                  ) : null}
                 </View>
                 <AppText variant="caption" style={styles.hint}>
-                  {isGoogleSignInConfigured()
-                    ? "Apple or Google fills your name and email faster. You still set a password or PIN next."
-                    : "Apple fills your name and email faster on iPhone. Google Sign-In needs a configured build. You still set a password or PIN next."}
+                  {isAppleSignInAvailable() || isGoogleSignInConfigured()
+                    ? "Apple or Google can fill your name and email. You still set a password or PIN on this phone."
+                    : "Add your name and email on this phone, then set a password or PIN."}
                 </AppText>
 
                 <ProfileAvatarPicker
@@ -920,7 +962,7 @@ export function SplashScreen({ navigation, route }: Props) {
                     setRegTermsAccepted((value) => !value);
                     setError("");
                   }}
-                  style={({ pressed }) => [styles.termsRow, pressed && styles.pressed]}
+                  style={({ pressed }) => [styles.termsRow, decorativePress(pressed && styles.pressed, reduceMotion)]}
                 >
                   <Ionicons
                     name={regTermsAccepted ? "checkbox" : "square-outline"}
@@ -933,7 +975,7 @@ export function SplashScreen({ navigation, route }: Props) {
                 </Pressable>
                 <Pressable
                   onPress={() => navigation.navigate("TermsOfUse")}
-                  style={({ pressed }) => [styles.linkBtn, pressed && styles.pressed]}
+                  style={({ pressed }) => [styles.linkBtn, decorativePress(pressed && styles.pressed, reduceMotion)]}
                 >
                   <AppText style={styles.linkLabel}>Read Terms of Use</AppText>
                 </Pressable>
@@ -954,8 +996,7 @@ export function SplashScreen({ navigation, route }: Props) {
             {step === "setup" ? (
               <>
                 <AppText variant="muted" style={styles.centerCopy}>
-                  Choose a password (saved to your phone’s password manager when offered) or a PIN.
-                  You can also turn on {faceLabel} for a quicker open.
+                  A password or PIN stays on this phone and locks the app when you want it. You can skip this and turn it on later in Settings.
                 </AppText>
                 <View style={styles.typeRow}>
                   <TypeChip
@@ -983,7 +1024,7 @@ export function SplashScreen({ navigation, route }: Props) {
                     style={({ pressed }) => [
                       styles.faceToggle,
                       enableFaceId && styles.faceToggleOn,
-                      pressed && styles.pressed
+                      decorativePress(pressed && styles.pressed, reduceMotion)
                     ]}
                   >
                     <Ionicons
@@ -1061,6 +1102,9 @@ export function SplashScreen({ navigation, route }: Props) {
                 >
                   Save and continue
                 </Button>
+                <Button tone="quiet" disabled={busy} onPress={() => void skipLockSetup()}>
+                  Not now
+                </Button>
               </>
             ) : null}
 
@@ -1070,7 +1114,7 @@ export function SplashScreen({ navigation, route }: Props) {
                   <Pressable
                     accessibilityRole="button"
                     onPress={() => void unlockWithBiometrics()}
-                    style={({ pressed }) => [styles.primaryAction, pressed && styles.pressed]}
+                    style={({ pressed }) => [styles.primaryAction, decorativePress(pressed && styles.pressed, reduceMotion)]}
                   >
                     <Ionicons name={hasFaceId ? "scan-outline" : "finger-print"} size={22} color={colors.onPrimary} />
                     <AppText style={styles.primaryLabel}>Open with {faceLabel}</AppText>
@@ -1114,7 +1158,7 @@ export function SplashScreen({ navigation, route }: Props) {
                     setError("");
                     setStep("forgot");
                   }}
-                  style={({ pressed }) => [styles.linkBtn, pressed && styles.pressed]}
+                  style={({ pressed }) => [styles.linkBtn, decorativePress(pressed && styles.pressed, reduceMotion)]}
                 >
                   <AppText style={styles.linkLabel}>
                     {unlockIsPassword ? "Forgot password?" : "Forgot PIN?"}
@@ -1187,7 +1231,7 @@ export function SplashScreen({ navigation, route }: Props) {
                     setMessage("");
                     setStep("unlock");
                   }}
-                  style={({ pressed }) => [styles.linkBtn, pressed && styles.pressed]}
+                  style={({ pressed }) => [styles.linkBtn, decorativePress(pressed && styles.pressed, reduceMotion)]}
                 >
                   <AppText style={styles.linkLabel}>Back to sign in</AppText>
                 </Pressable>
@@ -1226,7 +1270,7 @@ export function SplashScreen({ navigation, route }: Props) {
                     setMessage("");
                     setStep("forgot");
                   }}
-                  style={({ pressed }) => [styles.linkBtn, pressed && styles.pressed]}
+                  style={({ pressed }) => [styles.linkBtn, decorativePress(pressed && styles.pressed, reduceMotion)]}
                 >
                   <AppText style={styles.linkLabel}>Back</AppText>
                 </Pressable>
@@ -1258,7 +1302,7 @@ export function SplashScreen({ navigation, route }: Props) {
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => setStep("forgot")}
-                  style={({ pressed }) => [styles.linkBtn, pressed && styles.pressed]}
+                  style={({ pressed }) => [styles.linkBtn, decorativePress(pressed && styles.pressed, reduceMotion)]}
                 >
                   <AppText style={styles.linkLabel}>Back</AppText>
                 </Pressable>
@@ -1424,11 +1468,12 @@ function TypeChip({
   selected: boolean;
   onPress: () => void;
 }) {
+  const reduceMotion = useReduceMotion();
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      style={({ pressed }) => [styles.chip, selected && styles.chipSelected, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.chip, selected && styles.chipSelected, decorativePress(pressed && styles.pressed, reduceMotion)]}
     >
       <AppText style={[styles.chipLabel, selected && styles.chipLabelSelected]}>{label}</AppText>
     </Pressable>

@@ -12,6 +12,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AppProviders } from "./src/AppProviders";
 import { AppLockGate } from "./src/components/AppLockGate";
+import { SiriNudgeCaptureBridge } from "./src/components/SiriNudgeCaptureBridge";
 import { AppSecurityProvider } from "./src/hooks/useAppSecurity";
 import { useLeavingHomeMonitor } from "./src/hooks/useLeavingHomeMonitor";
 import { usePayLaterMonitor } from "./src/hooks/usePayLaterMonitor";
@@ -20,7 +21,9 @@ import { useSpeakingReminderNotifications } from "./src/hooks/useSpeakingReminde
 import { navigationRef } from "./src/navigation/navigationRef";
 import { RootNavigator } from "./src/navigation/RootNavigator";
 import { getScreenshotInitialState, getScreenshotScreenId } from "./src/navigation/screenshotState";
+import { parseRecoverTokenFromUrl } from "./src/services/appSecurity";
 import { parseInviteFromUrl } from "./src/services/crewInvites";
+import { holdSiriNudge, parseSiriNudgeUrl } from "./src/services/siriNudgeCapture";
 import { installOtaUpdateSync } from "./src/services/expoUpdates";
 import {
   isDeepLinkLockActive,
@@ -35,32 +38,11 @@ function extractInviteParams(url: string) {
   if (!parsed.inviteId) {
     return null;
   }
-  let payload: string | undefined;
-  try {
-    const normalized = url.replace(/^nudge-me:\/\//i, "https://nudge-me.app/");
-    payload = new URL(normalized).searchParams.get("d") ?? undefined;
-  } catch {
-    payload = undefined;
-  }
-  return { inviteId: parsed.inviteId, payload };
+  return { inviteId: parsed.inviteId, payload: parsed.payloadToken };
 }
 
 function extractRecoverToken(url: string) {
-  try {
-    const normalized = url.replace(/^nudge-me:\/\//i, "https://nudgemeready.app/");
-    const parsed = new URL(normalized);
-    const path = parsed.pathname.replace(/\/+$/, "").toLowerCase();
-    if (path.endsWith("/recover") || path === "/recover") {
-      return parsed.searchParams.get("t");
-    }
-    // nudge-me://recover?t=…
-    if (parsed.hostname === "recover" || path === "recover") {
-      return parsed.searchParams.get("t");
-    }
-  } catch {
-    return null;
-  }
-  return null;
+  return parseRecoverTokenFromUrl(url);
 }
 
 const appLinking: LinkingOptions<RootStackParamList> = {
@@ -103,6 +85,14 @@ const appLinking: LinkingOptions<RootStackParamList> = {
         routes: [{ name: "Splash", params: { recoverToken } }]
       };
     }
+    const siriNudge = parseSiriNudgeUrl(url);
+    if (siriNudge) {
+      holdSiriNudge(siriNudge);
+      if (isDeepLinkLockActive()) {
+        return { routes: [{ name: "Splash" }] };
+      }
+      return { routes: [{ name: "Tabs" }] };
+    }
     const invite = extractInviteParams(url);
     if (invite) {
       if (isDeepLinkLockActive()) {
@@ -137,6 +127,7 @@ function AppContent() {
   return (
     <>
       <StatusBar style="dark" backgroundColor={colors.background} />
+      <SiriNudgeCaptureBridge />
       <RootNavigator />
     </>
   );

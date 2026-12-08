@@ -1,3 +1,5 @@
+import { currentAppScheme, normalizeAppUrl } from "./appLinks";
+import { isKnownCrewRole } from "./crewAccess";
 import type {
   ConsentType,
   CrewInvitation,
@@ -9,7 +11,6 @@ import type {
 import { mergeRolePermissions } from "../types/crew";
 
 const INVITE_BASE = "https://nudgemeready.app/invite";
-const APP_SCHEME = "nudge-me://invite";
 
 export type SharedInvitePayload = {
   v: 1;
@@ -182,13 +183,62 @@ export function encodeSharedInvitePayload(payload: SharedInvitePayload) {
   return toBase64Url(JSON.stringify(toCompactInvitePayload(payload)));
 }
 
+function nonEmpty(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function permissionKeysAreKnown(keys: unknown): keys is CrewPermissionKey[] {
+  if (!Array.isArray(keys)) {
+    return false;
+  }
+  const known = new Set(Object.keys(mergeRolePermissions(["observer"])));
+  return keys.every((key) => typeof key === "string" && known.has(key));
+}
+
+function rolesAreKnown(roles: unknown): roles is CrewRole[] {
+  return Array.isArray(roles) && roles.length > 0 && roles.every((role) => typeof role === "string" && isKnownCrewRole(role));
+}
+
+function compactIsUsable(compact: CompactInvitePayload) {
+  return (
+    compact.v === 2 &&
+    nonEmpty(compact.i) &&
+    nonEmpty(compact.by) &&
+    nonEmpty(compact.pn) &&
+    nonEmpty(compact.pid) &&
+    nonEmpty(compact.cid) &&
+    nonEmpty(compact.mid) &&
+    nonEmpty(compact.x) &&
+    rolesAreKnown(compact.r) &&
+    (compact.p == null || permissionKeysAreKnown(compact.p))
+  );
+}
+
+function sharedPayloadIsUsable(payload: SharedInvitePayload) {
+  return (
+    payload.v === 1 &&
+    nonEmpty(payload.invitation?.id) &&
+    nonEmpty(payload.crew?.id) &&
+    nonEmpty(payload.targetProfile?.id) &&
+    payload.invitation.targetProfileId === payload.targetProfile.id &&
+    payload.invitation.targetCrewId === payload.crew.id &&
+    payload.crew.supportedProfileId === payload.targetProfile.id &&
+    rolesAreKnown(payload.invitation.proposedRoles) &&
+    Boolean(payload.invitation.proposedPermissions) &&
+    permissionKeysAreKnown(Object.keys(payload.invitation.proposedPermissions))
+  );
+}
+
 export function decodeSharedInvitePayload(raw: string): SharedInvitePayload | null {
   try {
     const parsed = JSON.parse(fromBase64Url(raw)) as SharedInvitePayload | CompactInvitePayload;
-    if (parsed?.v === 2 && "i" in parsed && parsed.i && parsed.pid && parsed.cid && parsed.mid) {
+    if (parsed?.v === 2 && "i" in parsed) {
+      if (!compactIsUsable(parsed)) {
+        return null;
+      }
       return fromCompactInvitePayload(parsed);
     }
-    if (parsed?.v !== 1 || !("invitation" in parsed) || !parsed.invitation?.id || !parsed.crew?.id || !parsed.targetProfile?.id) {
+    if (!parsed || parsed.v !== 1 || !("invitation" in parsed) || !sharedPayloadIsUsable(parsed)) {
       return null;
     }
     return parsed;
@@ -205,10 +255,11 @@ export function buildInviteLink(inviteId: string, payloadToken?: string) {
 }
 
 export function buildAppInviteLink(inviteId: string, payloadToken?: string) {
+  const base = `${currentAppScheme()}://invite`;
   if (payloadToken) {
-    return `${APP_SCHEME}/${inviteId}?d=${payloadToken}`;
+    return `${base}/${inviteId}?d=${payloadToken}`;
   }
-  return `${APP_SCHEME}/${inviteId}`;
+  return `${base}/${inviteId}`;
 }
 
 export function buildSharedInvitePayload(input: {
@@ -305,21 +356,120 @@ export function buildInviteDraft(input: {
   return attachInvitePayloadToInvitation(draft, { ...payload, invitation: draft });
 }
 
-export function parseInviteFromUrl(url: string): { inviteId?: string; payload: SharedInvitePayload | null } {
+export function parseInviteFromUrl(url: string): {
+  inviteId?: string;
+  payload: SharedInvitePayload | null;
+  payloadToken?: string;
+} {
   try {
-    const normalized = url.replace("nudge-me://", "https://nudge-me.app/");
-    const parsed = new URL(normalized);
+    const parsed = new URL(normalizeAppUrl(url));
     const parts = parsed.pathname.split("/").filter(Boolean);
-    const inviteIndex = parts.findIndex((part) => part === "invite");
-    const inviteId = inviteIndex >= 0 ? parts[inviteIndex + 1] : parts[parts.length - 1];
+    const inviteIndex = parts.findIndex((part) => part.toLowerCase() === "invite");
+    if (inviteIndex < 0 && parsed.hostname.toLowerCase() !== "invite") {
+      return { inviteId: undefined, payload: null };
+    }
+    const inviteId = inviteIndex >= 0 ? parts[inviteIndex + 1] : parts[0];
     const token = parsed.searchParams.get("d") ?? undefined;
     return {
       inviteId: inviteId || undefined,
-      payload: token ? decodeSharedInvitePayload(token) : null
+      payload: token ? decodeSharedInvitePayload(token) : null,
+      payloadToken: token
     };
   } catch {
     return { inviteId: undefined, payload: null };
   }
+}
+
+function sameRoles(left: readonly string[], right: readonly string[]) {
+  return left.length === right.length && left.every((role, index) => role === right[index]);
+}
+
+function samePermissions(left: CrewPermissionSet, right: CrewPermissionSet) {
+  const keys = new Set([...Object.keys(left), ...Object.keys(right)]);
+  for (const key of keys) {
+    if (Boolean(left[key as CrewPermissionKey]) !== Boolean(right[key as CrewPermissionKey])) {
+      return false;
+    }
+  }
+  return true;
+}
+
+export function invitationMatchesPayload(stored: CrewInvitation, payload: SharedInvitePayload) {
+  const invite = payload.invitation;
+  return (
+    stored.id === invite.id &&
+    stored.membershipId === invite.membershipId &&
+    stored.targetProfileId === invite.targetProfileId &&
+    stored.targetCrewId === invite.targetCrewId &&
+    stored.targetProfileId === payload.targetProfile.id &&
+    stored.targetCrewId === payload.crew.id &&
+    payload.crew.supportedProfileId === payload.targetProfile.id &&
+    sameRoles(stored.proposedRoles, invite.proposedRoles) &&
+    samePermissions(stored.proposedPermissions, invite.proposedPermissions)
+  );
+}
+
+export type InvitePreview = {
+  invitedByName: string;
+  targetProfileName: string;
+  roles: CrewRole[];
+};
+
+export type InviteAccessDecision = {
+  grant: boolean;
+  kind: "matched" | "invalid" | "unverified" | "altered";
+  message: string;
+  preview?: InvitePreview;
+};
+
+/**
+ * A link can name a sender, but this phone cannot prove that person sent it.
+ * Access is allowed only when the link matches an invitation already stored here.
+ */
+export function decideInviteAccess(
+  stored: CrewInvitation | undefined,
+  payload: SharedInvitePayload | null
+): InviteAccessDecision {
+  if (!payload || !rolesAreKnown(payload.invitation?.proposedRoles)) {
+    return {
+      grant: false,
+      kind: "invalid",
+      message: "This invite link looks damaged. Ask for a fresh invite."
+    };
+  }
+  const preview: InvitePreview = {
+    invitedByName: payload.invitation.invitedByName?.trim() || "Someone",
+    targetProfileName: payload.targetProfile?.name?.trim() || "someone",
+    roles: payload.invitation.proposedRoles
+  };
+  if (!stored) {
+    return {
+      grant: false,
+      kind: "unverified",
+      message:
+        "This phone can't confirm who sent this invite, so it won't add you to a Crew or change anyone's access.",
+      preview
+    };
+  }
+  if (!invitationMatchesPayload(stored, payload)) {
+    return {
+      grant: false,
+      kind: "altered",
+      message: "This link doesn't match the invite stored on this phone. Nothing was changed.",
+      preview
+    };
+  }
+  return {
+    grant: true,
+    kind: "matched",
+    message: "This invite matches the one saved on this phone.",
+    preview
+  };
+}
+
+/** Unverified links are not written. Existing Crew records stay as they are. */
+export function applySharedInviteToStore<T>(state: T, _payload: SharedInvitePayload): T {
+  return state;
 }
 
 function inviteFromName(invite: CrewInvitation) {

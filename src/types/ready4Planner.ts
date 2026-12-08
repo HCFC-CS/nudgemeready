@@ -59,6 +59,18 @@ export type Ready4PlannerConfig = {
   defaultViews: PlannerViewId[];
 };
 
+export type PlannerTimetable = {
+  weekdays: number[];
+  startTime?: string;
+  endTime?: string;
+  startDate?: string;
+  endDate?: string;
+  exceptions?: string[];
+  /** A date that moved. `from` is skipped. `to` is used instead. */
+  reschedules?: { from: string; to: string }[];
+  location?: string;
+};
+
 export type PlannerItem = {
   id: string;
   ready4PackId: string;
@@ -72,6 +84,7 @@ export type PlannerItem = {
   durationMinutes?: number | null;
   recurring?: boolean;
   recurrenceLabel?: string | null;
+  timetable?: PlannerTimetable | null;
   subject?: string | null;
   bringList?: string[];
   status: PlannerItemStatus;

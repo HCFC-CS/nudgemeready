@@ -50,7 +50,7 @@ describe("Ready4 Edition 1 catalogue", () => {
       const preview = previewPack(pack, emptyState(), defaultEntitlementLedger());
       expect(preview.templateCount).toBe(pack.content.templates.length);
 
-      const installed = installPack(pack, [], emptyState(), defaultEntitlementLedger());
+      const installed = installPack(pack, [], emptyState(), defaultEntitlementLedger(), new Date(), { mode: "all" });
       expect(installed.createdCount).toBe(pack.content.templates.length);
       expect(installed.items.every((item) => item.sourcePackId === pack.id)).toBe(true);
 

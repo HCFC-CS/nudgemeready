@@ -12,6 +12,8 @@ export const brand = {
   softGrey: "#8E959E",
   charcoal: "#3A3F45",
   softGold: "#B8954F",
+  /** Gold text and meaningful marks. Darker than softGold so it stays readable on ivory and taupe. */
+  softGoldInk: "#46381E",
   midnightBlue: "#152038",
   midnightBlueMuted: "#4A5A6E",
   taupeLight: "#C9C2B8",
@@ -36,6 +38,7 @@ export const colors = {
   charcoal: brand.charcoal,
   midnightBlue: brand.midnightBlue,
   softGold: brand.softGold,
+  goldInk: brand.softGoldInk,
   surface: brand.warmIvory,
   surfaceMuted: brand.taupeLight,
   text: brand.midnightBlue,
@@ -59,7 +62,7 @@ export const colors = {
   doneSoft: brand.calmGreenSoft,
   ivoryElevated: brand.ivoryElevated,
   fab: brand.babyBlue,
-  link: brand.softGold,
+  link: brand.softGoldInk,
   onPrimary: brand.midnightBlue,
   onFab: brand.midnightBlue
 };
@@ -121,13 +124,13 @@ export const taskTypeAccentColors: Record<string, string> = {
   taskJob: brand.babyBlueInk,
   subtask: brand.babyBlueInk,
   project: brand.midnightBlue,
-  reminder: brand.softGold,
+  reminder: brand.softGoldInk,
   appointment: brand.babyBlueInk,
-  event: brand.softGold,
+  event: brand.softGoldInk,
   list: brand.charcoal,
   alert: brand.midnightBlue,
-  occasion: brand.softGold,
-  special_day: brand.softGold,
+  occasion: brand.softGoldInk,
+  special_day: brand.softGoldInk,
   chore: brand.babyBlueInk,
   routine: brand.babyBlueInk,
   note: brand.charcoal

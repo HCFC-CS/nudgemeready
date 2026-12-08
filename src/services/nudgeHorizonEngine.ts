@@ -14,6 +14,7 @@ import type {
   WeekHorizonView,
   YearHorizonView
 } from "../types/nudgeHorizon";
+import { expandTimetable } from "./eventSchedule";
 import { getPlannerConfig } from "./ready4PlannerConfigs";
 import { activeItems, stillNeedThis } from "./ready4PlannerEngine";
 import { getPrimaryDate, isReady4PackItem } from "./nudgeItems";
@@ -277,6 +278,17 @@ export function buildUnifiedHorizonEntries(input: {
 
   for (const planner of activeItems(input.plannerItems)) {
     if (planner.status === "done") {
+      continue;
+    }
+    if (planner.timetable?.weekdays.length) {
+      const today = localDateKey(now);
+      const horizonEnd = localDateKey(addDays(now, 120));
+      const occurrences = expandTimetable(planner.timetable, today, horizonEnd);
+      for (const occurrence of occurrences) {
+        const at = `${occurrence.date}T${occurrence.startTime ?? "09:00"}:00`;
+        const entry = entryFromPlanner({ ...planner, startAt: at, dueAt: null });
+        entries.push({ ...entry, id: `${entry.id}:${occurrence.date}`, at });
+      }
       continue;
     }
     if (planner.nudgeItemId && nudgeIds.has(planner.nudgeItemId)) {

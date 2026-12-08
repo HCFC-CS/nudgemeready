@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { loadAppPreferences } from "../services/appPreferencesStorage";
-import { withAffiliate } from "../services/affiliateLinks";
 import { openExternalUrl } from "../services/openExternalUrl";
+import { prepareOutboundUrl } from "../services/partnerOutbound";
 import { useSavedThings } from "../hooks/useSavedThings";
 import { colors, radii, spacing } from "../theme/theme";
 import { AffiliateDisclosure } from "./AffiliateDisclosure";
@@ -125,7 +125,12 @@ export function SubtleOutboundLinks({
                           accessibilityRole="link"
                           accessibilityLabel={`Open ${link.label}`}
                           onPress={() => {
-                            void openExternalUrl(withAffiliate(link.url), link.label);
+                            const prepared = prepareOutboundUrl(link.url);
+                            if (!prepared.ok) {
+                              setNotice("That link stays closed.");
+                              return;
+                            }
+                            void openExternalUrl(prepared.url, link.label);
                           }}
                           style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
                         >
@@ -179,6 +184,7 @@ export function SubtleOutboundLinks({
           ) : null}
           <Pressable
             accessibilityRole="button"
+            accessibilityLabel="I already have this"
             onPress={() => {
               if (dismissKey) {
                 alreadyHave(dismissKey);
@@ -190,6 +196,22 @@ export function SubtleOutboundLinks({
           >
             <AppText variant="caption" style={styles.moreLabel}>
               I already have this
+            </AppText>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Not needed"
+            onPress={() => {
+              if (dismissKey) {
+                alreadyHave(`not-needed:${dismissKey}`);
+              }
+              setLocalAlreadyHave(true);
+            }}
+            hitSlop={8}
+            style={styles.moreBtn}
+          >
+            <AppText variant="caption" style={styles.moreLabel}>
+              Not needed
             </AppText>
           </Pressable>
         </View>
@@ -240,8 +262,7 @@ const styles = StyleSheet.create({
     fontWeight: "600"
   },
   hint: {
-    color: colors.mutedText,
-    lineHeight: 18
+    color: colors.mutedText
   },
   chipRow: {
     flexDirection: "row",
@@ -279,7 +300,7 @@ const styles = StyleSheet.create({
   },
   moreBtn: {
     alignSelf: "flex-start",
-    minHeight: 32,
+    minHeight: 44,
     justifyContent: "center"
   },
   moreLabel: {

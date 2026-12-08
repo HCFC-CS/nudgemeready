@@ -5,6 +5,8 @@ import { pbkdf2 } from "@noble/hashes/pbkdf2.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, hexToBytes, utf8ToBytes } from "@noble/ciphers/utils.js";
 
+import { currentAppScheme, parseRecoverToken } from "./appLinks";
+
 const LOCK_ENABLED_KEY = "nudge.security.lockEnabled";
 const BIOMETRICS_KEY = "nudge.security.biometricsEnabled";
 const LOCK_ON_BACKGROUND_KEY = "nudge.security.lockOnBackground";
@@ -17,6 +19,10 @@ const RECOVERY_EMAIL_KEY = "nudge.security.recoveryEmail";
 const RESET_TOKEN_HASH_KEY = "nudge.security.resetTokenHash";
 const RESET_TOKEN_SALT_KEY = "nudge.security.resetTokenSalt";
 const RESET_TOKEN_EXPIRES_KEY = "nudge.security.resetTokenExpires";
+const LOCK_SETUP_POSTPONED_KEY = "nudge.security.lockSetupPostponed";
+
+/** Set immediately so the lock gate does not send someone back to setup before storage catches up. */
+let lockSetupDeferredNow = false;
 
 const PBKDF2_ITERATIONS = 100_000;
 const HASH_PREFIX = "pbkdf2$";
@@ -36,6 +42,8 @@ export type AppSecuritySettings = {
   hasRecoveryCode: boolean;
   recoveryEmail: string | null;
   hasRecoveryEmail: boolean;
+  /** Person chose to use the app before setting a password or PIN. */
+  lockSetupPostponed: boolean;
 };
 
 async function readFlag(key: string, fallback = false) {
@@ -62,7 +70,8 @@ export async function loadAppSecuritySettings(): Promise<AppSecuritySettings> {
     credentialHash,
     credentialTypeRaw,
     recoveryHash,
-    recoveryEmail
+    recoveryEmail,
+    lockSetupPostponed
   ] = await Promise.all([
     readFlag(LOCK_ENABLED_KEY, false),
     readFlag(BIOMETRICS_KEY, false),
@@ -70,10 +79,14 @@ export async function loadAppSecuritySettings(): Promise<AppSecuritySettings> {
     SecureStore.getItemAsync(CREDENTIAL_HASH_KEY),
     SecureStore.getItemAsync(CREDENTIAL_TYPE_KEY),
     SecureStore.getItemAsync(RECOVERY_HASH_KEY),
-    SecureStore.getItemAsync(RECOVERY_EMAIL_KEY)
+    SecureStore.getItemAsync(RECOVERY_EMAIL_KEY),
+    readFlag(LOCK_SETUP_POSTPONED_KEY, false)
   ]);
   const hasCredential = Boolean(credentialHash);
   const email = recoveryEmail?.trim() || null;
+  if (lockSetupPostponed) {
+    lockSetupDeferredNow = true;
+  }
   return {
     lockEnabled,
     biometricsEnabled,
@@ -83,8 +96,19 @@ export async function loadAppSecuritySettings(): Promise<AppSecuritySettings> {
     credentialType: normalizeCredentialType(credentialTypeRaw),
     hasRecoveryCode: Boolean(recoveryHash),
     recoveryEmail: email,
-    hasRecoveryEmail: Boolean(email)
+    hasRecoveryEmail: Boolean(email),
+    lockSetupPostponed
   };
+}
+
+export function isLockSetupDeferred() {
+  return lockSetupDeferredNow;
+}
+
+/** Let someone use the app first. A password or PIN can be added later in Settings. */
+export async function postponeAppLockSetup() {
+  lockSetupDeferredNow = true;
+  await writeFlag(LOCK_SETUP_POSTPONED_KEY, true);
 }
 
 function hashWithPbkdf2(value: string, saltHex: string) {
@@ -215,7 +239,7 @@ export async function createEmailResetLink() {
   await SecureStore.setItemAsync(RESET_TOKEN_EXPIRES_KEY, String(Date.now() + RESET_TOKEN_TTL_MS));
 
   const webLink = `https://nudgemeready.app/recover?t=${token}`;
-  const appLink = `nudge-me://recover?t=${token}`;
+  const appLink = `${currentAppScheme()}://recover?t=${token}`;
   return {
     email,
     token,
@@ -264,6 +288,17 @@ export function buildSupportRecoveryMailto(credentialLabelText: string) {
   return `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
 }
 
+export function recoveryTokenDecision(expiresRaw: string, now = Date.now()): "open" | "expired" | "invalid" {
+  const expires = Number(expiresRaw);
+  if (!Number.isFinite(expires)) {
+    return "invalid";
+  }
+  if (now > expires) {
+    return "expired";
+  }
+  return "open";
+}
+
 export async function verifyEmailResetToken(token: string) {
   const cleaned = token.trim();
   if (!cleaned) {
@@ -277,8 +312,8 @@ export async function verifyEmailResetToken(token: string) {
   if (!salt || !hash || !expiresRaw) {
     return false;
   }
-  const expires = Number(expiresRaw);
-  if (!Number.isFinite(expires) || Date.now() > expires) {
+  const window = recoveryTokenDecision(expiresRaw);
+  if (window !== "open") {
     await clearEmailResetToken();
     return false;
   }
@@ -290,20 +325,7 @@ export async function verifyEmailResetToken(token: string) {
 }
 
 export function parseRecoverTokenFromUrl(url: string) {
-  try {
-    const normalized = url.replace(/^nudge-me:\/\//i, "https://nudgemeready.app/");
-    const parsed = new URL(normalized);
-    const path = parsed.pathname.replace(/\/+$/, "");
-    if (path.endsWith("/recover") || path === "/recover" || parsed.host === "recover") {
-      return parsed.searchParams.get("t");
-    }
-    if (parsed.searchParams.has("t") && /recover/i.test(url)) {
-      return parsed.searchParams.get("t");
-    }
-  } catch {
-    return null;
-  }
-  return null;
+  return parseRecoverToken(url);
 }
 
 export async function setAppCredential(value: string, type: CredentialType) {
@@ -364,6 +386,8 @@ export async function enableAppLock(
   await storeRecoveryCode(recoveryCode);
   await writeFlag(LOCK_ENABLED_KEY, true);
   await writeFlag(LOCK_ON_BACKGROUND_KEY, true);
+  await writeFlag(LOCK_SETUP_POSTPONED_KEY, false);
+  lockSetupDeferredNow = false;
   if (options?.biometricsEnabled != null) {
     await writeFlag(BIOMETRICS_KEY, options.biometricsEnabled);
   }
@@ -406,6 +430,8 @@ export async function adminResetLockKeepData(
   await storeRecoveryCode(recoveryCode);
   await writeFlag(LOCK_ENABLED_KEY, true);
   await writeFlag(LOCK_ON_BACKGROUND_KEY, true);
+  await writeFlag(LOCK_SETUP_POSTPONED_KEY, false);
+  lockSetupDeferredNow = false;
   if (options?.biometricsEnabled != null) {
     await writeFlag(BIOMETRICS_KEY, options.biometricsEnabled);
   }

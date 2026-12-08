@@ -108,7 +108,7 @@ export function LocationFinderField({
         <VoiceFieldActions value={query} onChangeText={handleTextChange} editable={isEditable} />
       </View>
       <View style={styles.inputRow}>
-        <Ionicons name="location-outline" size={20} color={colors.accent} />
+        <Ionicons name="location-outline" size={20} color={colors.goldInk} />
         <TextInput
           style={styles.input}
           value={query}
@@ -118,7 +118,7 @@ export function LocationFinderField({
           editable={isEditable}
           onFocus={() => setShowResults(true)}
         />
-        {isSearching ? <ActivityIndicator size="small" color={colors.accent} /> : null}
+        {isSearching ? <ActivityIndicator size="small" color={colors.goldInk} /> : null}
       </View>
 
       {value?.address && value.address !== value.label ? (
@@ -136,7 +136,7 @@ export function LocationFinderField({
               onPress={() => selectPlace(place)}
               style={({ pressed }) => [styles.resultRow, pressed && styles.pressed]}
             >
-              <Ionicons name="pin-outline" size={18} color={colors.accent} />
+              <Ionicons name="pin-outline" size={18} color={colors.goldInk} />
               <View style={styles.resultText}>
                 <AppText style={styles.resultTitle}>{place.label}</AppText>
                 <AppText variant="caption" style={styles.resultAddress} numberOfLines={2}>
@@ -158,7 +158,7 @@ export function LocationFinderField({
           onPress={handleOpenMaps}
           style={({ pressed }) => [styles.mapsBtn, pressed && styles.pressed]}
         >
-          <Ionicons name="map-outline" size={18} color={colors.accent} />
+          <Ionicons name="map-outline" size={18} color={colors.goldInk} />
           <AppText style={styles.mapsLabel}>Open in Maps</AppText>
         </Pressable>
       ) : null}

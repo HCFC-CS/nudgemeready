@@ -10,7 +10,8 @@ const api = {
   },
   clear: async () => {
     memory.clear();
-  }
+  },
+  getAllKeys: async () => Array.from(memory.keys())
 };
 
 module.exports = api;

@@ -3,6 +3,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 
+import { CommitmentDetailsCard } from "../components/CommitmentDetailsCard";
 import { DocumentAttachmentsPanel } from "../components/DocumentAttachmentsPanel";
 import { Field, ToggleRow } from "../components/FormControls";
 import { FrequencyDropdown } from "../components/FrequencyDropdown";
@@ -38,6 +39,13 @@ import {
 } from "../components/NudgeComponents";
 import { ListShareSheet } from "../components/ListShareSheet";
 import { Screen } from "../components/Screen";
+import { useReduceMotion } from "../hooks/useReduceMotion";
+import { listPriceTotal } from "../services/listMoney";
+import { formatMoneyMinor, parseMoneyToMinor } from "../services/budgetMoney";
+import { announce } from "../services/announce";
+import { cleanupAttachmentsForItem } from "../services/documentAttachments";
+import { parkRemovedNudge } from "../services/nudgeUndo";
+import { decorativePress } from "../services/pressFeedback";
 import { AppText } from "../components/Text";
 import { VoiceFieldActions } from "../components/VoiceFieldActions";
 import type { MockContact } from "../data/mockData";
@@ -89,6 +97,7 @@ import type {
   ListShare,
   NudgeAttachment,
   NudgeItem,
+  NudgeListItem,
   NudgeItemStatus,
   NudgeItemType,
   NudgeLocation,
@@ -116,6 +125,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
   const { state: plannerState, updateItem: updatePlannerItem } = useReady4Planner();
   const { myCrewMembers, activeProfile } = useCrew();
   const { editable, isLocked } = useItemEdit();
+  const reduceMotion = useReduceMotion();
   const [title, setTitle] = useState(draft.title);
   const [when, setWhen] = useState(formatDateValue(draft.startDate ?? draft.dueDate ?? draft.reminderDate));
   const [where, setWhere] = useState(draft.location?.label ?? draft.location?.address ?? "");
@@ -179,11 +189,13 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
     "1 week before",
     "1 day before"
   ]);
-  const [listItems, setListItems] = useState(
+  const [listItems, setListItems] = useState<NudgeListItem[]>(
     getInitialListItems(draft).map((item, index) => ({
       id: item.id || `list-item-${index}`,
       title: item.title,
-      status: item.status
+      status: item.status,
+      quantity: item.quantity,
+      priceMinor: item.priceMinor
     }))
   );
   const [newListItem, setNewListItem] = useState("");
@@ -212,6 +224,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
   const [calendarId, setCalendarId] = useState(draft.calendarId);
   const [calendarEventId, setCalendarEventId] = useState(draft.calendarEventId);
   const [notice, setNotice] = useState("");
+  const [commitmentPatch, setCommitmentPatch] = useState<Partial<NudgeItem>>({});
   const listSuggestions = useMemo(
     () => (draft.type === "list" ? getListSuggestions(title, listItems) : null),
     [draft.type, title, listItems]
@@ -275,7 +288,12 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
       giftReminderAt:
         isOccasionLike(draft.type) && needsPresent ? getReminderAt(giftReminderDate, giftReminderTime) : undefined,
       attachments,
-      guests: draft.type === "appointment" || draft.type === "event" ? guests : draft.guests,
+      guests:
+        draft.type === "appointment" ||
+        draft.type === "event" ||
+        (draft.sourcePackId === "ready4-wedding" && draft.sourceTemplateId === "guests")
+          ? guests
+          : draft.guests,
       syncToCalendar:
         draft.type === "appointment" || draft.type === "event" ? syncToCalendar : draft.syncToCalendar,
       calendarId: draft.type === "appointment" || draft.type === "event" ? calendarId : draft.calendarId,
@@ -283,7 +301,8 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
         draft.type === "appointment" || draft.type === "event" ? calendarEventId : draft.calendarEventId,
       anchorPlannerItemId: draft.type === "list" ? anchorPlannerItemId : draft.anchorPlannerItemId,
       dueDaysBeforePlannerEvent:
-        draft.type === "list" ? dueDaysBeforePlannerEvent : draft.dueDaysBeforePlannerEvent
+        draft.type === "list" ? dueDaysBeforePlannerEvent : draft.dueDaysBeforePlannerEvent,
+      ...commitmentPatch
     };
   }
 
@@ -519,8 +538,13 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
     if (!editable) {
       return;
     }
-    deleteNudgeItem(draft.id);
-    navigation.goBack();
+    const previous = parkRemovedNudge(draft);
+    if (previous && previous.id !== draft.id) {
+      void cleanupAttachmentsForItem(previous.id, previous.attachments);
+    }
+    deleteNudgeItem(draft.id, { keepFiles: true });
+    announce(`Removed ${draft.title}. Undo is on Nudges.`);
+    navigation.navigate("Tabs", { screen: "Today" });
   }
 
   function applyTaskBreakdown(plan: TaskBreakdownPlan) {
@@ -655,6 +679,10 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
         ) : null}
         <WhyIsThisHardCard enabled={editable} onAction={handleWhyHardAction} />
         <MakeItSmallerCard title={title} onEarnTinyStep={earnTinyStep} />
+        <CommitmentDetailsCard
+          nudge={{ ...draft, title, ...commitmentPatch }}
+          onChange={(patch) => setCommitmentPatch((current) => ({ ...current, ...patch }))}
+        />
         <NudgeFlowActions
           editable={editable}
           itemTitle={title}
@@ -695,6 +723,8 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
     }
     const doneCount = listItems.filter((item) => item.status === "done").length;
     const triageMode = isWhatHelpsTemplate(draft.sourceTemplateId);
+    const showPrices = draft.sourcePackId === "ready4-shopping";
+    const priceTotal = showPrices ? listPriceTotal(listItems) : null;
     return (
       <SoftCard>
         <AppText variant="heading">{heading}</AppText>
@@ -733,6 +763,18 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
                 </View>
                 <AppText style={item.status === "done" ? styles.checklistDone : undefined}>{item.title}</AppText>
               </Pressable>
+              {showPrices ? (
+                <Field
+                  label={`Price for ${item.title}`}
+                  value={item.priceMinor == null ? "" : (item.priceMinor / 100).toFixed(2)}
+                  onChangeText={(value) => {
+                    const amount = value.trim() ? parseMoneyToMinor(value) : null;
+                    persistListItems(listItems.map((row) => (row.id === item.id ? { ...row, priceMinor: amount } : row)));
+                  }}
+                  placeholder="Optional"
+                  keyboardType="decimal-pad"
+                />
+              ) : null}
               {triageMode && (canOpen || isRest) ? (
                 <Pressable
                   accessibilityRole="button"
@@ -746,6 +788,15 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
             </View>
           );
         })}
+        {priceTotal?.totalMinor != null ? (
+          <AppText accessibilityLabel={`List total ${formatMoneyMinor(priceTotal.totalMinor)}`}>
+            List total {formatMoneyMinor(priceTotal.totalMinor)}
+            {priceTotal.unpricedCount ? ` · ${priceTotal.unpricedCount} without a price` : ""}
+          </AppText>
+        ) : null}
+        {showPrices ? (
+          <AppText variant="muted">This total stays on the list. It is not added to My money unless you choose Add to My money.</AppText>
+        ) : null}
       </SoftCard>
     );
   }
@@ -1000,7 +1051,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
                       borderColor: chip.borderColor,
                       backgroundColor: chip.backgroundColor
                     },
-                    pressed && styles.pressed
+                    decorativePress(pressed && styles.pressed, reduceMotion)
                   ]}
                 >
                   <AppText
@@ -1073,7 +1124,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
         {/* Compact title row */}
         <View style={ls.topRow}>
           <Pressable accessibilityRole="button" onPress={() => navigation.goBack()} style={ls.backBtn}>
-            <Ionicons name="chevron-back" size={22} color={colors.accent} />
+            <Ionicons name="chevron-back" size={22} color={colors.goldInk} />
           </Pressable>
           <TextInput
             style={ls.titleInput}
@@ -1085,7 +1136,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
           <VoiceFieldActions captureId="list-title" value={title} onChangeText={setTitle} size={28} />
           {activeProfile.isSelf ? (
             <Pressable accessibilityRole="button" onPress={() => setShareOpen(true)} style={ls.shareBtn}>
-              <Ionicons name={sharedWith.length ? "people" : "people-outline"} size={20} color={colors.accent} />
+              <Ionicons name={sharedWith.length ? "people" : "people-outline"} size={20} color={colors.goldInk} />
               {sharedWith.length > 0 ? (
                 <View style={ls.shareBadge}>
                   <AppText variant="caption" style={ls.shareBadgeText}>{sharedWith.length}</AppText>
@@ -1093,7 +1144,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
               ) : null}
             </Pressable>
           ) : null}
-          <Pressable accessibilityRole="button" onPress={() => saveAndOpenWorld()} style={({ pressed }) => [ls.saveBtn, pressed && ls.pressed]}>
+          <Pressable accessibilityRole="button" onPress={() => saveAndOpenWorld()} style={({ pressed }) => [ls.saveBtn, decorativePress(pressed && ls.pressed, reduceMotion)]}>
             <Ionicons name="checkmark" size={20} color={colors.onPrimary} />
           </Pressable>
         </View>
@@ -1167,7 +1218,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
               onPress={() => addListItem(newListItem, setListItems, setNewListItem)}
               style={ls.iconBtn}
             >
-              <Ionicons name="add-circle" size={26} color={colors.accent} />
+              <Ionicons name="add-circle" size={26} color={colors.goldInk} />
             </Pressable>
           ) : null}
           <VoiceCaptureButton
@@ -1201,9 +1252,9 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
                   key={item}
                   accessibilityRole="button"
                   onPress={() => addSuggestedItem(item)}
-                  style={({ pressed }) => [ls.suggestChip, pressed && ls.pressed]}
+                  style={({ pressed }) => [ls.suggestChip, decorativePress(pressed && ls.pressed, reduceMotion)]}
                 >
-                  <Ionicons name="add" size={14} color={colors.accent} />
+                  <Ionicons name="add" size={14} color={colors.goldInk} />
                   <AppText variant="small" style={ls.suggestLabel}>{item}</AppText>
                 </Pressable>
               ))}
@@ -1275,7 +1326,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
           <Pressable
             accessibilityRole="button"
             onPress={() => persistListItems(listItems.filter((i) => i.status !== "done"))}
-            style={({ pressed }) => [ls.clearBtn, pressed && ls.pressed]}
+            style={({ pressed }) => [ls.clearBtn, decorativePress(pressed && ls.pressed, reduceMotion)]}
           >
             <Ionicons name="trash-outline" size={16} color={colors.mutedText} />
             <AppText variant="caption" style={ls.dim}>Clear completed</AppText>
@@ -1286,6 +1337,18 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
           <AppText variant="small" style={{ paddingHorizontal: spacing.sm, color: colors.text }}>
             {notice}
           </AppText>
+        ) : null}
+
+        {draft.sourcePackId === "ready4-wedding" && draft.sourceTemplateId === "guests" ? (
+          <View style={{ paddingHorizontal: spacing.sm, paddingBottom: spacing.sm }}>
+            <GuestsEditor
+              guests={guests}
+              onChange={setGuests}
+              editable={editable}
+              appointmentTitle={title || draft.title}
+              showRsvp
+            />
+          </View>
         ) : null}
 
         {renderReadyPackOutboundLinks()}
@@ -1368,9 +1431,9 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
       <Screen>
         <View style={rs.topRow}>
           <Pressable accessibilityRole="button" onPress={() => navigation.goBack()} style={rs.backBtn}>
-            <Ionicons name="chevron-back" size={22} color={colors.accent} />
+            <Ionicons name="chevron-back" size={22} color={colors.goldInk} />
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => saveAndOpenWorld()} style={({ pressed }) => [rs.saveBtn, pressed && rs.pressed]}>
+          <Pressable accessibilityRole="button" onPress={() => saveAndOpenWorld()} style={({ pressed }) => [rs.saveBtn, decorativePress(pressed && rs.pressed, reduceMotion)]}>
             <Ionicons name="checkmark" size={20} color={colors.onPrimary} />
           </Pressable>
         </View>
@@ -1378,7 +1441,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
         <View style={rs.hero}>
           <View style={rs.heroGlow} />
           <View style={rs.heroIcon}>
-            <Ionicons name="notifications" size={28} color={colors.accent} />
+            <Ionicons name="notifications" size={28} color={colors.goldInk} />
           </View>
           <View style={rs.heroTitleRow}>
             <TextInput
@@ -1405,7 +1468,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
 
         <View style={rs.speakCard}>
           <View style={rs.speakQuote}>
-            <Ionicons name="chatbubble-ellipses-outline" size={18} color={colors.accent} />
+            <Ionicons name="chatbubble-ellipses-outline" size={18} color={colors.goldInk} />
             <TextInput
               style={rs.speakInput}
               value={speakingReminderText}
@@ -1491,7 +1554,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
               <Ionicons
                 name={option.icon}
                 size={20}
-                color={notificationOption === option.value ? colors.accent : colors.mutedText}
+                color={notificationOption === option.value ? colors.goldInk : colors.mutedText}
               />
             </Pressable>
           ))}
@@ -1683,6 +1746,7 @@ function ItemDetailsScreenContent({ navigation, route }: Props) {
             onChange={setGuests}
             editable={editable}
             appointmentTitle={title || draft.title}
+            showRsvp
           />
           <CalendarLinkCard
             enabled={syncToCalendar}
@@ -2132,11 +2196,7 @@ function splitListLines(input: string) {
 
 function addListItem(
   title: string,
-  setListItems: React.Dispatch<
-    React.SetStateAction<
-      Array<{ id: string; title: string; status: "open" | "done" | "paused" | "waiting" | "cancelled" }>
-    >
-  >,
+  setListItems: React.Dispatch<React.SetStateAction<NudgeListItem[]>>,
   clearInput: (value: string) => void
 ) {
   const lines = splitListLines(title);
@@ -2186,7 +2246,7 @@ function ReminderToggleTile({
       onPress={onPress}
       style={[rs.toggleTile, active && rs.toggleTileActive]}
     >
-      <Ionicons name={icon} size={20} color={active ? colors.accent : colors.mutedText} />
+      <Ionicons name={icon} size={20} color={active ? colors.goldInk : colors.mutedText} />
       <AppText variant="caption" style={[rs.toggleLabel, active && rs.toggleLabelActive]}>
         {label}
       </AppText>
@@ -2590,8 +2650,7 @@ const rs = StyleSheet.create({
     fontSize: 24,
     fontWeight: "700",
     color: colors.text,
-    textAlign: "center",
-    lineHeight: 30
+    textAlign: "center"
   },
   whenRow: {
     flexDirection: "row",
@@ -2633,7 +2692,6 @@ const rs = StyleSheet.create({
   speakInput: {
     flex: 1,
     fontSize: 16,
-    lineHeight: 22,
     color: colors.text,
     minHeight: 44,
     textAlignVertical: "top"

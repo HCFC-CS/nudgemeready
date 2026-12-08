@@ -70,5 +70,6 @@ module.exports = {
   extra: {
     ...base.extra,
     appVariant: variant
-  }
+  },
+  plugins: [...(base.plugins ?? []), "./plugins/withSiriNudgeCapture.js"]
 };

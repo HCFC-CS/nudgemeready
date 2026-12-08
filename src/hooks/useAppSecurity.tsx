@@ -88,7 +88,8 @@ const defaultSettings: AppSecuritySettings = {
   credentialType: "pin",
   hasRecoveryCode: false,
   recoveryEmail: null,
-  hasRecoveryEmail: false
+  hasRecoveryEmail: false,
+  lockSetupPostponed: false
 };
 
 const AppSecurityContext = createContext<AppSecurityContextValue | undefined>(undefined);

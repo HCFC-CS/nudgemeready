@@ -67,7 +67,9 @@ describe("type chip colours", () => {
   it("uses dark ink for gold type labels and keeps gold as the border", () => {
     const chip = getTypeChipColors("reminder");
     expect(chip.color).toBe(brand.midnightBlue);
-    expect(chip.borderColor).toBe(brand.softGold);
+    expect(chip.borderColor).toBe(brand.softGoldInk);
+    expect(contrastRatio(chip.borderColor, chip.backgroundColor)).toBeGreaterThanOrEqual(3);
+    expect(contrastRatio(chip.borderColor, colors.card)).toBeGreaterThanOrEqual(3);
     expect(contrastRatio(chip.color, chip.backgroundColor)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(chip.color, colors.card)).toBeGreaterThanOrEqual(4.5);
   });

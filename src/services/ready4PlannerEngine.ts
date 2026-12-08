@@ -1,3 +1,4 @@
+import { brand } from "../theme/theme";
 import type { PlannerItem, PlannerItemStatus, PlannerState } from "../types/ready4Planner";
 
 export function createPlannerId(prefix = "plan") {
@@ -196,12 +197,12 @@ export const ASSIGNMENT_BREAKDOWN_STEPS = [
 export function accentColor(accent: "blue" | "taupe" | "gold" | "grey") {
   switch (accent) {
     case "blue":
-      return "#7BA8C9";
+      return brand.babyBlueInk;
     case "taupe":
-      return "#B8ADA1";
+      return brand.midnightBlue;
     case "gold":
-      return "#B8954F";
+      return brand.softGoldInk;
     default:
-      return "#8E959E";
+      return brand.charcoal;
   }
 }

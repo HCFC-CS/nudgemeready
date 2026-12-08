@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Linking, Pressable, ScrollView, Share, StyleSheet, View } from "react-native";
 
 import { MultiRoleSelector, PermissionEditor } from "../components/CrewComponents";
@@ -10,17 +10,28 @@ import { AppText } from "../components/Text";
 import { useCrew } from "../hooks/useCrew";
 import { useProfile } from "../hooks/useProfile";
 import {
+  buildCrewRecommendations,
+  explainChosenRoles,
+  prefillCrewRecommendation,
+  reviewCrewInvite,
+  type AppFavoriteContact,
+  type CrewRecommendation
+} from "../services/crewRecommendations";
+import {
   getEmailInviteCopy,
   getSmsInviteCopy,
   getWhatsAppInviteCopy,
   getInviteMethodLabel
 } from "../services/crewInvites";
+import { loadDeviceContacts } from "../services/deviceContacts";
+import { loadFavoriteContactKeys } from "../services/favoriteContactsStorage";
 import {
   CONSENT_LABELS,
   SAFEGUARDING_MESSAGE,
   type ConsentType,
   type CrewPermissionKey,
   type CrewPermissionSet,
+  crewRoleCopy,
   type CrewRole,
   type InviteMethod
 } from "../types/crew";
@@ -28,14 +39,14 @@ import { mergeRolePermissions, SENSITIVE_PERMISSIONS } from "../types/crew";
 import { colors, radii, spacing } from "../theme/theme";
 import { Field } from "../components/FormControls";
 
-type Step = "method" | "contact" | "profile" | "roles" | "permissions" | "review";
+type Step = "method" | "contact" | "profile" | "roles" | "permissions" | "confirm" | "sent";
 
 const inviteMethods: InviteMethod[] = ["email", "sms", "whatsapp", "link"];
 
 export function InviteCrewScreen() {
   const navigation = useNavigation();
   const { profile } = useProfile();
-  const { activeProfile, sendInvitation, inviteableProfiles, canInviteToProfile } = useCrew();
+  const { activeProfile, sendInvitation, inviteableProfiles, canInviteToProfile, getCrewForProfile } = useCrew();
   const [step, setStep] = useState<Step>("method");
   const [method, setMethod] = useState<InviteMethod>("email");
   const [contact, setContact] = useState("");
@@ -49,8 +60,89 @@ export function InviteCrewScreen() {
   const [consents, setConsents] = useState<ConsentType[]>([]);
   const [notice, setNotice] = useState("");
   const [sentInviteLink, setSentInviteLink] = useState("");
+  const [favoriteKeys, setFavoriteKeys] = useState<string[]>([]);
+  const [phoneContacts, setPhoneContacts] = useState<AppFavoriteContact[]>([]);
+  const [contactsNote, setContactsNote] = useState("");
+  const [contactsReady, setContactsReady] = useState(false);
 
   const supportableProfiles = inviteableProfiles;
+  const crewPeople = getCrewForProfile(targetProfileId);
+  const recommendations = useMemo(
+    () =>
+      buildCrewRecommendations(
+        phoneContacts,
+        favoriteKeys,
+        crewPeople.map((member) => ({
+          name: member.name,
+          email: member.email,
+          phone: member.phone,
+          status: member.status
+        }))
+      ),
+    [crewPeople, favoriteKeys, phoneContacts]
+  );
+  const roleExplanation = explainChosenRoles(roles, permissions);
+  const trimmedContact = contact.trim();
+  const sendMethod: InviteMethod =
+    method === "link" && trimmedContact.includes("@")
+      ? "email"
+      : method === "link" && trimmedContact
+        ? "sms"
+        : method;
+  const inviteReview = reviewCrewInvite({
+    memberName,
+    contact,
+    method: sendMethod,
+    roles,
+    permissions,
+    members: crewPeople.map((member) => ({
+      name: member.name,
+      email: member.email,
+      phone: member.phone,
+      status: member.status
+    }))
+  });
+
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      const [keys, loaded] = await Promise.all([loadFavoriteContactKeys(), loadDeviceContacts()]);
+      if (!active) {
+        return;
+      }
+      setFavoriteKeys(keys);
+      setPhoneContacts(
+        loaded.contacts.map((contact) => ({
+          id: contact.id,
+          name: contact.name,
+          email: contact.email,
+          phone: contact.phone,
+          appFavorite: contact.appFavorite,
+          deviceFavorite: contact.deviceFavorite
+        }))
+      );
+      setContactsNote(loaded.granted ? "" : loaded.message ?? "");
+      setContactsReady(true);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function chooseRecommendation(person: CrewRecommendation) {
+    const prefill = prefillCrewRecommendation(person);
+    setMemberName(prefill.memberName);
+    setContact(prefill.contact);
+    setMethod(prefill.method);
+    if (prefill.pending) {
+      setNotice("An invite is already waiting. Nothing new is sent until you review it.");
+    } else if (prefill.missingDetail) {
+      setNotice("Their name is filled in. Add an email or mobile number, or use a shareable link.");
+    } else {
+      setNotice("Details filled in. Nothing is sent until you review and send.");
+    }
+    setStep("contact");
+  }
 
   function toggleRole(role: CrewRole) {
     setRoles((current) => {
@@ -72,8 +164,8 @@ export function InviteCrewScreen() {
   async function sendInvite() {
     const invitation = sendInvitation(
       {
-        method,
-        contact: method === "link" ? "manual-link" : contact.trim(),
+        method: sendMethod,
+        contact: sendMethod === "link" ? "manual-link" : contact.trim(),
         targetProfileId,
         roles,
         permissions,
@@ -86,8 +178,10 @@ export function InviteCrewScreen() {
     );
 
     setSentInviteLink(invitation.inviteLink);
-    setNotice(`Invite sent to ${memberName || contact}.`);
-    setStep("review");
+    setNotice(
+      `Invite waiting for ${memberName || contact || "them"}. Share the link when you’re ready. Opening email or messages does not mean it was delivered.`
+    );
+    setStep("sent");
   }
 
   async function shareInvite(channel: "email" | "sms" | "whatsapp" | "copy") {
@@ -96,7 +190,7 @@ export function InviteCrewScreen() {
     }
     const fakeInvite = {
       inviteLink: sentInviteLink,
-      inviteMethod: method,
+      inviteMethod: sendMethod,
       id: "preview",
       invitedByUserId: "",
       invitedByName: profile.name,
@@ -137,6 +231,17 @@ export function InviteCrewScreen() {
         <AppText variant="muted">{SAFEGUARDING_MESSAGE}</AppText>
       </SoftCard>
 
+      {step === "method" || step === "contact" ? (
+        <RecommendedCrew
+          ready={contactsReady}
+          contactsNote={contactsNote}
+          starredCount={favoriteKeys.length}
+          recommendations={recommendations}
+          onChoose={chooseRecommendation}
+        />
+      ) : null}
+      {notice && step !== "sent" ? <AppText>{notice}</AppText> : null}
+
       {step === "method" ? (
         <View style={styles.section}>
           <AppText variant="heading">How should we send the invite?</AppText>
@@ -144,6 +249,9 @@ export function InviteCrewScreen() {
             {inviteMethods.map((entry) => (
               <Pressable
                 key={entry}
+                accessibilityRole="button"
+                accessibilityLabel={getInviteMethodLabel(entry)}
+                accessibilityState={{ selected: method === entry }}
                 onPress={() => setMethod(entry)}
                 style={[styles.methodCard, method === entry && styles.methodCardActive]}
               >
@@ -166,13 +274,18 @@ export function InviteCrewScreen() {
         <View style={styles.section}>
           <Field label="Their name" value={memberName} onChangeText={setMemberName} placeholder="Name" />
           <Field
-            label={method === "email" ? "Email address" : "Mobile number"}
+            label={
+              method === "email" ? "Email address" : method === "link" ? "Email or mobile, if you have one" : "Mobile number"
+            }
             value={contact}
             onChangeText={setContact}
-            placeholder={method === "email" ? "name@example.com" : "07..."}
+            placeholder={method === "email" ? "name@example.com" : method === "link" ? "Optional" : "07..."}
           />
           <Field label="Relationship" value={relationship} onChangeText={setRelationship} placeholder="Parent, friend, therapist..." />
-          <PrimaryButton onPress={() => setStep("profile")} disabled={!contact.trim()}>
+          {method !== "link" && !contact.trim() ? (
+            <SecondaryButton onPress={() => setMethod("link")}>Use a shareable link instead</SecondaryButton>
+          ) : null}
+          <PrimaryButton onPress={() => setStep("profile")} disabled={method !== "link" && !contact.trim()}>
             Continue
           </PrimaryButton>
         </View>
@@ -210,6 +323,7 @@ export function InviteCrewScreen() {
             the app for themselves.
           </AppText>
           <MultiRoleSelector selectedRoles={roles} onToggle={toggleRole} />
+          <AppText>{roleExplanation}</AppText>
           <PrimaryButton onPress={() => setStep("permissions")} disabled={!roles.length}>
             Continue
           </PrimaryButton>
@@ -237,28 +351,50 @@ export function InviteCrewScreen() {
               </View>
             </View>
           ) : null}
-          <PrimaryButton onPress={sendInvite}>Send invite</PrimaryButton>
+          <PrimaryButton onPress={() => setStep("confirm")}>Review invite</PrimaryButton>
         </ScrollView>
       ) : null}
 
-      {step === "review" ? (
+      {step === "confirm" ? (
+        <View style={styles.section}>
+          <AppText variant="heading">Review this invite</AppText>
+          <AppText>{memberName.trim() || "This person"}</AppText>
+          <AppText variant="muted">
+            {getInviteMethodLabel(sendMethod)}
+            {sendMethod === "link" ? "" : trimmedContact ? ` · ${trimmedContact}` : ""}
+          </AppText>
+          <AppText>{roles.map((role) => crewRoleCopy[role].title).join(", ")}</AppText>
+          <AppText>{inviteReview.explanation}</AppText>
+          <AppText variant="muted">Nothing is shared until you send. They can accept or decline.</AppText>
+          {inviteReview.reason ? <AppText>{inviteReview.reason}</AppText> : null}
+          <PrimaryButton onPress={sendInvite} disabled={!inviteReview.canSend}>
+            Send invite
+          </PrimaryButton>
+          <SecondaryButton onPress={() => setStep("permissions")}>Back</SecondaryButton>
+        </View>
+      ) : null}
+
+      {step === "sent" ? (
         <View style={styles.section}>
           <SoftCard>
             <AppText variant="heading">Invite ready</AppText>
             {notice ? <AppText>{notice}</AppText> : null}
-            <AppText variant="muted">Share the short link. They can open it to join.</AppText>
+            <AppText variant="muted">
+              This phone is holding the invite. Share the link yourself. They are not in the Crew until they accept,
+              and this app does not keep a live shared list.
+            </AppText>
           </SoftCard>
           <View style={styles.shareRow}>
             <SecondaryButton onPress={() => shareInvite("copy")}>Copy link</SecondaryButton>
-            {method === "email" ? <SecondaryButton onPress={() => shareInvite("email")}>Open email</SecondaryButton> : null}
-            {method === "sms" ? <SecondaryButton onPress={() => shareInvite("sms")}>Open SMS</SecondaryButton> : null}
-            {method === "whatsapp" ? <SecondaryButton onPress={() => shareInvite("whatsapp")}>Open WhatsApp</SecondaryButton> : null}
+            {sendMethod === "email" ? <SecondaryButton onPress={() => shareInvite("email")}>Open email</SecondaryButton> : null}
+            {sendMethod === "sms" ? <SecondaryButton onPress={() => shareInvite("sms")}>Open SMS</SecondaryButton> : null}
+            {sendMethod === "whatsapp" ? <SecondaryButton onPress={() => shareInvite("whatsapp")}>Open WhatsApp</SecondaryButton> : null}
           </View>
           <PrimaryButton onPress={() => navigation.goBack()}>Save</PrimaryButton>
         </View>
       ) : null}
 
-      {step !== "method" && step !== "review" ? (
+      {step !== "method" && step !== "sent" ? (
         <SecondaryButton onPress={() => navigation.goBack()}>Cancel</SecondaryButton>
       ) : null}
     </Screen>
@@ -277,6 +413,7 @@ const styles = StyleSheet.create({
   methodCard: {
     flexGrow: 1,
     flexBasis: "45%",
+    minHeight: 48,
     alignItems: "center",
     gap: spacing.xs,
     padding: spacing.md,
@@ -301,5 +438,67 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: spacing.sm
+  },
+  recommendation: {
+    minHeight: 48,
+    padding: spacing.md,
+    gap: spacing.xs,
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+    borderRadius: radii.lg,
+    backgroundColor: colors.card
   }
 });
+
+function RecommendedCrew({
+  ready,
+  contactsNote,
+  starredCount,
+  recommendations,
+  onChoose
+}: {
+  ready: boolean;
+  contactsNote: string;
+  starredCount: number;
+  recommendations: CrewRecommendation[];
+  onChoose: (person: CrewRecommendation) => void;
+}) {
+  return (
+    <View style={styles.section} accessibilityRole="summary">
+      <AppText variant="heading">Recommended Crew</AppText>
+      <AppText variant="muted">
+        People you have starred in Nudge me Ready. Choosing someone fills in the invite. Nothing is sent until you
+        review it.
+      </AppText>
+      {!ready ? <AppText variant="muted">Looking for people you have starred…</AppText> : null}
+      {ready && contactsNote ? <AppText variant="muted">{contactsNote}</AppText> : null}
+      {ready && !contactsNote && !recommendations.length ? (
+        <AppText variant="muted">
+          {starredCount
+            ? "Starred people could not be matched to a name on this phone. You can still type an invite."
+            : "Star someone from a contact search to see them here. You can still type an invite."}
+        </AppText>
+      ) : null}
+      {recommendations.map((person) => {
+        const detail = person.email || person.phone || "No email or number yet";
+        const label = person.pendingLabel
+          ? `${person.name}, ${detail}. ${person.pendingLabel}`
+          : `Choose ${person.name}, ${detail}`;
+        return (
+          <Pressable
+            key={person.key}
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            accessibilityHint="Fills in their details. Does not send an invite or give access."
+            onPress={() => onChoose(person)}
+            style={styles.recommendation}
+          >
+            <AppText variant="heading">{person.name}</AppText>
+            <AppText variant="muted">{detail}</AppText>
+            {person.pendingLabel ? <AppText variant="caption">{person.pendingLabel}</AppText> : null}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}

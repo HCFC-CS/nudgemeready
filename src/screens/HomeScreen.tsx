@@ -138,7 +138,11 @@ export function HomeScreen() {
 
   return (
     <Screen>
-      <PageHeader title="Home" showBack={false} />
+      <PageHeader
+        title="Home"
+        subtitle="Add something, or see what matters next."
+        showBack={false}
+      />
       <AppText variant="caption" style={styles.greeting}>
         {greetingForNow()}
         {firstName ? `, ${firstName}` : ""}
@@ -153,7 +157,7 @@ export function HomeScreen() {
             title="Supporting others"
             info="You can open the people you support. Set up the app for yourself if you want your own nudges."
           />
-          <PrimaryButton
+          <SecondaryButton
             size="compact"
             onPress={() => {
               enableOwnNudgeWorld();
@@ -161,7 +165,7 @@ export function HomeScreen() {
             }}
           >
             Set up for myself
-          </PrimaryButton>
+          </SecondaryButton>
         </SoftCard>
       ) : null}
 
@@ -178,8 +182,13 @@ export function HomeScreen() {
         </SoftCard>
       ) : null}
 
+      <PrimaryButton onPress={() => navigation.navigate("Tabs", { screen: "Capture" })}>
+        Add a nudge
+      </PrimaryButton>
+
       <SoftCard style={styles.card}>
-        <AppText variant="heading">Right now</AppText>
+        <AppText variant="heading">Coming up</AppText>
+        <AppText variant="muted">What matters next, then today and this week.</AppText>
         {horizonReady ? (
           homePeek.next ? (
             <HorizonEntryCard
@@ -191,62 +200,37 @@ export function HomeScreen() {
               }
             />
           ) : (
-            <AppText variant="muted">Nothing urgent right now.</AppText>
+            <AppText variant="muted">Nothing coming up next. Add a nudge whenever you like.</AppText>
           )
         ) : (
           <AppText variant="muted">Loading…</AppText>
         )}
-      </SoftCard>
-
-      <SoftCard style={styles.card}>
-        <AppText variant="heading">Your day</AppText>
-        <AppText variant="muted">
-          {!horizonReady
-            ? "Loading…"
-            : homePeek.todayCount === 0
+        {horizonReady ? (
+          <AppText variant="muted">
+            {homePeek.todayCount === 0
               ? "Nothing dated for today yet."
               : `${homePeek.todayCount} thing${homePeek.todayCount === 1 ? "" : "s"} today`}
-        </AppText>
-        <PrimaryButton onPress={() => navigation.navigate("Tabs", { screen: "Today", params: { horizon: "today" } })}>
-          See my day
-        </PrimaryButton>
+            {` · This week ${homePeek.weekCount}`}
+          </AppText>
+        ) : null}
+        <SecondaryButton
+          onPress={() => navigation.navigate("Tabs", { screen: "Today", params: { horizon: "week" } })}
+        >
+          See this week
+        </SecondaryButton>
       </SoftCard>
 
       <RewardGlance />
 
-      <WeeklyReviewCard />
-
-      <SoftCard style={styles.card}>
-        <AppText variant="heading">Coming up</AppText>
-        <AppText variant="muted">
-          Tomorrow · {homePeek.tomorrowCount} thing{homePeek.tomorrowCount === 1 ? "" : "s"}
-        </AppText>
-        <AppText variant="muted">
-          This week · {homePeek.weekCount} thing{homePeek.weekCount === 1 ? "" : "s"}
-        </AppText>
-        <SecondaryButton
-          onPress={() => navigation.navigate("Tabs", { screen: "Today", params: { horizon: "week" } })}
-        >
-          See what's coming
-        </SecondaryButton>
-        {homePeek.next ? (
-          <SecondaryButton size="compact" onPress={() => navigation.navigate("Tabs", { screen: "Focus" })}>
-            Focus on this
-          </SecondaryButton>
-        ) : (
-          <PrimaryButton onPress={() => navigation.navigate("Tabs", { screen: "Capture" })}>
-            Add a nudge
-          </PrimaryButton>
-        )}
-      </SoftCard>
+      <WeeklyReviewCard showBankLink={false} />
 
       {showCalendarInvite ? (
         <SoftCard style={styles.card}>
           <AppText variant="heading">Phone calendar</AppText>
           <AppText variant="muted">Show my appointments here — holidays and similar noise are skipped.</AppText>
-          <PrimaryButton size="compact" disabled={calendarBusy} onPress={() => void showAppointmentsHere()}>
+          <SecondaryButton size="compact" disabled={calendarBusy} onPress={() => void showAppointmentsHere()}>
             {calendarBusy ? "Checking…" : "Show my appointments here"}
-          </PrimaryButton>
+          </SecondaryButton>
           <SecondaryButton size="compact" onPress={() => setShowCalendarInvite(false)}>
             Not now
           </SecondaryButton>
@@ -259,9 +243,9 @@ export function HomeScreen() {
             title="Protect your nudges"
             info="Keep a passcode on this phone and turn on app lock when you are ready."
           />
-          <PrimaryButton size="compact" onPress={() => navigation.navigate("Settings")}>
+          <SecondaryButton size="compact" onPress={() => navigation.navigate("Settings")}>
             Turn on app lock
-          </PrimaryButton>
+          </SecondaryButton>
           <SecondaryButton
             size="compact"
             onPress={() => {
@@ -275,7 +259,10 @@ export function HomeScreen() {
 
       <SoftCard style={styles.card}>
         <View style={styles.headerRow}>
-          <AppText variant="heading">{READY_4_LABEL}</AppText>
+          <View>
+            <AppText variant="heading">{READY_4_LABEL}</AppText>
+            <AppText variant="caption">Optional packs. They add ideas and choices.</AppText>
+          </View>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`Browse ${READY_PACKS_SHOP_LABEL}`}
@@ -304,7 +291,9 @@ export function HomeScreen() {
             ))}
           </View>
         ) : (
-          <AppText variant="muted">Install a {READY_4_LABEL} pack when you want a specialist planner.</AppText>
+          <AppText variant="muted">
+            Packs add optional ideas and choices. The app works without them.
+          </AppText>
         )}
       </SoftCard>
     </Screen>

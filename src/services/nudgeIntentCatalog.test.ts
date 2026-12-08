@@ -75,6 +75,22 @@ describe("resolveSomethingElse", () => {
     expect(withPack.packId).toBe("ready4-moving");
   });
 
+  it("saves a plain note without inventing a date", () => {
+    const result = resolveSomethingElse("buy milk", [], { fillMissingWhen: false });
+    expect(result.itemType).toBe("task");
+    expect(result.packId).toBeUndefined();
+    expect(result.suggestedFields.reminderDate).toBeUndefined();
+    expect(result.suggestedFields.dueDate).toBeUndefined();
+    expect(result.suggestedFields.startDate).toBeUndefined();
+  });
+
+  it("keeps a date that was already written", () => {
+    const result = resolveSomethingElse("call the dentist tomorrow morning", [], { fillMissingWhen: false });
+    expect(
+      result.suggestedFields.reminderDate || result.suggestedFields.startDate || result.suggestedFields.dueDate
+    ).toBeTruthy();
+  });
+
   it("turns a drink-of-water phrase into a core list, not a diet log", () => {
     const result = resolveSomethingElse("remind me to drink water", []);
     expect(result.packId).toBeUndefined();

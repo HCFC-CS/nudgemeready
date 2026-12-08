@@ -4,6 +4,7 @@ import {
   compareThings,
   emptySavedThings,
   hideShopIdeas,
+  isShopHidden,
   isThingSaved,
   removeThing,
   saveThing,

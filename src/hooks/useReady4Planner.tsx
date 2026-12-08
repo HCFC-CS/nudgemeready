@@ -111,6 +111,7 @@ export function Ready4PlannerProvider({ children }: PropsWithChildren) {
         durationMinutes: input.durationMinutes ?? null,
         recurring: Boolean(input.recurring),
         recurrenceLabel: input.recurrenceLabel ?? null,
+        timetable: input.timetable ?? null,
         subject: input.subject ?? null,
         bringList: input.bringList ?? [],
         status: input.status ?? "planned",

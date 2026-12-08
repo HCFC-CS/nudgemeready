@@ -8,7 +8,7 @@ import {
   View
 } from "react-native";
 
-import { formatNudgeTypeLabel } from "../services/typeAccent";
+import { formatNudgeTypeLabel, getTypeAccent } from "../services/typeAccent";
 import { formatWhenLabel } from "../services/reminderDates";
 import { colors, radii, shadows, spacing } from "../theme/theme";
 import type { NudgeItem, NudgeItemType } from "../types/nudge";
@@ -124,7 +124,7 @@ export function NudgeListRow({
         </View>
       </Pressable>
       <View style={styles.iconWrap}>
-        <Ionicons name={icon} size={20} color={colors.accent} />
+        <Ionicons name={icon} size={20} color={getTypeAccent(type)} />
       </View>
       <View style={styles.main}>
         <TypePill type={type} />
@@ -153,7 +153,7 @@ export function NudgeListRow({
           </View>
         ) : null}
       </View>
-      {onPress ? <Ionicons name="chevron-forward" size={18} color={colors.accent} /> : null}
+      {onPress ? <Ionicons name="chevron-forward" size={18} color={colors.text} /> : null}
     </Pressable>
   );
 
@@ -185,7 +185,7 @@ export function NudgeListRow({
 export function SectionHeader({ title, count }: { title: string; count?: number }) {
   return (
     <View style={styles.sectionHeader}>
-      <AppText variant="section">{title}</AppText>
+      <AppText variant="section" style={styles.sectionTitle}>{title}</AppText>
       {count !== undefined ? <AppText variant="caption">{count}</AppText> : null}
     </View>
   );
@@ -349,10 +349,16 @@ const styles = StyleSheet.create({
   },
   sectionHeader: {
     flexDirection: "row",
-    alignItems: "center",
+    flexWrap: "wrap",
+    alignItems: "flex-start",
     justifyContent: "space-between",
+    gap: spacing.sm,
     paddingTop: spacing.sm,
     paddingBottom: spacing.xs
+  },
+  sectionTitle: {
+    flexGrow: 1,
+    flexShrink: 1
   },
   empty: {
     gap: spacing.xs,

@@ -58,7 +58,7 @@ export type NudgesHorizonTab = "today" | "week" | "month" | "year" | "all";
 
 export type TabParamList = {
   Home: undefined;
-  Capture: undefined;
+  Capture: { draft?: string; ask?: string } | undefined;
   Today: { typeFilter?: "ready4" | "allTypes"; horizon?: NudgesHorizonTab } | undefined;
   Focus: undefined;
   More: undefined;

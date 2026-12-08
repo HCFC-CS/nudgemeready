@@ -68,7 +68,7 @@ function DirectionChip({
       onPress={onPress}
       style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
     >
-      <Ionicons name={icon} size={18} color={colors.accent} />
+      <Ionicons name={icon} size={18} color={colors.goldInk} />
       <AppText style={styles.chipLabel}>{label}</AppText>
     </Pressable>
   );

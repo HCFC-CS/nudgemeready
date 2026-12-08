@@ -60,7 +60,7 @@ export function ReadyPacksScreen() {
         subtitle={
           READY_PACK_STORE_BILLING_ENABLED
             ? "Ready-made reminders and checklists you can edit. Pick a topic and we'll add them for you."
-            : "Ready-made reminders and checklists you can edit. All included — choose a topic to get started."
+            : "Packs add optional ideas and choices. The app already works without one. All included — choose a topic when you want it."
         }
       />
       {filters.length > 1 ? (
@@ -106,7 +106,7 @@ export function ReadyPacksScreen() {
                 title={pack.title}
                 subtitle={`${installed ? "Installed · " : ""}${access} · ${pack.summary}`}
                 icon={asIcon(pack.icon)}
-                accent={installed ? colors.softGold : colors.primary}
+                accent={installed ? colors.goldInk : colors.primary}
                 onPress={() => navigation.navigate("ReadyPackPreview", { packId: pack.id })}
               />
             );

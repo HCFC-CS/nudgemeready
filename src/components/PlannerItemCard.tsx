@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     color: colors.text
   },
   reward: {
-    color: colors.softGold
+    color: colors.goldInk
   },
   actions: {
     flexDirection: "row",

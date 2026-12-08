@@ -3,6 +3,8 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import type { IoniconName } from "./iconTypes";
 import { Pressable, StyleSheet, View } from "react-native";
 
+import { useReduceMotion } from "../hooks/useReduceMotion";
+import { decorativePress } from "../services/pressFeedback";
 import { colors, radii, shadows, spacing } from "../theme/theme";
 import { AppText } from "./Text";
 
@@ -13,6 +15,7 @@ export function QuickLinkGrid({
   links: Array<{ label: string; route: string; icon?: IoniconName }>;
   onPress: (route: string) => void;
 }) {
+  const reduceMotion = useReduceMotion();
   return (
     <View style={styles.grid}>
       {links.map((link) => (
@@ -20,7 +23,7 @@ export function QuickLinkGrid({
           key={link.route}
           accessibilityRole="button"
           onPress={() => onPress(link.route)}
-          style={({ pressed }) => [styles.tile, pressed && styles.tilePressed]}
+          style={({ pressed }) => [styles.tile, decorativePress(pressed && styles.tilePressed, reduceMotion)]}
         >
           {link.icon ? <Ionicons name={link.icon} size={26} color={colors.primaryDark} /> : null}
           <AppText variant="small" style={styles.tileLabel}>

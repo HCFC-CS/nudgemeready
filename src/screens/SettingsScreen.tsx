@@ -20,7 +20,15 @@ import { useProfile } from "../hooks/useProfile";
 import { useReadyPacks } from "../hooks/useReadyPacks";
 import { playConfirmHaptic } from "../services/confirmHaptic";
 import { canEditItem } from "../services/itemPermissions";
-import { clearOutcomeNotice } from "../services/nudgeItemSync";
+import { CLEAR_ALL_NUDGES_SCOPE, clearOutcomeNotice } from "../services/nudgeItemSync";
+import {
+  checkForAppUpdate,
+  describeInstalledBuild,
+  readInstalledBuildFacts,
+  updateCheckBlockedReason,
+  updateCheckMessage,
+  type InstalledBuildFacts
+} from "../services/expoUpdates";
 import { READY_PACK_STORE_BILLING_ENABLED } from "../services/readyPackEntitlements";
 import { useVoiceCaptureSettings } from "../hooks/useVoiceCaptureSettings";
 import { formatAlexaLinkCodeForSpeech } from "../services/alexaBridge";
@@ -34,7 +42,8 @@ import {
   requestBackgroundLocationPermission,
   requestLocationReminderPermission
 } from "../services/locationReminders";
-import { ensureNotificationPermission } from "../services/notifications";
+import { notificationAccessCopy, type NotificationAccess } from "../services/notificationAccess";
+import { ensureNotificationPermission, readNotificationAccess } from "../services/notifications";
 import { syncDailySummaryNotification } from "../services/dailySummary";
 import { resyncTimedNudges } from "../services/speakingReminders";
 import { ensureContactsPermission } from "../services/deviceContacts";
@@ -70,6 +79,10 @@ export function SettingsScreen() {
   } = useAlexaLink();
   const [isClearingNudges, setIsClearingNudges] = useState(false);
   const [isRestoringPurchases, setIsRestoringPurchases] = useState(false);
+  const [buildFacts, setBuildFacts] = useState<InstalledBuildFacts | null>(null);
+  const [updateMessage, setUpdateMessage] = useState("");
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [notificationAccess, setNotificationAccess] = useState<NotificationAccess>("undetermined");
 
   const [prefsDraft, setPrefsDraft] = useState<AppPreferences>(defaultAppPreferences);
   const [savedPrefsSnapshot, setSavedPrefsSnapshot] = useState<AppPreferences>(defaultAppPreferences);
@@ -97,6 +110,16 @@ export function SettingsScreen() {
         setPrefsDraft(next);
         setSavedPrefsSnapshot(next);
         setPrefsReady(true);
+      });
+      void readNotificationAccess().then((access) => {
+        if (active) {
+          setNotificationAccess(access);
+        }
+      });
+      void readInstalledBuildFacts().then((facts) => {
+        if (active) {
+          setBuildFacts(facts);
+        }
       });
       loadPayLaterSettings().then((settings) => {
         if (!active) {
@@ -196,11 +219,30 @@ export function SettingsScreen() {
   }
 
   async function handlePushNotifications(value: boolean) {
-    patchPrefs({ pushNotifications: value });
-    if (value) {
-      await ensureNotificationPermission();
-      await resyncTimedNudges(items);
+    if (!value) {
+      patchPrefs({ pushNotifications: false });
+      await syncDailySummaryNotification(items);
+      return;
     }
+    const access = await readNotificationAccess();
+    setNotificationAccess(access);
+    if (access === "denied" || access === "unavailable") {
+      setNotice(
+        access === "denied"
+          ? "Notifications are off in this phone’s settings. Nudges still save. We won’t ask again from here."
+          : "Notifications aren’t available in this build. Nudges still save."
+      );
+      return;
+    }
+    const granted = access === "granted" || (await ensureNotificationPermission());
+    const next = await readNotificationAccess();
+    setNotificationAccess(next);
+    patchPrefs({ pushNotifications: granted });
+    if (!granted) {
+      setNotice("Notifications stayed off. You can allow them in this phone’s settings. Nudges still save.");
+      return;
+    }
+    await resyncTimedNudges(items);
     await syncDailySummaryNotification(items);
   }
 
@@ -232,10 +274,33 @@ export function SettingsScreen() {
   }
 
   async function handleDailySummary(value: boolean) {
-    patchPrefs({ dailySummary: value });
-    if (value && !prefsDraft.pushNotifications) {
-      patchPrefs({ pushNotifications: true, dailySummary: true });
-      await ensureNotificationPermission();
+    if (!value) {
+      patchPrefs({ dailySummary: false });
+      await syncDailySummaryNotification(items);
+      return;
+    }
+    const access = await readNotificationAccess();
+    setNotificationAccess(access);
+    if (access === "denied" || access === "unavailable") {
+      patchPrefs({ dailySummary: true });
+      setNotice(
+        access === "denied"
+          ? "The daily summary stays on in the app, but this phone won’t show it until notifications are allowed in settings."
+          : "The daily summary stays on in the app. Notifications aren’t available in this build."
+      );
+      await syncDailySummaryNotification(items);
+      return;
+    }
+    if (!prefsDraft.pushNotifications) {
+      const granted = access === "granted" || (await ensureNotificationPermission());
+      const next = await readNotificationAccess();
+      setNotificationAccess(next);
+      patchPrefs({ dailySummary: true, pushNotifications: granted });
+      if (!granted) {
+        setNotice("The daily summary stays on in the app. Notifications stayed off, so it won’t be delivered yet.");
+      }
+    } else {
+      patchPrefs({ dailySummary: true });
     }
     await syncDailySummaryNotification(items);
   }
@@ -270,7 +335,7 @@ export function SettingsScreen() {
 
   return (
     <Screen>
-      <PageHeader title="Your Settings" subtitle="Reminders and preferences. Account details live in Profile." />
+      <PageHeader title="Your Settings" subtitle="Reminders and preferences. Your profile stays on this phone." />
 
       <SoftCard>
         <AppText variant="heading">Account</AppText>
@@ -288,6 +353,15 @@ export function SettingsScreen() {
           title="Notifications"
           info="Push schedules gentle prompts on this device. Quiet hours hold alerts overnight (9pm–7am). Daily summary names what is due today at 8am — or stays quiet if nothing is waiting."
         />
+        <AppText variant="muted">{notificationAccessCopy(notificationAccess, prefsDraft.pushNotifications).status}</AppText>
+        <AppText variant="caption" style={styles.placeMeta}>
+          {notificationAccessCopy(notificationAccess, prefsDraft.pushNotifications).detail}
+        </AppText>
+        {notificationAccessCopy(notificationAccess, prefsDraft.pushNotifications).action === "settings" ? (
+          <Button tone="quiet" onPress={() => void Linking.openSettings()}>
+            Open phone settings
+          </Button>
+        ) : null}
         <ToggleRow
           label="Push"
           value={prefsDraft.pushNotifications}
@@ -506,7 +580,7 @@ export function SettingsScreen() {
       <SoftCard>
         <SectionHeading
           title="Data and backup"
-          info="Cloud backup is not available yet. Your data stays on this phone. Clearing nudges cannot be undone."
+          info="Nudges are encrypted on this phone. They are not backed up to a cloud account, and signing in does not restore them. There is no file export or restore yet. Clearing nudges cannot be undone."
         />
         <ToggleRow
           label="Backup Nudge me Ready data"
@@ -702,7 +776,7 @@ export function SettingsScreen() {
           onPress={() => {
             Alert.alert(
               "Clear all nudges?",
-              "This removes nudges you can change. A locked nudge from someone else stays. It cannot be undone.",
+              CLEAR_ALL_NUDGES_SCOPE,
               [
                 { text: "Cancel", style: "cancel" },
                 {
@@ -780,6 +854,37 @@ export function SettingsScreen() {
           selected={prefsDraft.defaultReminder}
           onSelect={(defaultReminder) => patchPrefs({ defaultReminder })}
         />
+      </SoftCard>
+
+      <SoftCard>
+        <SectionHeading
+          title="About this build"
+          info="Version details for this phone. No personal records are shown."
+        />
+        {(buildFacts ? describeInstalledBuild(buildFacts) : [{ label: "App version", value: "Checking…" }]).map((row) => (
+          <AppText key={row.label} variant="small">
+            {row.label}: {row.value}
+          </AppText>
+        ))}
+        <Button
+          disabled={checkingUpdate}
+          onPress={() => {
+            const blocked = updateCheckBlockedReason(anythingDirty);
+            if (blocked) {
+              setUpdateMessage(blocked);
+              return;
+            }
+            setCheckingUpdate(true);
+            setUpdateMessage("");
+            void checkForAppUpdate().then((result) => {
+              setUpdateMessage(updateCheckMessage(result));
+              setCheckingUpdate(false);
+            });
+          }}
+        >
+          {checkingUpdate ? "Checking…" : "Check for updates"}
+        </Button>
+        {updateMessage ? <AppText variant="muted">{updateMessage}</AppText> : null}
       </SoftCard>
 
       <SoftCard>

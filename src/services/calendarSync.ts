@@ -3,6 +3,7 @@ import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import { Platform } from "react-native";
 
+import { calendarWritePlan } from "./calendarWritePlan";
 import { loadAppPreferences, saveAppPreferences } from "./appPreferencesStorage";
 import { isNoisyCalendarName, shouldImportPhoneCalendarEvent } from "./calendarNoiseFilter";
 import { createItem, updateItem } from "./nudgeItems";
@@ -333,7 +334,7 @@ export function mergePhoneCalendarDrafts(
 export async function resolveTargetCalendarId(preferredCalendarId?: string) {
   const { calendars, granted, message } = await listWritablePhoneCalendars();
   if (!granted) {
-    return { calendarId: undefined as string | undefined, calendars, message };
+    return { calendarId: undefined as string | undefined, calendars, message, granted: false as const };
   }
 
   const prefs = await loadAppPreferences();
@@ -425,6 +426,12 @@ export async function syncItemToPhoneCalendar(
 
   try {
     const target = await resolveTargetCalendarId(preferredCalendarId ?? item.calendarId);
+    if (target.granted === false) {
+      return {
+        ok: false,
+        message: target.message ?? "Calendar access is off. Nothing was added. You can allow it in Settings, or leave this reminder on its own."
+      };
+    }
     if (!target.calendarId || !target.calendar) {
       return shareAsIcs(item, target.message ?? "No writable calendar was found.");
     }
@@ -446,7 +453,22 @@ export async function syncItemToPhoneCalendar(
 
     let calendarEventId = item.calendarEventId;
     if (calendarEventId && !calendarEventId.startsWith("ics:")) {
-      await Calendar.updateEventAsync(calendarEventId, details);
+      let stillThere = false;
+      try {
+        stillThere = Boolean(await Calendar.getEventAsync(calendarEventId));
+      } catch {
+        stillThere = false;
+      }
+      const plan = calendarWritePlan({
+        permission: "granted",
+        hasEventId: Boolean(item.calendarEventId && !item.calendarEventId.startsWith("ics:")),
+        eventStillExists: stillThere
+      });
+      if (plan === "update" && calendarEventId) {
+        await Calendar.updateEventAsync(calendarEventId, details);
+      } else {
+        calendarEventId = await Calendar.createEventAsync(target.calendarId, details);
+      }
     } else {
       calendarEventId = await Calendar.createEventAsync(target.calendarId, details);
     }

@@ -121,7 +121,7 @@ export function isShopHidden(state: SavedThingsState, key?: string): boolean {
   if (!key) {
     return false;
   }
-  return state.alreadyHaveKeys.includes(key);
+  return state.alreadyHaveKeys.includes(key) || state.alreadyHaveKeys.includes(`not-needed:${key}`);
 }
 
 export function clearHiddenShopIdeas(state: SavedThingsState): SavedThingsState {

@@ -3,9 +3,13 @@ import { resolveSomethingElse } from "./nudgeIntentCatalog";
 import { shouldScheduleTimedNudge } from "./timedNudge";
 import { formatNudgeWhen, whenIsoFromFields } from "./quickCapture";
 
-export function buildCapturePreview(text: string, installedPackIds: string[] = []) {
+export function buildCapturePreview(
+  text: string,
+  installedPackIds: string[] = [],
+  options?: { fillMissingWhen?: boolean }
+) {
   const classified = classifyCaptureText(text);
-  const resolved = resolveSomethingElse(text, installedPackIds);
+  const resolved = resolveSomethingElse(text, installedPackIds, options);
   const whenIso = whenIsoFromFields(resolved.suggestedFields);
   const inferredWhen = !classified.extractedDate && !classified.extractedTime;
 

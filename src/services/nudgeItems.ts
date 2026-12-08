@@ -50,11 +50,20 @@ export function createItem(input: NudgeItemInput, now = new Date()): NudgeItem {
     giftReminderAt: input.giftReminderAt,
     sourcePackId: input.sourcePackId,
     sourceTemplateId: input.sourceTemplateId,
+    siriInvocationId: input.siriInvocationId,
     anchorPlannerItemId: input.anchorPlannerItemId,
     dueDaysBeforePlannerEvent: input.dueDaysBeforePlannerEvent,
     userEdited: input.userEdited,
     nudgeIntent: input.nudgeIntent,
-    adaptationOfferedAt: input.adaptationOfferedAt
+    adaptationOfferedAt: input.adaptationOfferedAt,
+    eventDate: input.eventDate,
+    eventEndDate: input.eventEndDate,
+    subjectLabel: input.subjectLabel,
+    providerName: input.providerName,
+    costDraft: input.costDraft,
+    parentEventItemId: input.parentEventItemId,
+    daysBeforeParentEvent: input.daysBeforeParentEvent,
+    dateOverridden: input.dateOverridden
   };
 }
 

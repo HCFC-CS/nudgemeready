@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createItem } from "./nudgeItems";
 import {
   actorMayMutate,
+  CLEAR_ALL_NUDGES_SCOPE,
   clearOutcomeNotice,
   itemsActorMayClear,
   preserveUneditableItems,
@@ -76,6 +77,13 @@ describe("nudge item sync", () => {
     expect(clearOutcomeNotice({ removed: 3, saved: false }, "Cleared 3.", "Nothing to clear.")).toMatch(/could not be saved/i);
     expect(clearOutcomeNotice({ removed: 3, saved: true }, "Cleared 3.", "Nothing to clear.")).toBe("Cleared 3.");
     expect(clearOutcomeNotice({ removed: 0, saved: true }, "Cleared 3.", "Nothing to clear.")).toBe("Nothing to clear.");
+  });
+
+  it("describes clear-all as nudges only, not an export or an account erase", () => {
+    expect(CLEAR_ALL_NUDGES_SCOPE).toContain("Crew");
+    expect(CLEAR_ALL_NUDGES_SCOPE).toContain("profile");
+    expect(CLEAR_ALL_NUDGES_SCOPE).toContain("app lock");
+    expect(CLEAR_ALL_NUDGES_SCOPE.toLowerCase()).not.toContain("export");
   });
 
   it("keeps locked nudges when a list is replaced", () => {

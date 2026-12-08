@@ -4,6 +4,7 @@ import { View, StyleSheet } from "react-native";
 import { useAppSecurity } from "../hooks/useAppSecurity";
 import { useProfile } from "../hooks/useProfile";
 import { navigationRef } from "../navigation/navigationRef";
+import { isLockSetupDeferred } from "../services/appSecurity";
 import {
   onDeepLinkUnlock,
   setDeepLinkLockActive,
@@ -21,7 +22,12 @@ export function AppLockGate({ children }: { children: React.ReactNode }) {
   const shouldLock = isReady && isLocked && settings.lockEnabled && settings.hasCredential;
   const shouldRegister = isProfileReady && needsRegistration;
   const shouldSetupSecurity =
-    isReady && isProfileReady && !needsRegistration && !settings.hasCredential;
+    isReady &&
+    isProfileReady &&
+    !needsRegistration &&
+    !settings.hasCredential &&
+    !settings.lockSetupPostponed &&
+    !isLockSetupDeferred();
   const shouldGate = shouldLock || shouldRegister || shouldSetupSecurity;
 
   useEffect(() => {
@@ -35,6 +41,9 @@ export function AppLockGate({ children }: { children: React.ReactNode }) {
     }
 
     const goToSplash = () => {
+      if (isLockSetupDeferred() && !shouldLock && !shouldRegister) {
+        return;
+      }
       if (!navigationRef.isReady()) {
         return;
       }

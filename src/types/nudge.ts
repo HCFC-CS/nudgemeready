@@ -61,6 +61,23 @@ export type NudgeListItem = {
   id: string;
   title: string;
   status: NudgeItemStatus;
+  /** Optional shopping quantity. Missing is not zero. */
+  quantity?: number | null;
+  /** Optional price in minor units. Missing is not zero and is not spending. */
+  priceMinor?: number | null;
+};
+
+export type CostStatus = "unknown" | "estimated" | "confirmed";
+
+/** Draft until “Add to My money”. After linking, the money item is authoritative. */
+export type CostDraft = {
+  status: CostStatus;
+  amountMinor: number | null;
+  paymentDate?: string;
+  frequency?: import("./budget").BudgetFrequency;
+  customInterval?: number | null;
+  endDate?: string;
+  itemType?: import("./budget").BudgetItemType;
 };
 
 export type ListShare = {
@@ -70,12 +87,15 @@ export type ListShare = {
   canEdit: boolean;
 };
 
+export type RsvpStatus = "not_sent" | "invited" | "yes" | "no" | "unsure";
+
 export type AppointmentGuest = {
   id: string;
   name: string;
   email?: string;
   phone?: string;
   source: "email" | "contact";
+  rsvp?: RsvpStatus;
 };
 
 export type NudgeCreatorType = "nudgee" | "supporter";
@@ -145,10 +165,27 @@ export interface NudgeItem {
   /** Core “What do you want to do?” intent — never requires a Ready4 pack. */
   nudgeIntent?: import("./nudgeIntents").NudgeIntent;
   /**
+   * One Siri capture. A repeated intent with the same id updates nothing.
+   * Stored on the nudge itself so there is no second reminder list.
+   */
+  siriInvocationId?: string;
+  /**
    * Last time we offered a “this doesn’t seem to be working” adaptation.
    * Used only to avoid repeating the prompt too soon — never as a penalty.
    */
   adaptationOfferedAt?: string;
+  /** Event or renewal date. Not the reminder and not the payment date. */
+  eventDate?: string;
+  eventEndDate?: string;
+  /** Short subject such as a vehicle. Not an asset register. */
+  subjectLabel?: string;
+  providerName?: string;
+  costDraft?: CostDraft;
+  /** Parent nudge whose event date drives this preparation step. */
+  parentEventItemId?: string;
+  daysBeforeParentEvent?: number;
+  /** When true, moving the parent date leaves this date alone. */
+  dateOverridden?: boolean;
 }
 
 export type NudgeItemInput = Partial<

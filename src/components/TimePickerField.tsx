@@ -84,7 +84,7 @@ export function TimePickerField({
               {label ?? "Time"}
             </AppText>
             <View style={styles.triggerValueRow}>
-              <Ionicons name="time-outline" size={18} color={colors.accent} />
+              <Ionicons name="time-outline" size={18} color={colors.goldInk} />
               <AppText style={[styles.triggerValue, !displayValue && styles.placeholder]} numberOfLines={1}>
                 {displayValue || placeholder}
               </AppText>
@@ -92,7 +92,7 @@ export function TimePickerField({
           </>
         ) : (
           <>
-            <Ionicons name="time-outline" size={20} color={colors.accent} />
+            <Ionicons name="time-outline" size={20} color={colors.goldInk} />
             <AppText style={[styles.triggerValue, !displayValue && styles.placeholder]} numberOfLines={1}>
               {displayValue || placeholder}
             </AppText>

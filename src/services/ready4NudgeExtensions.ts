@@ -93,7 +93,7 @@ export const READY4_NUDGE_EXTENSION_PACKS: Ready4NudgeExtensionPack[] = [
       ext("ready4-finance", "buy_pay", "bills", "Bill calendar", { itemType: "list", templateId: "bill-calendar" }),
       ext("ready4-finance", "buy_pay", "subscriptions", "Subscriptions", { itemType: "list", templateId: "subscriptions" }),
       ext("ready4-finance", "buy_pay", "renewals", "Annual renewals", { itemType: "list", templateId: "annual-renewals" }),
-      ext("ready4-finance", "plan", "budget", "Budget planner", { itemType: "list", templateId: "budget-planner" }),
+      ext("ready4-finance", "plan", "budget", "Open My money", { route: "Budget" }),
       ext("ready4-finance", "remember", "payment", "Payment nudge", { itemType: "reminder", templateId: "payment-nudge" })
     ]
   },

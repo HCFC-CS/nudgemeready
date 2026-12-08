@@ -38,7 +38,7 @@ export function ContactSuggestionRow({
           onPress={onToggleFavorite}
           style={({ pressed }) => [styles.starBtn, pressed && styles.pressed]}
         >
-          <Ionicons name={favored ? "star" : "star-outline"} size={20} color={colors.accent} />
+          <Ionicons name={favored ? "star" : "star-outline"} size={20} color={colors.goldInk} />
         </Pressable>
       ) : null}
     </View>

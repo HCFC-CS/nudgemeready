@@ -2,6 +2,8 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import type { PropsWithChildren } from "react";
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 
+import { useReduceMotion } from "../hooks/useReduceMotion";
+import { decorativePress } from "../services/pressFeedback";
 import { colors, radii, shadows, spacing } from "../theme/theme";
 import type { IoniconName } from "./iconTypes";
 import { AppText } from "./Text";
@@ -54,12 +56,13 @@ export function MenuTile({
   onPress: () => void;
   accent?: string;
 }) {
+  const reduceMotion = useReduceMotion();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={title}
       onPress={onPress}
-      style={({ pressed }) => [styles.menuTile, pressed && styles.menuTilePressed]}
+      style={({ pressed }) => [styles.menuTile, decorativePress(pressed && styles.menuTilePressed, reduceMotion)]}
     >
       <View style={[styles.menuIcon, { backgroundColor: `${accent}16` }]}>
         <Ionicons name={icon} size={20} color={accent} />

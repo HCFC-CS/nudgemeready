@@ -1,6 +1,6 @@
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { useMemo, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 
 import { DatePickerField } from "../components/DatePickerField";
 import { Field } from "../components/FormControls";
@@ -12,11 +12,63 @@ import { useReady4Planner } from "../hooks/useReady4Planner";
 import { useBudget } from "../hooks/useBudget";
 import { useNudgeItems } from "../hooks/useNudgeItems";
 import { activeItems, itemsForThisWeek, itemsForToday } from "../services/ready4PlannerEngine";
+import { getPack } from "../data/readyPacks/catalogue";
+import { useReadyPacks } from "../hooks/useReadyPacks";
 import { getPlannerConfig } from "../services/ready4PlannerConfigs";
+import { nextPackAction, packHonesty } from "../services/ready4PackExperience";
 import { READY4_BUDGET_EXTENSIONS } from "../services/ready4BudgetExtensions";
 import { formatDateInput } from "../services/reminderDates";
+import { buildClassSave, classDateCaption } from "../services/classTimetable";
+import { displayToCivil } from "../services/civilDate";
 import { spacing } from "../theme/theme";
 import type { PlannerItemType } from "../types/ready4Planner";
+
+function NextPackAction({
+  packId,
+  record,
+  nudges,
+  onOpen,
+  onAdd,
+  onMoney
+}: {
+  packId: string;
+  record: ReturnType<typeof useReadyPacks>["installState"]["installed"][string] | undefined;
+  nudges: ReturnType<typeof useNudgeItems>["items"];
+  onOpen: (itemId: string) => void;
+  onAdd: (templateId: string) => void;
+  onMoney: () => void;
+}) {
+  const pack = getPack(packId);
+  if (!pack) {
+    return null;
+  }
+  const navigation = useNavigation<any>();
+  const action = nextPackAction(pack, record, nudges);
+  return (
+    <SoftCard style={styles.card}>
+      <AppText variant="heading">Next</AppText>
+      <PrimaryButton
+        onPress={() => {
+          if (action.kind === "open") {
+            onOpen(action.itemId);
+          } else if (action.kind === "add") {
+            onAdd(action.templateId);
+          } else if (action.kind === "money") {
+            onMoney();
+          }
+        }}
+        disabled={action.kind === "quiet"}
+      >
+        {action.label}
+      </PrimaryButton>
+      {packId === "ready4-study" ? (
+        <SecondaryButton onPress={() => navigation.navigate("Tabs", { screen: "Focus" })}>
+          Open Focus
+        </SecondaryButton>
+      ) : null}
+    </SoftCard>
+  );
+}
 
 function parseQuickDate(dateText: string): string | null {
   const match = dateText.trim().match(/^(\d{2})-(\d{2})-(\d{4})$/);
@@ -47,12 +99,19 @@ export function PackPlannerScreen() {
   } = useReady4Planner();
   const { ensureProjectBudgetFromExtension } = useBudget();
   const { items: nudges } = useNudgeItems();
+  const { installState, addTemplate, saveEventDate } = useReadyPacks();
 
   const config = getPlannerConfig(packId);
   const isInstalled = installedConfigs.some((entry) => entry.packId === packId);
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [quickTitle, setQuickTitle] = useState("");
   const [quickDate, setQuickDate] = useState("");
+  const [classStart, setClassStart] = useState("");
+  const [classEnd, setClassEnd] = useState("");
+  const [classRepeat, setClassRepeat] = useState(false);
+  const [classUntil, setClassUntil] = useState("");
+  const [classNotice, setClassNotice] = useState("");
+  const [eventDateText, setEventDateText] = useState("");
 
   const packItems = useMemo(() => activeItems(state.items, packId), [state.items, packId]);
   const today = useMemo(() => itemsForToday(state.items, packId), [state.items, packId]);
@@ -87,7 +146,24 @@ export function PackPlannerScreen() {
     }
     const section = config.plannerSections.find((entry) => entry.id === sectionId) ?? config.plannerSections[0];
     const type: PlannerItemType = section?.suggestedItemTypes[0] ?? "custom";
-    const dueAt = parseQuickDate(quickDate);
+    let dueAt = parseQuickDate(quickDate);
+    let timetable = null;
+    if (section?.id === "classes") {
+      const saved = buildClassSave({
+        dateText: quickDate,
+        startTime: classStart,
+        endTime: classEnd,
+        repeatWeekly: classRepeat,
+        endDateText: classUntil
+      });
+      if (!saved.ok) {
+        setClassNotice(saved.message);
+        return;
+      }
+      dueAt = saved.dueAt;
+      timetable = saved.timetable;
+      setClassNotice(saved.note);
+    }
     const item = addItem({
       ready4PackId: packId,
       sectionId: section?.id ?? null,
@@ -98,13 +174,18 @@ export function PackPlannerScreen() {
       priority: type === "deadline" || /exam/i.test(title) ? "important" : "normal",
       bringList: [],
       crewMemberIds: [],
-      archived: false
+      archived: false,
+      recurring: Boolean(timetable),
+      timetable
     });
     if (dueAt) {
       linkNudge(item.id, item);
     }
     setQuickTitle("");
     setQuickDate("");
+    setClassStart("");
+    setClassEnd("");
+    setClassUntil("");
   }
 
   function openPlannerItem(itemId: string) {
@@ -176,7 +257,50 @@ export function PackPlannerScreen() {
         showBack
         helpText="Use sections for structure, or add freeform items in your own words. Dated items also appear on Nudges and Calendar."
       />
+      {packHonesty(packId) ? <AppText variant="muted">{packHonesty(packId)}</AppText> : null}
+      <NextPackAction
+        packId={packId}
+        record={installState.installed[packId]}
+        nudges={nudges}
+        onOpen={(itemId) => {
+          const item = nudges.find((entry) => entry.id === itemId);
+          if (item) {
+            navigation.navigate("ItemDetails", { draft: item });
+          }
+        }}
+        onAdd={async (templateId) => {
+          const added = await addTemplate(packId, templateId);
+          navigation.navigate("ItemDetails", { draft: added.item });
+        }}
+        onMoney={() => navigation.navigate("Budget")}
+      />
+      <SoftCard style={styles.card}>
+        <AppText variant="heading">Event date</AppText>
+        <AppText variant="muted">
+          Optional. Unfinished preparation that follows this date will move. Dates you set by hand, and finished items, stay put.
+        </AppText>
+        <DatePickerField
+          label="Event date"
+          value={eventDateText}
+          onChangeText={setEventDateText}
+          placeholder="DD-MM-YYYY"
+        />
+        <SecondaryButton
+          onPress={() => {
+            const civil = displayToCivil(eventDateText);
+            if (!civil) {
+              return;
+            }
+            void saveEventDate(packId, civil);
+          }}
+        >
+          Save event date
+        </SecondaryButton>
+      </SoftCard>
 
+      <SecondaryButton onPress={() => navigation.navigate("PlannerQuickAdd", { packId })}>
+        + Add something
+      </SecondaryButton>
       <SoftCard style={styles.card}>
         <AppText variant="heading">At a glance</AppText>
         <AppText>Today: {today.length ? `${today.length} item${today.length === 1 ? "" : "s"}` : "clear"}</AppText>
@@ -191,9 +315,6 @@ export function PackPlannerScreen() {
         </AppText>
       </SoftCard>
 
-      <PrimaryButton onPress={() => navigation.navigate("PlannerQuickAdd", { packId })}>
-        + Add something
-      </PrimaryButton>
       <View style={styles.sectionTabs}>
         {config.supportsBudget ? (
           <SecondaryButton size="compact" onPress={openBudget}>
@@ -248,6 +369,39 @@ export function PackPlannerScreen() {
             <AppText variant="caption" style={styles.dateHint}>
               Add a date for exams and deadlines so Night before / Exam day lists can link here.
             </AppText>
+            {section.id === "classes" ? (
+              <>
+                <Field
+                  label="Start time"
+                  value={classStart}
+                  onChangeText={setClassStart}
+                  placeholder="09:00"
+                />
+                <Field label="End time" value={classEnd} onChangeText={setClassEnd} placeholder="10:00" />
+                <AppText variant="caption">
+                  09:00 and 10:00 are examples. They are saved only if you type them.
+                </AppText>
+                <Pressable
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: classRepeat }}
+                  accessibilityLabel={classRepeat ? "Repeats weekly" : "Does not repeat"}
+                  onPress={() => setClassRepeat((value) => !value)}
+                  style={styles.repeatRow}
+                >
+                  <AppText>{classRepeat ? "Repeats weekly" : "Does not repeat"}</AppText>
+                </Pressable>
+                {classRepeat ? (
+                  <DatePickerField
+                    label="Repeat until"
+                    value={classUntil}
+                    onChangeText={setClassUntil}
+                    placeholder="DD-MM-YYYY"
+                  />
+                ) : null}
+                <AppText variant="caption">{classDateCaption(quickDate, classRepeat)}</AppText>
+                {classNotice ? <AppText variant="muted">{classNotice}</AppText> : null}
+              </>
+            ) : null}
             <SecondaryButton size="compact" onPress={() => addQuickInSection()} disabled={!quickTitle.trim()}>
               Add here
             </SecondaryButton>
@@ -343,5 +497,9 @@ const styles = StyleSheet.create({
   },
   dateHint: {
     marginTop: -spacing.xs
+  },
+  repeatRow: {
+    minHeight: 44,
+    justifyContent: "center"
   }
 });

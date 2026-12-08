@@ -16,7 +16,15 @@ import {
 } from "../services/deviceContacts";
 import { contactFavoriteKey, toggleFavoriteContactKey } from "../services/favoriteContactsStorage";
 import { colors, radii, spacing } from "../theme/theme";
-import type { AppointmentGuest } from "../types/nudge";
+import type { AppointmentGuest, RsvpStatus } from "../types/nudge";
+
+const RSVP_CHOICES: Array<{ id: RsvpStatus; label: string }> = [
+  { id: "not_sent", label: "Not sent" },
+  { id: "invited", label: "Invited" },
+  { id: "yes", label: "Yes" },
+  { id: "no", label: "No" },
+  { id: "unsure", label: "Unsure" }
+];
 
 function makeGuestId() {
   return `guest-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -46,12 +54,15 @@ export function GuestsEditor({
   guests,
   onChange,
   editable = true,
-  appointmentTitle
+  appointmentTitle,
+  showRsvp = false
 }: {
   guests: AppointmentGuest[];
   onChange: (guests: AppointmentGuest[]) => void;
   editable?: boolean;
   appointmentTitle?: string;
+  /** Event and wedding guest lists. Appointments leave this off. */
+  showRsvp?: boolean;
 }) {
   const [emailDraft, setEmailDraft] = useState("");
   const [search, setSearch] = useState("");
@@ -100,6 +111,10 @@ export function GuestsEditor({
     onChange(guests.filter((guest) => guest.id !== guestId));
   }
 
+  function setRsvp(guestId: string, rsvp: RsvpStatus) {
+    onChange(guests.map((guest) => (guest.id === guestId ? { ...guest, rsvp } : guest)));
+  }
+
   async function reloadContacts() {
     const result = await loadDeviceContacts();
     setDeviceContacts(result.contacts);
@@ -142,6 +157,28 @@ export function GuestsEditor({
                   <AppText variant="heading">{guest.name}</AppText>
                   {guest.email ? <AppText variant="muted">{guest.email}</AppText> : null}
                   {guest.phone ? <AppText variant="muted">{guest.phone}</AppText> : null}
+                  {showRsvp ? (
+                    <View style={styles.rsvpRow}>
+                      {RSVP_CHOICES.map((choice) => {
+                        const selected = (guest.rsvp ?? "not_sent") === choice.id;
+                        return (
+                          <Pressable
+                            key={choice.id}
+                            accessibilityRole="button"
+                            accessibilityLabel={`${guest.name}, ${choice.label}`}
+                            accessibilityState={{ selected, disabled: !editable }}
+                            disabled={!editable}
+                            onPress={() => setRsvp(guest.id, choice.id)}
+                            style={[styles.rsvpChip, selected && styles.rsvpChipSelected]}
+                          >
+                            <AppText variant="caption" style={selected ? styles.rsvpLabelSelected : styles.rsvpLabel}>
+                              {choice.label}
+                            </AppText>
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                  ) : null}
                 </View>
                 {editable ? (
                   <Pressable accessibilityRole="button" onPress={() => removeGuest(guest.id)} style={styles.removeBtn}>
@@ -164,18 +201,33 @@ export function GuestsEditor({
             onChangeText={setEmailDraft}
             placeholder="friend@email.com"
           />
-          <PrimaryButton
-            onPress={() => {
-              const trimmed = emailDraft.trim();
-              if (!trimmed.includes("@")) {
-                setContactsNotice("Enter a valid email address.");
-                return;
-              }
-              addGuest(guestFromEmail(trimmed));
-            }}
-          >
-            Add guest by email
-          </PrimaryButton>
+          {showRsvp ? (
+            <SecondaryButton
+              onPress={() => {
+                const trimmed = emailDraft.trim();
+                if (!trimmed.includes("@")) {
+                  setContactsNotice("Enter a valid email address.");
+                  return;
+                }
+                addGuest(guestFromEmail(trimmed));
+              }}
+            >
+              Add guest by email
+            </SecondaryButton>
+          ) : (
+            <PrimaryButton
+              onPress={() => {
+                const trimmed = emailDraft.trim();
+                if (!trimmed.includes("@")) {
+                  setContactsNotice("Enter a valid email address.");
+                  return;
+                }
+                addGuest(guestFromEmail(trimmed));
+              }}
+            >
+              Add guest by email
+            </PrimaryButton>
+          )}
 
           <View style={styles.searchRow}>
             <TextInput
@@ -258,5 +310,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card
   },
   suggestions: { gap: spacing.xs },
-  pressed: { opacity: 0.85 }
+  pressed: { opacity: 0.85 },
+  rsvpRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs, marginTop: spacing.xs },
+  rsvpChip: {
+    minHeight: 44,
+    justifyContent: "center",
+    paddingHorizontal: spacing.sm,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.card
+  },
+  rsvpChipSelected: { borderColor: colors.primaryDark, backgroundColor: colors.background },
+  rsvpLabel: { color: colors.text },
+  rsvpLabelSelected: { color: colors.primaryDark }
 });

@@ -103,7 +103,6 @@ const styles = StyleSheet.create({
     color: colors.primaryDark,
     fontWeight: "700",
     fontSize: 15,
-    lineHeight: 17,
     fontStyle: "italic"
   },
   pressed: {

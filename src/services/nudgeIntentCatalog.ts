@@ -8,6 +8,7 @@ import { CORE_NUDGE_ACTIONS, coreActionsForIntent, getIntentCategory } from "./c
 import { extensionsForInstalledPacks } from "./ready4NudgeExtensions";
 import { classifyCaptureText } from "./classifyCaptureText";
 import { applyDefaultWhen } from "./quickCapture";
+import { getPack } from "../data/readyPacks/catalogue";
 import { matchCoreWellbeing } from "../data/coreWellbeingNudges";
 
 export type UnifiedNudgeAction = {
@@ -54,14 +55,20 @@ function fromCore(action: CoreNudgeAction): UnifiedNudgeAction {
 }
 
 function fromExtension(action: Ready4NudgeExtension): UnifiedNudgeAction {
+  const template = action.templateId
+    ? getPack(action.packId)?.content.templates.find((entry) => entry.id === action.templateId)
+    : undefined;
   return {
     id: action.id,
     label: action.label,
     intent: action.intent,
     source: "ready4",
     packId: action.packId,
-    itemType: action.itemType,
-    defaultTitle: action.defaultTitle,
+    itemType: action.itemType ?? template?.type,
+    defaultTitle: action.defaultTitle ?? template?.title,
+    notes: template?.notes,
+    listItems: template?.listItems?.map((row) => row.title),
+    repeatRule: template?.repeatRule,
     templateId: action.templateId,
     route: action.route,
     kind: action.route ? "route" : "create"
@@ -83,7 +90,8 @@ export type SomethingElseResult = {
  */
 export function resolveSomethingElse(
   text: string,
-  installedPackIds: string[]
+  installedPackIds: string[],
+  options?: { fillMissingWhen?: boolean }
 ): SomethingElseResult {
   const classification = classifyCaptureText(text);
   const wellbeing = matchCoreWellbeing(text);
@@ -92,17 +100,18 @@ export function resolveSomethingElse(
   const packHint = detectPackHint(text);
   const packId = packHint && installed.has(packHint) ? packHint : undefined;
 
-  const suggestedFields = applyDefaultWhen(
-    wellbeing
-      ? {
-          ...classification.suggestedFields,
-          notes: wellbeing.notes,
-          listItems: wellbeing.listItems,
-          repeatRule: wellbeing.repeatRule
-        }
-      : classification.suggestedFields,
-    wellbeing ? "list" : classification.type
-  );
+  const fields = wellbeing
+    ? {
+        ...classification.suggestedFields,
+        notes: wellbeing.notes,
+        listItems: wellbeing.listItems,
+        repeatRule: wellbeing.repeatRule
+      }
+    : classification.suggestedFields;
+  const suggestedFields =
+    options?.fillMissingWhen === false
+      ? fields
+      : applyDefaultWhen(fields, wellbeing ? "list" : classification.type);
 
   return {
     intent,

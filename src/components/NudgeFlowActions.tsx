@@ -1,7 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Alert, Pressable, StyleSheet, View } from "react-native";
 
-import { actionChipColors, colors, radii, spacing } from "../theme/theme";
+import { actionChipColors, radii, spacing } from "../theme/theme";
+import { Button } from "./Button";
 import { AppText } from "./Text";
 
 /**
@@ -33,7 +34,7 @@ export function NudgeFlowActions({
     const name = itemTitle?.trim() || "this nudge";
     Alert.alert(
       "Are you sure?",
-      `Remove “${name}”? This takes it off this phone and cannot be undone.`,
+      `Remove “${name}”? You can undo it from Nudges.`,
       [
         { text: "Cancel", style: "cancel" },
         {
@@ -47,17 +48,10 @@ export function NudgeFlowActions({
 
   return (
     <View style={styles.wrap}>
-      <AppText variant="caption" style={styles.label}>
-        Finish this gently
-      </AppText>
+      <Button tone="primary" onPress={onSave} disabled={!editable}>
+        Save
+      </Button>
       <View style={styles.row}>
-        <ActionChip
-          icon="save-outline"
-          label="Save"
-          onPress={onSave}
-          disabled={!editable}
-          tone="save"
-        />
         <ActionChip
           icon="checkmark-circle"
           label="Sorted"
@@ -131,10 +125,6 @@ const styles = StyleSheet.create({
   wrap: {
     gap: spacing.xs,
     marginTop: spacing.sm
-  },
-  label: {
-    color: colors.mutedText,
-    fontWeight: "600"
   },
   row: {
     flexDirection: "row",

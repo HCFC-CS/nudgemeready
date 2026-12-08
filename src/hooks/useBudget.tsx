@@ -30,6 +30,7 @@ import type { Ready4BudgetExtension } from "../services/ready4BudgetExtensions";
 type BudgetContextValue = {
   state: BudgetState;
   isReady: boolean;
+  loadError: string | null;
   coreBudgetId: string;
   summary: ReturnType<typeof summariseBudget>;
   categories: BudgetCategory[];
@@ -48,6 +49,7 @@ type BudgetContextValue = {
   updateGoal: (goalId: string, patch: Partial<SavingsGoal>) => void;
   ensureProjectBudgetFromExtension: (extension: Ready4BudgetExtension) => string;
   updateBudget: (budgetId: string, patch: Partial<Budget>) => void;
+  replaceBudgetState: (next: BudgetState) => void;
 };
 
 const BudgetContext = createContext<BudgetContextValue | undefined>(undefined);
@@ -55,19 +57,29 @@ const BudgetContext = createContext<BudgetContextValue | undefined>(undefined);
 export function BudgetProvider({ children }: PropsWithChildren) {
   const [state, setState] = useState<BudgetState>(createDefaultBudgetState);
   const [isReady, setIsReady] = useState(false);
+  const [persistAllowed, setPersistAllowed] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     loadBudgetState()
-      .then(setState)
+      .then((loaded) => {
+        setState(loaded);
+        setPersistAllowed(true);
+      })
+      .catch(() => {
+        setLoadError("My money on this phone could not be read. Nothing was replaced.");
+      })
       .finally(() => setIsReady(true));
   }, []);
 
   useEffect(() => {
-    if (!isReady) {
+    if (!persistAllowed) {
       return;
     }
-    void saveBudgetState(state);
-  }, [state, isReady]);
+    void saveBudgetState(state).catch(() => {
+      setLoadError("My money could not be saved. The previous copy was left as it was.");
+    });
+  }, [state, persistAllowed]);
 
   const persist = useCallback((updater: (current: BudgetState) => BudgetState) => {
     setState((current) => touch(updater(current)));
@@ -318,9 +330,14 @@ export function BudgetProvider({ children }: PropsWithChildren) {
     [persist]
   );
 
+  const replaceBudgetState = useCallback((next: BudgetState) => {
+    setState(touch(next));
+  }, []);
+
   const value: BudgetContextValue = {
     state,
     isReady,
+    loadError,
     coreBudgetId,
     summary,
     categories,
@@ -338,7 +355,8 @@ export function BudgetProvider({ children }: PropsWithChildren) {
     addGoal,
     updateGoal,
     ensureProjectBudgetFromExtension,
-    updateBudget
+    updateBudget,
+    replaceBudgetState
   };
 
   return <BudgetContext.Provider value={value}>{children}</BudgetContext.Provider>;

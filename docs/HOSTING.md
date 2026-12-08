@@ -47,7 +47,7 @@ If Source only offers “Deploy from a branch”, your org may block Actions-bas
 
 ## 4. Universal Links
 
-`website/.well-known/apple-app-site-association` is included for Team `656UL52XWW` / `com.helencunliffe.nudgeme`.
+`website/.well-known/apple-app-site-association` is included for Team `656UL52XWW` and the v2, v3, and v4 apps (`com.helencunliffe.nudgeme`, `com.helencunliffe.nudgeme.v3`, and `com.helencunliffe.nudgeme.v4`), with `/invite`, `/invite/*`, `/recover`, and `/recover/*`. Publishing the website, and checking a link on a phone, are separate from this file.
 After HTTPS works, Apple should be able to fetch:
 
 `https://nudgemeready.app/.well-known/apple-app-site-association`

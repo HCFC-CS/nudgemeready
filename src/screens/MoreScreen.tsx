@@ -6,7 +6,7 @@ import { MenuTile } from "../components/ModernUI";
 import { PageHeader, PrimaryButton, SoftCard } from "../components/NudgeComponents";
 import { Screen } from "../components/Screen";
 import { AppText } from "../components/Text";
-import { READY_4_TODAY_LABEL, READY_PACKS_SHOP_LABEL } from "../content/ready4Copy";
+import { READY_PACKS_SHOP_LABEL } from "../content/ready4Copy";
 import { useCrew } from "../hooks/useCrew";
 import { useReadyPacks } from "../hooks/useReadyPacks";
 import { getPlannerConfig } from "../services/ready4PlannerConfigs";
@@ -47,14 +47,14 @@ export function MoreScreen() {
       },
       {
         label: READY_PACKS_SHOP_LABEL,
-        subtitle: "Specialist planners and checklists",
+        subtitle: "Packs add optional ideas and choices",
         icon: "cube-outline",
-        accent: colors.softGold,
+        accent: colors.goldInk,
         onPress: () => navigation.navigate("ReadyPacks")
       },
       {
         label: "Crew",
-        subtitle: "People who can help, and people I support",
+        subtitle: "People you trust",
         icon: "people-outline",
         accent: colors.primary,
         onPress: () => navigation.navigate("CrewHub")
@@ -63,15 +63,15 @@ export function MoreScreen() {
         label: "Rewards",
         subtitle: "Points, treats, and I did something",
         icon: "star-outline",
-        accent: colors.softGold,
+        accent: colors.goldInk,
         onPress: () => navigation.navigate("RewardBank")
       }
     ];
 
     if (hasPlannerPack) {
       myLife.splice(1, 0, {
-        label: READY_4_TODAY_LABEL,
-        subtitle: "Filtered view of the same dates in your packs",
+        label: "Planner",
+        subtitle: "Today and this week in your packs. Same records as Nudges.",
         icon: "calendar-outline",
         accent: colors.babyBlue,
         onPress: () => navigation.navigate("PlannerHub")
@@ -101,7 +101,7 @@ export function MoreScreen() {
             label: "Saved Things",
             subtitle: "Find-it ideas you set aside to compare",
             icon: "bookmark-outline",
-            accent: colors.softGold,
+            accent: colors.goldInk,
             onPress: () => navigation.navigate("SavedThings")
           }
         ]
@@ -111,7 +111,7 @@ export function MoreScreen() {
         links: [
           {
             label: "Profile",
-            subtitle: "Your name, photo, and account details",
+            subtitle: "Your name and photo on this phone",
             icon: "person-outline",
             accent: colors.softWarning,
             onPress: () => navigation.navigate("Profile")
@@ -140,7 +140,7 @@ export function MoreScreen() {
       <PageHeader
         title="Menu"
         showBack={false}
-        helpText="Calendar, Ready4, Crew and Rewards live here. Add is on the Add tab; your timeline is on Nudges."
+        helpText="Calendar, packs, Crew and Rewards live here. Crew means people you trust. Add is on the Add tab. Your list is on Nudges."
       />
       {isSupporterOnly ? (
         <SoftCard style={styles.banner}>

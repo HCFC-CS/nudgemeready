@@ -3,7 +3,10 @@ import { useNavigation, useNavigationState } from "@react-navigation/native";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useReduceMotion } from "../hooks/useReduceMotion";
 import { resolveActiveTab } from "../services/tabNavigation";
+import { tabFabColors, tabIconColor, tabIconName } from "../services/tabAppearance";
+import { pressFeedback } from "../services/pressFeedback";
 import { colors, shadows, spacing } from "../theme/theme";
 import type { TabParamList } from "../types/navigation";
 import type { IoniconName } from "./iconTypes";
@@ -28,6 +31,7 @@ export function TabMenu() {
   const insets = useSafeAreaInsets();
   const activeTab = useActiveTab();
   const { isSupporterOnly, activeProfile } = useCrew();
+  const reduceMotion = useReduceMotion();
 
   const tabItems: TabItem[] = [
     { label: "Home", screen: "Home", icon: "home-outline" },
@@ -54,11 +58,16 @@ export function TabMenu() {
               accessibilityLabel="Add a nudge"
               accessibilityState={{ selected: isActive }}
               onPress={() => navigation.navigate("Tabs", { screen: item.screen })}
-              style={({ pressed }) => [styles.fabWrap, pressed && styles.pressed]}
+              style={({ pressed }) => [styles.fabWrap, pressFeedback(pressed, reduceMotion, 0.96)]}
             >
-              <View style={[styles.fab, isActive && styles.fabActive]}>
-                <Ionicons name="add" size={28} color={colors.onFab} />
-                <AppText style={styles.fabLabel}>Add</AppText>
+              <View
+                style={[
+                  styles.fab,
+                  { backgroundColor: tabFabColors(isActive).background }
+                ]}
+              >
+                <Ionicons name="add" size={28} color={tabFabColors(isActive).foreground} />
+                <AppText style={[styles.fabLabel, { color: tabFabColors(isActive).foreground }]}>Add</AppText>
               </View>
             </Pressable>
           );
@@ -71,12 +80,12 @@ export function TabMenu() {
             accessibilityLabel={item.label}
             accessibilityState={{ selected: isActive }}
             onPress={() => navigation.navigate("Tabs", { screen: item.screen })}
-            style={({ pressed }) => [styles.item, pressed && styles.pressed]}
+            style={({ pressed }) => [styles.item, pressFeedback(pressed, reduceMotion, 0.96)]}
           >
             <Ionicons
-              name={item.icon}
+              name={tabIconName(item.icon, isActive) as IoniconName}
               size={22}
-              color={isActive ? colors.accent : colors.primary}
+              color={tabIconColor(isActive)}
             />
             <AppText variant="caption" style={[styles.label, isActive && styles.labelActive]}>
               {item.label}
@@ -115,35 +124,31 @@ const styles = StyleSheet.create({
     marginTop: -26
   },
   fab: {
-    width: 68,
-    height: 68,
+    minWidth: 68,
+    minHeight: 68,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
     borderRadius: 34,
-    backgroundColor: colors.fab,
     alignItems: "center",
     justifyContent: "center",
     gap: 0,
     ...shadows.fab
   },
-  fabActive: {
-    backgroundColor: colors.primaryPressed
-  },
   fabLabel: {
     fontSize: 11,
     fontWeight: "700",
-    color: colors.onFab,
-    marginTop: -2,
+    textAlign: "center",
     letterSpacing: 0.2
-  },
-  pressed: {
-    opacity: 0.86,
-    transform: [{ scale: 0.96 }]
   },
   label: {
     fontWeight: "600",
     color: colors.primaryDark,
-    fontSize: 12
+    fontSize: 12,
+    textAlign: "center"
   },
   labelActive: {
-    color: colors.text
+    color: colors.text,
+    fontWeight: "800",
+    textDecorationLine: "underline"
   }
 });

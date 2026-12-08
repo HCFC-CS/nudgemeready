@@ -126,6 +126,9 @@ export function MultiRoleSelector({
           return (
             <Pressable
               key={role}
+              accessibilityRole="button"
+              accessibilityLabel={`${crewRoleCopy[role].title}. ${crewRoleCopy[role].shortDescription}`}
+              accessibilityState={{ selected }}
               onPress={() => onToggle(role)}
               style={[styles.roleCard, selected && styles.roleCardSelected]}
             >
@@ -243,8 +246,8 @@ export function CrewRequestCard({
 }
 
 function formatInviteStatus(status: CrewMember["status"]) {
-  if (status === "sent") return "Invite sent";
-  if (status === "accepted") return "Active";
+  if (status === "sent") return "Invite waiting";
+  if (status === "accepted") return "Accepted";
   if (status === "declined") return "Declined";
   if (status === "expired") return "Expired";
   if (status === "revoked") return "Access revoked";
@@ -331,6 +334,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm
   },
   roleCard: {
+    minHeight: 48,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radii.md,

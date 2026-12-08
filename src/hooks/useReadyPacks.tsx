@@ -36,9 +36,11 @@ import {
   READY_PACK_COSMETICS_ENABLED
 } from "../services/readyPackFeatureFlags";
 import {
+  addPackTemplate,
   installPack,
   migratePack,
   previewPack,
+  savePackEventDate,
   uninstallPack,
   type UninstallResult
 } from "../services/readyPackInstall";
@@ -48,6 +50,7 @@ import {
   saveReadyPackInstallState
 } from "../services/readyPackStorage";
 import type { ReadyPack, ReadyPackInstallState, ReadyPackKind, ReadyPackPreview, UninstallMode } from "../types/readyPacks";
+import type { NudgeItem } from "../types/nudge";
 
 type ReadyPacksContextValue = {
   isReady: boolean;
@@ -56,7 +59,9 @@ type ReadyPacksContextValue = {
   packs: ReadyPack[];
   listByKind: (kind?: ReadyPackKind) => ReadyPack[];
   getPreview: (packId: string) => ReadyPackPreview | null;
-  install: (packId: string) => Promise<{ createdCount: number }>;
+  install: (packId: string) => Promise<{ createdCount: number; pendingCount: number }>;
+  addTemplate: (packId: string, templateId: string) => Promise<{ itemId: string; created: boolean; item: NudgeItem }>;
+  saveEventDate: (packId: string, eventDate: string) => Promise<void>;
   uninstall: (packId: string, mode?: UninstallMode) => Promise<UninstallResult>;
   migrate: (packId: string) => Promise<void>;
   purchase: (packId: string) => Promise<void>;
@@ -125,9 +130,32 @@ export function ReadyPacksProvider({ children }: PropsWithChildren) {
       if (pack.kind !== "content") {
         await applyCosmeticPreferences(pack);
       }
-      return { createdCount: result.createdCount };
+      return { createdCount: result.createdCount, pendingCount: result.pendingCount };
     },
     [applyCosmeticPreferences, installState, items, persistState, replaceItems]
+  );
+
+  const addTemplate = useCallback(
+    async (packId: string, templateId: string) => {
+      const pack = getPack(packId);
+      if (!pack) {
+        throw new Error(`${READY_4_PACK_LABEL} not found.`);
+      }
+      const result = addPackTemplate(pack, templateId, items, installState);
+      replaceItems(result.items);
+      await persistState(result.state);
+      return { itemId: result.item.id, created: result.created, item: result.item };
+    },
+    [installState, items, persistState, replaceItems]
+  );
+
+  const saveEventDate = useCallback(
+    async (packId: string, eventDate: string) => {
+      const result = savePackEventDate(packId, items, installState, eventDate);
+      replaceItems(result.items);
+      await persistState(result.state);
+    },
+    [installState, items, persistState, replaceItems]
   );
 
   const uninstall = useCallback(
@@ -190,13 +218,15 @@ export function ReadyPacksProvider({ children }: PropsWithChildren) {
         return previewPack(pack, installState, ledger);
       },
       install,
+      addTemplate,
+      saveEventDate,
       uninstall,
       migrate,
       purchase,
       restore,
       isInstalled: (packId: string) => Boolean(installState.installed[packId])
     }),
-    [install, installState, isReady, itemsReady, ledger, migrate, purchase, restore, uninstall]
+    [install, addTemplate, saveEventDate, installState, isReady, itemsReady, ledger, migrate, purchase, restore, uninstall]
   );
 
   return <ReadyPacksContext.Provider value={value}>{children}</ReadyPacksContext.Provider>;

@@ -8,11 +8,13 @@ export function getTypeAccent(type: NudgeItemType) {
 /** Solid chip colours — no translucent wash that fades labels on taupe cards. */
 export function getTypeChipColors(type: NudgeItemType) {
   const accent = getTypeAccent(type);
-  const paleGold = accent.toLowerCase() === brand.softGold.toLowerCase();
-  const color = paleGold ? brand.midnightBlue : accent;
+  const goldMark =
+    accent.toLowerCase() === brand.softGold.toLowerCase() ||
+    accent.toLowerCase() === brand.softGoldInk.toLowerCase();
+  const color = goldMark ? brand.midnightBlue : accent;
   return {
     color,
-    borderColor: paleGold ? accent : color,
+    borderColor: goldMark ? brand.softGoldInk : color,
     backgroundColor: colors.ivoryElevated
   };
 }

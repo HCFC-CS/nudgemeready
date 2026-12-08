@@ -213,7 +213,7 @@ export function EventPrepPlanner({
         />
         {isEstimatingTravel ? (
           <View style={styles.estimateRow}>
-            <ActivityIndicator size="small" color={colors.accent} />
+            <ActivityIndicator size="small" color={colors.goldInk} />
             <AppText variant="caption" style={styles.dim}>
               Estimating drive time…
             </AppText>
@@ -326,7 +326,7 @@ export function EventPrepPlanner({
 
           {editable ? (
             <View style={styles.addRow}>
-              <Ionicons name="add" size={18} color={colors.accent} />
+              <Ionicons name="add" size={18} color={colors.goldInk} />
               <TextInput
                 style={styles.addInput}
                 value={newStepTitle}

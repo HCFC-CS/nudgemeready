@@ -84,7 +84,7 @@ export function ListShareSheet({
                       <AppText variant="body">{member.name}</AppText>
                       <AppText variant="caption">{member.relationship}</AppText>
                     </View>
-                    <Ionicons name="add-circle-outline" size={22} color={colors.accent} />
+                    <Ionicons name="add-circle-outline" size={22} color={colors.goldInk} />
                   </Pressable>
                 ))}
               </ScrollView>
@@ -116,8 +116,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between"
   },
   note: {
-    color: colors.mutedText,
-    lineHeight: 16
+    color: colors.mutedText
   },
   section: {
     gap: spacing.sm,

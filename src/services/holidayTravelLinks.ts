@@ -407,14 +407,13 @@ export function getHolidayTravelSections(item: {
   }
 
   if (wantsStay) {
-    const destination =
-      item.locationLabel?.trim() ||
-      item.notes?.match(/destination:\s*(.+)/i)?.[1]?.trim() ||
-      undefined;
+    const destination = item.locationLabel?.trim() || undefined;
     sections.push({
       id: "stay",
       title: "Book a stay",
-      hint: "Opens Booking.com, Expedia or Hotels.com so you can compare options.",
+      hint: destination
+        ? `This search includes the place “${destination}”. The rest of this reminder is not sent.`
+        : "These open a general stay search. A place is included only if you add one on this item.",
       links: getHolidayStayLinks(destination)
     });
   }

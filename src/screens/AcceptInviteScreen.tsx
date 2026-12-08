@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useNavigation, useRoute, type RouteProp } from "@react-navigation/native";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { PermissionSummary } from "../components/CrewComponents";
@@ -16,7 +16,7 @@ import {
 } from "../content/crewSupporterTerms";
 import { useCrew } from "../hooks/useCrew";
 import { useProfile } from "../hooks/useProfile";
-import { decodeSharedInvitePayload } from "../services/crewInvites";
+import { decideInviteAccess, decodeSharedInvitePayload } from "../services/crewInvites";
 import { crewRoleCopy, SAFEGUARDING_MESSAGE } from "../types/crew";
 import { colors, radii, spacing } from "../theme/theme";
 import type { RootStackParamList } from "../types/navigation";
@@ -29,7 +29,6 @@ export function AcceptInviteScreen() {
   const { profile } = useProfile();
   const {
     findInvitation,
-    importSharedInvitation,
     acceptInvitation,
     declineInvitation,
     switchProfile,
@@ -38,24 +37,30 @@ export function AcceptInviteScreen() {
   const [mode, setMode] = useState<"choose" | "existing" | "new">("choose");
   const [newName, setNewName] = useState(profile.name);
   const [notice, setNotice] = useState("");
-  const [importError, setImportError] = useState("");
   const [termsAccepted, setTermsAccepted] = useState(false);
 
   const inviteId = route.params?.inviteId;
   const payloadToken = route.params?.payload;
-
-  useEffect(() => {
-    if (!payloadToken) return;
-    const payload = decodeSharedInvitePayload(payloadToken);
-    if (!payload) {
-      setImportError("This invite link looks damaged. Ask for a fresh invite.");
-      return;
+  const decoded = useMemo(
+    () => (payloadToken ? decodeSharedInvitePayload(payloadToken) : null),
+    [payloadToken]
+  );
+  const invitation = useMemo(
+    () => findInvitation(inviteId || decoded?.invitation.id),
+    [findInvitation, inviteId, decoded]
+  );
+  const decision = useMemo(() => {
+    if (!payloadToken) {
+      return invitation
+        ? { grant: true as const, kind: "stored" as const, message: "" }
+        : {
+            grant: false as const,
+            kind: "invalid" as const,
+            message: "Open the full invite link from your email or message, or ask for a new invite."
+          };
     }
-    importSharedInvitation(payload);
-    setImportError("");
-  }, [payloadToken, importSharedInvitation]);
-
-  const invitation = useMemo(() => findInvitation(inviteId), [findInvitation, inviteId, payloadToken]);
+    return decideInviteAccess(invitation, decoded);
+  }, [payloadToken, invitation, decoded]);
 
   function finishAccept(name: string) {
     if (!invitation || !termsAccepted) {
@@ -75,15 +80,33 @@ export function AcceptInviteScreen() {
     navigation.navigate("CrewHub");
   }
 
+  if (!decision.grant) {
+    const preview = "preview" in decision ? decision.preview : undefined;
+    return (
+      <Screen showTabMenu={false}>
+        <PageHeader title="Invite not used" subtitle={decision.message} showBack />
+        {preview ? (
+          <SoftCard>
+            <AppText>
+              {preview.invitedByName} named {preview.targetProfileName} in this link.
+            </AppText>
+            <AppText variant="muted">
+              Roles named in the link: {preview.roles.map((role) => crewRoleCopy[role].title).join(", ")}. This is
+              only a preview. Nobody was added, and no access was changed.
+            </AppText>
+          </SoftCard>
+        ) : null}
+        <PrimaryButton onPress={() => navigation.navigate("CrewHub")}>Back to Crew</PrimaryButton>
+      </Screen>
+    );
+  }
+
   if (!invitation) {
     return (
       <Screen showTabMenu={false}>
         <PageHeader
           title="Invite not found"
-          subtitle={
-            importError ||
-            "Open the full invite link from your email or message, or ask for a new invite."
-          }
+          subtitle="Open the full invite link from your email or message, or ask for a new invite."
           showBack
         />
         <PrimaryButton onPress={() => navigation.navigate("CrewHub")}>Back to Crew</PrimaryButton>

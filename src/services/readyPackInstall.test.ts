@@ -81,7 +81,7 @@ describe("install / uninstall / migrate", () => {
   });
 
   it("installs tagged editable items", () => {
-    const result = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger());
+    const result = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger(), new Date(), { mode: "all" });
     expect(result.createdCount).toBe(ready4TravelPack.content.templates.length);
     expect(result.items.every((item) => item.sourcePackId === "ready4-travel")).toBe(true);
     expect(result.items.every((item) => item.userEdited === false)).toBe(true);
@@ -101,7 +101,9 @@ describe("install / uninstall / migrate", () => {
       listItems: [],
       progress: 0
     };
-    const installed = installPack(ready4TravelPack, [unrelated], emptyState(), defaultEntitlementLedger());
+    const installed = installPack(ready4TravelPack, [unrelated], emptyState(), defaultEntitlementLedger(), new Date(), {
+      mode: "all"
+    });
     const removed = uninstallPack("ready4-travel", installed.items, installed.state, "all_from_pack");
     expect(removed.removedCount).toBe(ready4TravelPack.content.templates.length);
     expect(removed.items).toHaveLength(1);
@@ -109,7 +111,7 @@ describe("install / uninstall / migrate", () => {
   });
 
   it("preserves user-edited items on unedited_only uninstall", () => {
-    const installed = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger());
+    const installed = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger(), new Date(), { mode: "all" });
     const editedId = installed.state.installed["ready4-travel"]!.templateItemIds["packing-checklist"];
     const withEdit = installed.items.map((item) =>
       item.id === editedId ? { ...item, title: "My packing list", userEdited: true } : item
@@ -122,7 +124,7 @@ describe("install / uninstall / migrate", () => {
   });
 
   it("keeps user-created nudges that only linked a pack, clearing the association", () => {
-    const installed = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger());
+    const installed = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger(), new Date(), { mode: "all" });
     const linked: NudgeItem = {
       id: "user-nudge-1",
       title: "Call solicitor about moving house",
@@ -150,21 +152,21 @@ describe("install / uninstall / migrate", () => {
   });
 
   it("preserves unedited flag when content is unchanged", () => {
-    const installed = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger());
+    const installed = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger(), new Date(), { mode: "all" });
     const item = installed.items.find((row) => row.sourceTemplateId === "check-in")!;
     const same = markPackItemEdited({ ...item }, item);
     expect(same.userEdited).toBeFalsy();
   });
 
   it("marks pack items edited only when content changes", () => {
-    const installed = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger());
+    const installed = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger(), new Date(), { mode: "all" });
     const item = installed.items.find((row) => row.sourceTemplateId === "check-in")!;
     const edited = markPackItemEdited({ ...item, notes: "Boarding pass saved" }, item);
     expect(edited.userEdited).toBe(true);
   });
 
   it("migrates unedited templates and preserves edits", () => {
-    const installed = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger());
+    const installed = installPack(ready4TravelPack, [], emptyState(), defaultEntitlementLedger(), new Date(), { mode: "all" });
     const editedId = installed.state.installed["ready4-travel"]!.templateItemIds["check-in"];
     const withEdit = installed.items.map((item) =>
       item.id === editedId ? markPackItemEdited({ ...item, notes: "Boarding pass saved" }, item) : item

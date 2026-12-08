@@ -74,6 +74,10 @@ export type NudgeClearResult = {
 export const NUDGE_PERSIST_FAILED =
   "That change is on the screen, but it could not be saved on this phone.";
 
+/** Clear-all removes editable nudges only. It is not an account erase or a data export. */
+export const CLEAR_ALL_NUDGES_SCOPE =
+  "This removes nudges you can change. Crew, your profile, and app lock stay on this phone. A locked nudge from someone else stays. It cannot be undone.";
+
 /** A failed save must not be described as a completed clear. */
 export function clearOutcomeNotice(result: NudgeClearResult, success: string, empty: string) {
   if (!result.saved) {

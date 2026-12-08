@@ -1,6 +1,7 @@
 import { getPack } from "../data/readyPacks/catalogue";
 import { listPacksWithAffiliateCategories } from "../data/readyPacks/affiliateCategories";
 import { rankAffiliateOffers } from "./affiliateRecommendationEngine";
+import { packAllowsAffiliate } from "./ready4PackExperience";
 
 export type PackShopLink = {
   id: string;
@@ -38,7 +39,8 @@ export function getReadyPackShopSections(item: {
   notes?: string;
 }): PackShopSection[] {
   const packId = item.sourcePackId;
-  if (!packId || packId === "ready4-travel" || packId === "holiday-planner") {
+  const templateId = item.sourceTemplateId ?? "";
+  if (!packId || packId === "ready4-travel" || packId === "holiday-planner" || !packAllowsAffiliate(packId, templateId)) {
     return [];
   }
 
@@ -47,12 +49,10 @@ export function getReadyPackShopSections(item: {
     return [];
   }
 
-  const templateId = item.sourceTemplateId ?? "";
-  const blob = `${item.title} ${item.notes ?? ""}`;
   const match =
     affiliate.templateIds.includes(templateId) ||
     templateId === "pack-shop" ||
-    keywordMatch(blob, affiliate.keywords);
+    keywordMatch(item.title, affiliate.keywords);
 
   if (!match) {
     return [];
@@ -61,7 +61,6 @@ export function getReadyPackShopSections(item: {
   const offers = rankAffiliateOffers({
     categories: affiliate.categories,
     title: item.title,
-    notes: item.notes,
     limit: 6
   });
   if (!offers.length) {

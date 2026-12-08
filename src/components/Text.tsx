@@ -5,6 +5,15 @@ import { colors, typography } from "../theme/theme";
 
 type Variant = "title" | "heading" | "section" | "body" | "small" | "caption" | "muted" | "accent" | "timer";
 
+/** Sizes only. Line height is left to the font so large text is not clipped by a fixed box. */
+export const appTextMetrics = {
+  title: { fontSize: typography.title },
+  heading: { fontSize: typography.heading },
+  section: { fontSize: typography.section },
+  small: { fontSize: typography.small },
+  timer: { fontSize: typography.timer }
+} as const;
+
 export function AppText({
   children,
   variant = "body",
@@ -25,24 +34,21 @@ const styles = StyleSheet.create({
     fontWeight: "400"
   },
   title: {
-    fontSize: typography.title,
-    lineHeight: 34,
+    ...appTextMetrics.title,
     fontWeight: "600",
     letterSpacing: -0.5,
     color: colors.text,
     fontFamily: "Georgia"
   },
   heading: {
-    fontSize: typography.heading,
-    lineHeight: 22,
+    ...appTextMetrics.heading,
     fontWeight: "600",
     letterSpacing: -0.2,
     color: colors.text,
     fontFamily: "Georgia"
   },
   section: {
-    fontSize: typography.section,
-    lineHeight: 18,
+    ...appTextMetrics.section,
     fontWeight: "600",
     letterSpacing: 0.4,
     textTransform: "uppercase",
@@ -50,35 +56,29 @@ const styles = StyleSheet.create({
   },
   body: {
     fontSize: typography.body,
-    lineHeight: 24,
     color: colors.text
   },
   small: {
-    fontSize: typography.small,
-    lineHeight: 18,
+    ...appTextMetrics.small,
     fontWeight: "500",
     color: colors.text
   },
   caption: {
     fontSize: typography.caption,
-    lineHeight: 18,
     fontWeight: "500",
     color: colors.mutedText
   },
   muted: {
     fontSize: typography.body,
-    lineHeight: 24,
     color: colors.mutedText
   },
   accent: {
     fontSize: typography.body,
-    lineHeight: 24,
     fontWeight: "600",
     color: colors.text
   },
   timer: {
-    fontSize: typography.timer,
-    lineHeight: 64,
+    ...appTextMetrics.timer,
     fontWeight: "500",
     fontVariant: ["tabular-nums"],
     textAlign: "center",

@@ -48,7 +48,7 @@ export function CrewSwitcher({ compact }: { compact?: boolean }) {
             <AppText variant="heading" style={styles.sheetTitle}>
               Switch profile
             </AppText>
-            <AppText variant="muted" style={styles.sheetSubtitle}>
+            <AppText variant="muted">
               {hasOwnNudgeWorld
                 ? "Move between your nudges and people you support."
                 : "You’re supporting a nudgee. Set up the app for yourself if you want your own nudges."}
@@ -166,9 +166,6 @@ const styles = StyleSheet.create({
   },
   sheetTitle: {
     color: colors.text
-  },
-  sheetSubtitle: {
-    lineHeight: 22
   },
   optionList: {
     marginTop: spacing.sm

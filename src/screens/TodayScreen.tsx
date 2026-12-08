@@ -9,7 +9,6 @@ import { HelpTip } from "../components/HelpTip";
 import { HorizonTimelineView } from "../components/HorizonTimeline";
 import { NudgeListRow, nudgeRowMeta } from "../components/NudgeListRow";
 import { ProfileAvatar } from "../components/ProfileAvatar";
-import { RewardGlance } from "../components/RewardGlance";
 import { AdaptationCard } from "../components/AdaptationCard";
 import { MakeItSmallerCard } from "../components/MakeItSmallerCard";
 import { WhyIsThisHardCard } from "../components/WhyIsThisHardCard";
@@ -20,9 +19,20 @@ import type { IoniconName } from "../components/iconTypes";
 import { getPack } from "../data/readyPacks/catalogue";
 import { READY_4_LABEL, READY_4_PACKS_LABEL, READY_PACKS_SHOP_LABEL } from "../content/ready4Copy";
 import { useCrew } from "../hooks/useCrew";
+import { useReduceMotion } from "../hooks/useReduceMotion";
+import { decorativePress } from "../services/pressFeedback";
 import { useNudgeItems } from "../hooks/useNudgeItems";
 import { useRewardBank } from "../hooks/useRewardBank";
+import { announce } from "../services/announce";
 import { playConfirmHaptic } from "../services/confirmHaptic";
+import { cleanupAttachmentsForItem } from "../services/documentAttachments";
+import {
+  clearParkedNudge,
+  parkRemovedNudge,
+  peekParkedNudge,
+  subscribeParkedNudge,
+  undoRemoval
+} from "../services/nudgeUndo";
 import { compareNudgesByDate, getPrimaryDate, isReady4PackItem } from "../services/nudgeItems";
 import {
   markAdaptationOffered,
@@ -116,7 +126,8 @@ export function TodayScreen() {
   const navigation = useNavigation<any>();
   const route = useRoute<RouteProp<TabParamList, "Today">>();
   const { activeProfile } = useCrew();
-  const { items, setItemStatus, deleteNudgeItem, saveItem, loadError, clearLoadError } = useNudgeItems();
+  const { items, setItemStatus, deleteNudgeItem, saveItem, saveItemAndWait, loadError, clearLoadError } = useNudgeItems();
+  const [undoItem, setUndoItem] = useState(peekParkedNudge);
   const { earn } = useRewardBank();
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("open");
   const [viewBucket, setViewBucket] = useState<ViewBucket>("everything");
@@ -124,6 +135,8 @@ export function TodayScreen() {
   const [showReady4, setShowReady4] = useState(route.params?.typeFilter === "ready4");
   const [supportItem, setSupportItem] = useState<NudgeItem | null>(null);
   const [horizonTab, setHorizonTab] = useState<NudgesHorizonTab>(route.params?.horizon ?? "today");
+
+  useEffect(() => subscribeParkedNudge(() => setUndoItem(peekParkedNudge())), []);
 
   useEffect(() => {
     if (route.params?.horizon) {
@@ -141,18 +154,52 @@ export function TodayScreen() {
   }, [route.params?.typeFilter]);
 
   function confirmDelete(item: NudgeItem) {
-    Alert.alert(
-      "Are you sure?",
-      `Remove “${item.title}”? This takes it off this phone and cannot be undone.`,
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Remove",
-          style: "destructive",
-          onPress: () => deleteNudgeItem(item.id)
+    Alert.alert("Remove this nudge?", `“${item.title}” comes off this list. You can undo it here.`, [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Remove",
+        style: "destructive",
+        onPress: () => {
+          const previous = parkRemovedNudge(item);
+          if (previous && previous.id !== item.id) {
+            void cleanupAttachmentsForItem(previous.id, previous.attachments);
+          }
+          deleteNudgeItem(item.id, { keepFiles: true });
+          announce(`Removed ${item.title}. Undo is on Nudges.`);
         }
-      ]
-    );
+      }
+    ]);
+  }
+
+  async function undoRemoved() {
+    const removed = peekParkedNudge();
+    if (!removed) {
+      return;
+    }
+    const decision = undoRemoval(items, removed);
+    if (decision.kind === "restore") {
+      const saved = await saveItemAndWait(decision.item);
+      if (!saved) {
+        announce("That could not be put back. Undo is still here.");
+        return;
+      }
+      clearParkedNudge();
+      announce(`${removed.title} is back on your list.`);
+      return;
+    }
+    clearParkedNudge();
+    if (decision.kind === "left") {
+      announce("That nudge was changed, so it was left as it is.");
+      return;
+    }
+    announce(`${removed.title} is still on your list.`);
+  }
+
+  function dismissUndo() {
+    const removed = clearParkedNudge();
+    if (removed && !items.some((item) => item.id === removed.id)) {
+      void cleanupAttachmentsForItem(removed.id, removed.attachments);
+    }
   }
 
   const ready4Count = useMemo(
@@ -227,6 +274,7 @@ export function TodayScreen() {
     setItemStatus(item.id, nextStatus);
     if (nextStatus === "done") {
       playConfirmHaptic();
+      announce(`${item.title} is sorted. You can undo that from the tick.`);
       earn({
         difficulty: difficultyForItem(item),
         title: item.title,
@@ -234,7 +282,9 @@ export function TodayScreen() {
         packId: item.sourcePackId,
         sourceItemId: item.id
       });
+      return;
     }
+    announce(`${item.title} is back on your list.`);
   }
 
   function markLater(item: NudgeItem) {
@@ -271,6 +321,24 @@ export function TodayScreen() {
     <Screen>
       <CrewSwitcher />
 
+      {undoItem ? (
+        <View style={styles.errorBanner}>
+          <AppText variant="caption" style={styles.errorText}>
+            Removed “{undoItem.title}”.
+          </AppText>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Undo remove ${undoItem.title}`} onPress={undoRemoved}>
+            <AppText variant="caption" style={styles.errorDismiss}>
+              Undo
+            </AppText>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Dismiss undo" onPress={dismissUndo}>
+            <AppText variant="caption" style={styles.errorDismiss}>
+              Dismiss
+            </AppText>
+          </Pressable>
+        </View>
+      ) : null}
+
       {loadError ? (
         <View style={styles.errorBanner}>
           <AppText variant="caption" style={styles.errorText}>
@@ -296,13 +364,20 @@ export function TodayScreen() {
               </AppText>
               <HelpTip title="Nudges" text={TODAY_HELP} />
             </View>
+            <AppText variant="muted">
+              {horizonTab === "today"
+                ? "What you can act on now."
+                : horizonTab === "week"
+                  ? "Coming up this week. Same records as today."
+                  : horizonTab === "all"
+                    ? "Search and filters for the same nudges."
+                    : "Further ahead on the same timeline."}
+            </AppText>
             <AppText variant="muted">{showReady4 ? `${ready4Count} ${READY_4_PACKS_LABEL}` : `${openCount} open`}</AppText>
           </View>
           <ProfileAvatar size={48} />
         </View>
       </View>
-
-      <RewardGlance />
 
       <View style={styles.chipRow}>
         {HORIZON_TABS.map((tab) => (
@@ -532,6 +607,7 @@ function CuteChip({
   accessibilityLabel?: string;
 }) {
   const active = Boolean(selected || accent);
+  const reduceMotion = useReduceMotion();
   return (
     <Pressable
       accessibilityRole="button"
@@ -542,7 +618,7 @@ function CuteChip({
         styles.chip,
         active && styles.chipActive,
         accent && !selected && styles.chipAccent,
-        pressed && styles.pressed
+        decorativePress(pressed && styles.pressed, reduceMotion)
       ]}
     >
       <Ionicons

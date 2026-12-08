@@ -276,19 +276,24 @@ function hasUsableParamValue(value: string) {
   return Boolean(value && value.trim());
 }
 
+export function partnerHasLiveProgramme(partner: AffiliatePartnerConfig | undefined): boolean {
+  if (!partner) {
+    return false;
+  }
+  return Object.entries(partner.params).some(
+    ([key, value]) => LIVE_PROGRAMME_PARAM_KEYS.has(key) && hasUsableParamValue(value)
+  );
+}
+
 /** True when at least one partner has a real programme ID filled in. */
 export function hasLiveAffiliateCommissionTracking(): boolean {
-  return affiliatePartners.some((partner) =>
-    Object.entries(partner.params).some(
-      ([key, value]) => LIVE_PROGRAMME_PARAM_KEYS.has(key) && hasUsableParamValue(value)
-    )
-  );
+  return affiliatePartners.some((partner) => partnerHasLiveProgramme(partner));
 }
 
 export function getAffiliateDisclosureShort(): string {
   return hasLiveAffiliateCommissionTracking()
-    ? AFFILIATE_DISCLOSURE_SHORT_ACTIVE
-    : AFFILIATE_DISCLOSURE_SHORT_PENDING;
+    ? "Affiliate link — we may earn a commission if you buy."
+    : "These open ordinary web pages. They are not affiliate links.";
 }
 
 export function getAffiliateDisclosureLong(): string {
@@ -318,11 +323,13 @@ export function findAffiliatePartner(url: string): AffiliatePartnerConfig | unde
  * Skips empty param values so unfinished IDs do not break destinations.
  */
 export function applyAffiliateParams(url: string, partner = findAffiliatePartner(url)): string {
-  if (!partner) {
+  if (!partner || !partnerHasLiveProgramme(partner)) {
     return url;
   }
 
-  const usableEntries = Object.entries(partner.params).filter(([, value]) => hasUsableParamValue(value));
+  const usableEntries = Object.entries(partner.params).filter(
+    ([key, value]) => LIVE_PROGRAMME_PARAM_KEYS.has(key) && hasUsableParamValue(value)
+  );
   if (!usableEntries.length) {
     return url;
   }
@@ -334,7 +341,6 @@ export function applyAffiliateParams(url: string, partner = findAffiliatePartner
         parsed.searchParams.set(key, value.trim());
       }
     }
-    // Light attribution even when programme-specific IDs are empty elsewhere
     if (!parsed.searchParams.has("utm_campaign")) {
       parsed.searchParams.set("utm_campaign", "nudge_me_ready");
     }
@@ -360,7 +366,7 @@ export function resolveAffiliateLink(url: string): AffiliateResolvedLink {
     url: applyAffiliateParams(url, partner),
     originalUrl: url,
     partnerId: partner.id,
-    isAffiliate: true
+    isAffiliate: partnerHasLiveProgramme(partner)
   };
 }
 

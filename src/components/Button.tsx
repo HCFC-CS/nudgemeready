@@ -1,6 +1,8 @@
 import type { PropsWithChildren } from "react";
 import { Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from "react-native";
 
+import { useReduceMotion } from "../hooks/useReduceMotion";
+import { pressFeedback } from "../services/pressFeedback";
 import { colors, radii } from "../theme/theme";
 import { AppText } from "./Text";
 
@@ -14,6 +16,7 @@ export function Button({
   style,
   ...props
 }: PropsWithChildren<Omit<PressableProps, "style"> & { tone?: Tone; size?: Size; style?: StyleProp<ViewStyle> }>) {
+  const reduceMotion = useReduceMotion();
   const labelStyle =
     tone === "primary"
       ? styles.onPrimaryLabel
@@ -35,7 +38,7 @@ export function Button({
         styles.base,
         styles[tone],
         size === "compact" && styles.compact,
-        pressed && !props.disabled && styles.pressed,
+        pressFeedback(Boolean(pressed && !props.disabled), reduceMotion),
         props.disabled && styles.disabled,
         style
       ]}
@@ -74,10 +77,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.dangerSoft,
     borderWidth: 1,
     borderColor: colors.danger
-  },
-  pressed: {
-    opacity: 0.88,
-    transform: [{ scale: 0.98 }]
   },
   disabled: {
     opacity: 0.45

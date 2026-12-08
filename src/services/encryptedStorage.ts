@@ -20,15 +20,51 @@ export class StorageDecryptError extends Error {
   }
 }
 
-async function getOrCreateDataKey(): Promise<Uint8Array> {
+async function readDataKey(): Promise<Uint8Array | null> {
   const existing = await SecureStore.getItemAsync(DATA_KEY_STORE);
-  if (existing) {
-    return hexToBytes(existing);
+  if (!existing) {
+    return null;
   }
+  return hexToBytes(existing);
+}
+
+async function createDataKey(): Promise<Uint8Array> {
   const bytes = await Crypto.getRandomBytesAsync(32);
   const key = new Uint8Array(bytes);
   await SecureStore.setItemAsync(DATA_KEY_STORE, bytesToHex(key));
   return key;
+}
+
+/** A missing key must not be replaced while saved ciphertext is still on this phone. */
+async function ciphertextAlreadyStored(): Promise<string | null> {
+  const keys = await AsyncStorage.getAllKeys();
+  for (const storageKey of keys) {
+    const raw = await AsyncStorage.getItem(storageKey);
+    if (raw && isEncryptedPayload(raw)) {
+      return storageKey;
+    }
+  }
+  return null;
+}
+
+async function getOrCreateDataKey(): Promise<Uint8Array> {
+  const existing = await readDataKey();
+  if (existing) {
+    return existing;
+  }
+  const blocked = await ciphertextAlreadyStored();
+  if (blocked) {
+    throw new StorageDecryptError(blocked);
+  }
+  return createDataKey();
+}
+
+async function requireDataKey(): Promise<Uint8Array> {
+  const existing = await readDataKey();
+  if (!existing) {
+    throw new StorageDecryptError(DATA_KEY_STORE);
+  }
+  return existing;
 }
 
 function isEncryptedPayload(raw: string) {
@@ -50,7 +86,7 @@ async function decryptString(payload: string): Promise<string> {
   if (!nonceHex || !cipherHex) {
     throw new Error("Invalid encrypted payload");
   }
-  const key = await getOrCreateDataKey();
+  const key = await requireDataKey();
   const aes = gcm(key, hexToBytes(nonceHex));
   const plaintext = aes.decrypt(hexToBytes(cipherHex));
   return bytesToUtf8(plaintext);
@@ -75,7 +111,7 @@ export async function decryptBytes(payload: Uint8Array): Promise<Uint8Array> {
   }
   const nonce = payload.slice(0, 12);
   const ciphertext = payload.slice(12);
-  const key = await getOrCreateDataKey();
+  const key = await requireDataKey();
   const aes = gcm(key, nonce);
   return aes.decrypt(ciphertext);
 }
@@ -110,6 +146,14 @@ export async function getEncryptedItemStrict(key: string): Promise<string | null
 }
 
 export async function setEncryptedItem(key: string, value: string) {
+  const previous = await AsyncStorage.getItem(key);
+  if (previous && isEncryptedPayload(previous)) {
+    try {
+      await decryptString(previous);
+    } catch (cause) {
+      throw new StorageDecryptError(key, cause);
+    }
+  }
   const encrypted = await encryptString(value);
   await AsyncStorage.setItem(key, encrypted);
 }

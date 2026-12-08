@@ -2,7 +2,9 @@ import { createContext, type PropsWithChildren, useCallback, useContext, useEffe
 
 import type { CrewStoreState } from "../data/mockCrewData";
 import { CURRENT_USER_ID, defaultCrewStore } from "../data/mockCrewData";
+import { actorMayManageMembership, rolesArePermitted } from "../services/crewAccess";
 import {
+  applySharedInviteToStore,
   attachInvitePayloadToInvitation,
   buildInviteDraft,
   extendInviteExpiry,
@@ -419,71 +421,8 @@ function useProvideCrew() {
   }
 
   const importSharedInvitation = useCallback((payload: SharedInvitePayload) => {
-    const invitation = {
-      ...payload.invitation,
-      inviteLink: attachInvitePayloadToInvitation(payload.invitation, payload).inviteLink
-    };
-
-    setStore((current) => {
-      const hasInvite = current.invitations.some((entry) => entry.id === invitation.id);
-      const hasProfile = current.profiles.some((profile) => profile.id === payload.targetProfile.id);
-      const hasCrew = current.crews.some((crew) => crew.id === payload.crew.id);
-      const hasMembership = current.memberships.some((membership) => membership.id === invitation.membershipId);
-      const now = new Date().toISOString();
-
-      return {
-        ...current,
-        profiles: hasProfile
-          ? current.profiles
-          : [
-              ...current.profiles,
-              {
-                id: payload.targetProfile.id,
-                name: payload.targetProfile.name,
-                userId: `user-${payload.targetProfile.id}`,
-                isSelf: false,
-                avatarSymbol: payload.targetProfile.avatarSymbol ?? "💙"
-              }
-            ],
-        crews: hasCrew
-          ? current.crews
-          : [
-              ...current.crews,
-              {
-                id: payload.crew.id,
-                supportedProfileId: payload.crew.supportedProfileId,
-                name: payload.crew.name,
-                createdAt: invitation.createdAt ?? now,
-                updatedAt: now
-              }
-            ],
-        invitations: hasInvite
-          ? current.invitations.map((entry) => (entry.id === invitation.id ? invitation : entry))
-          : [...current.invitations, invitation],
-        memberships: hasMembership
-          ? current.memberships
-          : [
-              ...current.memberships,
-              {
-                id: invitation.membershipId,
-                crewId: payload.crew.id,
-                memberName: "Pending supporter",
-                email: invitation.email,
-                phone: invitation.phone,
-                roles: invitation.proposedRoles,
-                permissions: invitation.proposedPermissions,
-                inviteStatus: invitation.status === "accepted" ? "accepted" : "sent",
-                consentStatus: (invitation.proposedConsents ?? []).map((type) => ({ type, granted: false })),
-                relationship: "Crew invite",
-                isPrimaryCaptain: false,
-                createdAt: invitation.createdAt ?? now,
-                updatedAt: now
-              }
-            ]
-      };
-    });
-
-    return invitation;
+    setStore((current) => applySharedInviteToStore(current, payload));
+    return payload.invitation;
   }, []);
 
   const findInvitation = useCallback(
@@ -502,6 +441,9 @@ function useProvideCrew() {
     setStore((current) => {
       const invitation = current.invitations.find((entry) => entry.id === inviteId);
       if (!invitation || (invitation.status !== "sent" && invitation.status !== "draft")) {
+        return current;
+      }
+      if (!rolesArePermitted(invitation.proposedRoles)) {
         return current;
       }
       if (!terms?.acceptedAt || !terms?.version) {
@@ -603,30 +545,66 @@ function useProvideCrew() {
   }
 
   function updateMembershipRoles(membershipId: string, roles: CrewRole[]) {
-    setStore((current) => ({
-      ...current,
-      memberships: current.memberships.map((membership) =>
-        membership.id === membershipId
-          ? {
-              ...membership,
-              roles,
-              permissions: mergeRolePermissions(roles),
-              updatedAt: new Date().toISOString()
-            }
-          : membership
-      )
-    }));
+    if (!rolesArePermitted(roles)) {
+      return;
+    }
+    setStore((current) => {
+      if (
+        !actorMayManageMembership({
+          profiles: current.profiles,
+          crews: current.crews,
+          memberships: current.memberships,
+          membershipId,
+          actorUserId: CURRENT_USER_ID
+        })
+      ) {
+        return current;
+      }
+      return {
+        ...current,
+        memberships: current.memberships.map((membership) =>
+          membership.id === membershipId
+            ? {
+                ...membership,
+                roles,
+                permissions: mergeRolePermissions(roles),
+                updatedAt: new Date().toISOString()
+              }
+            : membership
+        )
+      };
+    });
   }
 
   function updateMembershipPermissions(membershipId: string, permissions: CrewPermissionSet) {
-    setStore((current) => ({
-      ...current,
-      memberships: current.memberships.map((membership) =>
-        membership.id === membershipId
-          ? { ...membership, permissions, updatedAt: new Date().toISOString() }
-          : membership
-      )
-    }));
+    setStore((current) => {
+      if (
+        !actorMayManageMembership({
+          profiles: current.profiles,
+          crews: current.crews,
+          memberships: current.memberships,
+          membershipId,
+          actorUserId: CURRENT_USER_ID
+        })
+      ) {
+        return current;
+      }
+      return {
+        ...current,
+        memberships: current.memberships.map((membership) => {
+          if (membership.id !== membershipId) {
+            return membership;
+          }
+          const next = { ...membership.permissions };
+          for (const key of Object.keys(next) as (keyof CrewPermissionSet)[]) {
+            if (typeof permissions[key] === "boolean") {
+              next[key] = permissions[key];
+            }
+          }
+          return { ...membership, permissions: next, updatedAt: new Date().toISOString() };
+        })
+      };
+    });
   }
 
   function updateConsent(membershipId: string, consent: ConsentRecord) {

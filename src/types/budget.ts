@@ -78,6 +78,12 @@ export type BudgetItem = {
   readyPackId?: string | null;
   reminderItemId?: string | null;
   goalId?: string | null;
+  /** Last date a repeating payment is expected. Later dates are not forecast. */
+  endDate?: string | null;
+  /** Set when the commitment is cancelled. Future forecast rows stop. Settled history stays. */
+  cancelledAt?: string | null;
+  /** Civil date of a confirmed actual, when the person recorded one. */
+  actualPaidOn?: string | null;
   archived: boolean;
   createdAt: string;
   updatedAt: string;
@@ -96,6 +102,24 @@ export type SavingsGoal = {
   updatedAt: string;
 };
 
+export type OpeningBalance = {
+  /** Integer minor units. */
+  amountMinor: number;
+  /** YYYY-MM-DD. Balance at the start of this day. */
+  asOfDate: string;
+};
+
+export type SettledCashMovement = {
+  id: string;
+  budgetItemId: string;
+  occurrenceDate: string;
+  amountMinor: number;
+  direction: "in" | "out" | "transfer";
+  settledAt: string;
+  /** Civil date the money moved, when that is not the expected occurrence date. */
+  paidOn?: string | null;
+};
+
 export type BudgetPayday =
   | { kind: "day_of_month"; day: number }
   | { kind: "weekday"; weekday: number }
@@ -105,6 +129,11 @@ export type BudgetPayday =
 
 export type BudgetState = {
   version: 1;
+  /**
+   * Relationship schema. Version 1 adds links, opening balance, and settled
+   * movements without rewriting existing item dates or amounts.
+   */
+  relationshipVersion?: 1;
   trackActuals: boolean;
   period: BudgetPeriod;
   payday: BudgetPayday | null;
@@ -114,6 +143,9 @@ export type BudgetState = {
   goals: SavingsGoal[];
   /** Soft dismissals for pack discovery / tips. */
   dismissedTips: string[];
+  commitmentLinks?: import("./commitment").CommitmentLink[];
+  openingBalance?: OpeningBalance | null;
+  settledMovements?: SettledCashMovement[];
   createdAt: string;
   updatedAt: string;
 };

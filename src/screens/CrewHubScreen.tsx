@@ -149,7 +149,7 @@ export function CrewHubScreen() {
       <CrewSwitcher />
       <PageHeader
         title="Crew"
-        subtitle="Everyone in your support circle — people helping you, and people you help."
+        subtitle="People you trust. An invite waits on this phone until they accept. This is not a live shared list."
         showBack
         helpText="Crew lives on this phone. Invites and Ask open a message you send yourself. The other person does not see your list on their phone yet."
       />
@@ -166,7 +166,12 @@ export function CrewHubScreen() {
       ) : null}
 
       {notice ? (
-        <Pressable onPress={() => setNotice("")} style={styles.notice}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Dismiss notice"
+          onPress={() => setNotice("")}
+          style={styles.notice}
+        >
           <AppText variant="small">{notice}</AppText>
           <Ionicons name="close" size={16} color={colors.mutedText} />
         </Pressable>
@@ -178,7 +183,7 @@ export function CrewHubScreen() {
             title="Supporting others"
             info="You’re set up to support others. Set up the app for yourself if you want your own nudges and crew."
           />
-          <PrimaryButton
+          <SecondaryButton
             size="compact"
             onPress={() => {
               enableOwnNudgeWorld();
@@ -186,7 +191,7 @@ export function CrewHubScreen() {
             }}
           >
             Set up for myself
-          </PrimaryButton>
+          </SecondaryButton>
         </SoftCard>
       ) : null}
 
@@ -226,7 +231,7 @@ export function CrewHubScreen() {
             {pendingMembers.length ? (
               <>
                 <AppText variant="caption" style={styles.subLabel}>
-                  Pending invites
+                  Pending invites. Waiting on this phone. Sharing a link does not mean it was delivered.
                 </AppText>
                 <View style={styles.list}>
                   {pendingMembers.map((member) => (
@@ -327,9 +332,9 @@ export function CrewHubScreen() {
             title="Organisation"
             info="People your organisation supports, in one dashboard."
           />
-          <PrimaryButton size="compact" onPress={() => navigation.navigate("OrganisationDashboard")}>
+          <SecondaryButton size="compact" onPress={() => navigation.navigate("OrganisationDashboard")}>
             Open organisation
-          </PrimaryButton>
+          </SecondaryButton>
         </SoftCard>
       ) : null}
 

@@ -3,6 +3,7 @@ import { createContext, type PropsWithChildren, useContext, useEffect, useRef, u
 import { cleanupAttachmentsForItem } from "../services/documentAttachments";
 import { syncDailySummaryNotification } from "../services/dailySummary";
 import { completeItem, deleteItem, updateItem, upsertNudgeItem } from "../services/nudgeItems";
+import { applyParentEventDateChange } from "../services/eventSchedule";
 import { loadNudgeItems, saveNudgeItems } from "../services/nudgeItemsStorage";
 import {
   actorMayMutate,
@@ -29,10 +30,11 @@ type NudgeItemsContextValue = {
   loadError: string | null;
   clearLoadError: () => void;
   saveItem: (item: NudgeItem) => void;
+  saveItemAndWait: (item: NudgeItem) => Promise<boolean>;
   replaceItems: (items: NudgeItem[]) => void;
   setItemStatus: (itemId: string, status: NudgeItemStatus) => void;
   completeNudgeItem: (itemId: string) => void;
-  deleteNudgeItem: (itemId: string) => void;
+  deleteNudgeItem: (itemId: string, options?: { keepFiles?: boolean }) => void;
   clearAllNudgeItems: () => Promise<NudgeClearResult>;
   clearCompletedNudgeItems: () => Promise<NudgeClearResult>;
   clearNudgeItemsByTypes: (types: NudgeItemType[]) => Promise<NudgeClearResult>;
@@ -167,10 +169,10 @@ export function NudgeItemsProvider({ children }: PropsWithChildren) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isReady]);
 
-  function saveItem(item: NudgeItem) {
+  function stageItem(item: NudgeItem): NudgeItem | null {
     const existing = itemsRef.current.find((candidate) => candidate.id === item.id);
     if (!actorMayMutate(existing, actor)) {
-      return;
+      return null;
     }
     const nextItem =
       existing && (existing.sourcePackId || item.sourcePackId)
@@ -183,9 +185,37 @@ export function NudgeItemsProvider({ children }: PropsWithChildren) {
             existing
           )
         : item;
-    commit(upsertNudgeItem(itemsRef.current, nextItem));
+    const previousEvent = existing?.eventDate;
+    let nextItems = upsertNudgeItem(itemsRef.current, nextItem);
+    if (nextItem.eventDate && nextItem.eventDate !== previousEvent) {
+      nextItems = applyParentEventDateChange(nextItems, nextItem.id, nextItem.eventDate, previousEvent);
+    }
+    commit(nextItems);
     const generation = claimSchedule(item.id);
     void scheduleSavedItem(nextItem, generation);
+    return nextItem;
+  }
+
+  function saveItem(item: NudgeItem) {
+    stageItem(item);
+  }
+
+  async function saveItemAndWait(item: NudgeItem): Promise<boolean> {
+    const previous = itemsRef.current;
+    const staged = stageItem(item);
+    if (!staged) {
+      return false;
+    }
+    try {
+      await enqueuePersist();
+      return true;
+    } catch {
+      claimSchedule(item.id);
+      void cancelSpeakingReminderNotifications(staged);
+      commit(previous);
+      setLoadError(NUDGE_PERSIST_FAILED);
+      return false;
+    }
   }
 
   function replaceItems(next: NudgeItem[]) {
@@ -221,7 +251,7 @@ export function NudgeItemsProvider({ children }: PropsWithChildren) {
     void cancelSpeakingReminderNotifications(existing);
   }
 
-  function deleteNudgeItem(itemId: string) {
+  function deleteNudgeItem(itemId: string, options?: { keepFiles?: boolean }) {
     const existing = itemsRef.current.find((candidate) => candidate.id === itemId);
     if (!existing || !actorMayMutate(existing, actor)) {
       return;
@@ -229,7 +259,9 @@ export function NudgeItemsProvider({ children }: PropsWithChildren) {
     claimSchedule(itemId);
     void cancelSpeakingReminderNotifications(existing);
     commit(deleteItem(itemsRef.current, itemId));
-    void cleanupAttachmentsForItem(itemId, existing.attachments);
+    if (!options?.keepFiles) {
+      void cleanupAttachmentsForItem(itemId, existing.attachments);
+    }
     reportNudgeDeleted(existing.title, actor.name || "Someone");
   }
 
@@ -291,6 +323,7 @@ export function NudgeItemsProvider({ children }: PropsWithChildren) {
         loadError,
         clearLoadError: () => setLoadError(null),
         saveItem,
+        saveItemAndWait,
         replaceItems,
         setItemStatus,
         completeNudgeItem,

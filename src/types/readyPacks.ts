@@ -137,6 +137,10 @@ export type InstalledPackRecord = {
   version: string;
   installedAt: string;
   templateItemIds: Record<string, string>;
+  /** Templates not copied into Nudges until the person asks. */
+  pendingTemplateIds?: string[];
+  /** Optional event date chosen during setup. Does not rewrite items that already have dates. */
+  setupEventDate?: string;
 };
 
 export type ReadyPackInstallState = {

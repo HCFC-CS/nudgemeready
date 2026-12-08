@@ -3,13 +3,19 @@ import type {
   BudgetCategory,
   BudgetItem,
   BudgetState,
-  SavingsGoal
+  OpeningBalance,
+  SavingsGoal,
+  SettledCashMovement
 } from "../types/budget";
 import { CORE_BUDGET_CATEGORY_SEEDS } from "./budgetDefaults";
+import { migrateCommitmentLinks } from "./commitmentLinks";
 import { createId } from "./budgetEngine";
-import { getEncryptedItem, setEncryptedItem } from "./encryptedStorage";
+import { parseCivilDate } from "./civilDate";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const BUDGET_STATE_KEY = "nudge-me:budget-v1";
+import { getEncryptedItem, setEncryptedItem, StorageDecryptError } from "./encryptedStorage";
+
+export const BUDGET_STATE_KEY = "nudge-me:budget-v1";
 
 function nowIso() {
   return new Date().toISOString();
@@ -48,6 +54,10 @@ export function createDefaultBudgetState(at = nowIso()): BudgetState {
     categories,
     items: [],
     goals: [],
+    commitmentLinks: [],
+    openingBalance: null,
+    settledMovements: [],
+    relationshipVersion: 1,
     dismissedTips: [],
     createdAt: at,
     updatedAt: at
@@ -56,9 +66,9 @@ export function createDefaultBudgetState(at = nowIso()): BudgetState {
 
 function normalizeState(parsed: Partial<BudgetState> | null | undefined): BudgetState {
   if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.budgets) || !parsed.budgets.length) {
-    return createDefaultBudgetState();
+    throw new Error("budget-unreadable");
   }
-  return {
+  const next = migrateCommitmentLinks({
     version: 1,
     trackActuals: Boolean(parsed.trackActuals),
     period: parsed.period === "weekly" || parsed.period === "fortnightly" || parsed.period === "four_weekly"
@@ -70,23 +80,65 @@ function normalizeState(parsed: Partial<BudgetState> | null | undefined): Budget
     items: Array.isArray(parsed.items) ? (parsed.items as BudgetItem[]) : [],
     goals: Array.isArray(parsed.goals) ? (parsed.goals as SavingsGoal[]) : [],
     dismissedTips: Array.isArray(parsed.dismissedTips) ? parsed.dismissedTips.map(String) : [],
+    commitmentLinks: Array.isArray(parsed.commitmentLinks) ? parsed.commitmentLinks : [],
+    openingBalance: readOpening(parsed.openingBalance),
+    settledMovements: readSettled(parsed.settledMovements),
+    relationshipVersion: 1,
     createdAt: typeof parsed.createdAt === "string" ? parsed.createdAt : nowIso(),
     updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : nowIso()
-  };
+  });
+  return next;
+}
+
+function readOpening(value: unknown): OpeningBalance | null {
+  if (!value || typeof value !== "object") {
+    return null;
+  }
+  const amount = (value as OpeningBalance).amountMinor;
+  const asOfDate = (value as OpeningBalance).asOfDate;
+  if (typeof amount !== "number" || !Number.isInteger(amount) || !parseCivilDate(asOfDate)) {
+    return null;
+  }
+  return { amountMinor: amount, asOfDate };
+}
+
+function readSettled(value: unknown): SettledCashMovement[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value.filter((row): row is SettledCashMovement => {
+    if (!row || typeof row !== "object") {
+      return false;
+    }
+    const movement = row as SettledCashMovement;
+    return (
+      typeof movement.id === "string" &&
+      typeof movement.budgetItemId === "string" &&
+      Boolean(parseCivilDate(movement.occurrenceDate)) &&
+      typeof movement.amountMinor === "number" &&
+      Number.isInteger(movement.amountMinor)
+    );
+  });
 }
 
 export async function loadBudgetState(): Promise<BudgetState> {
   const raw = await getEncryptedItem(BUDGET_STATE_KEY);
   if (!raw) {
+    const stored = await AsyncStorage.getItem(BUDGET_STATE_KEY);
+    if (stored?.startsWith("nmr1:")) {
+      throw new StorageDecryptError(BUDGET_STATE_KEY);
+    }
     const fresh = createDefaultBudgetState();
     await saveBudgetState(fresh);
     return fresh;
   }
+  let parsed: Partial<BudgetState>;
   try {
-    return normalizeState(JSON.parse(raw) as Partial<BudgetState>);
+    parsed = JSON.parse(raw) as Partial<BudgetState>;
   } catch {
-    return createDefaultBudgetState();
+    throw new Error("budget-unreadable");
   }
+  return normalizeState(parsed);
 }
 
 export async function saveBudgetState(state: BudgetState) {

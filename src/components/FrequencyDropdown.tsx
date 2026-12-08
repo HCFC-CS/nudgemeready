@@ -51,7 +51,7 @@ export function FrequencyDropdown({
         onPress={() => setOpen((isOpen) => !isOpen)}
         style={({ pressed }) => [styles.trigger, pressed && styles.pressed]}
       >
-        <Ionicons name={icon} size={20} color={colors.accent} />
+        <Ionicons name={icon} size={20} color={colors.goldInk} />
         {current?.icon ? <Ionicons name={current.icon} size={18} color={colors.text} /> : null}
         <AppText variant="body" style={styles.value}>
           {display}
@@ -67,6 +67,8 @@ export function FrequencyDropdown({
               <Pressable
                 key={option.value}
                 accessibilityRole="button"
+                accessibilityState={{ selected }}
+                accessibilityLabel={selected ? `${optionLabel}, selected` : optionLabel}
                 onPress={() => {
                   onSelect(option.value);
                   setOpen(false);
@@ -77,7 +79,7 @@ export function FrequencyDropdown({
                   <Ionicons
                     name={option.icon}
                     size={18}
-                    color={selected ? colors.accent : colors.mutedText}
+                    color={selected ? colors.goldInk : colors.mutedText}
                   />
                 ) : null}
                 <AppText variant="body" style={selected ? styles.itemTextActive : undefined}>

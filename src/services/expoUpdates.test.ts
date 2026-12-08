@@ -3,7 +3,13 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { syncRemoteUpdate, type RemoteUpdateClient } from "./expoUpdates";
+import {
+  describeInstalledBuild,
+  syncRemoteUpdate,
+  updateCheckBlockedReason,
+  updateCheckMessage,
+  type RemoteUpdateClient
+} from "./expoUpdates";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
@@ -49,6 +55,48 @@ describe("syncRemoteUpdate", () => {
         })
       )
     ).toBe("failed");
+  });
+});
+
+describe("update check copy", () => {
+  it("describes this build without treating an embedded copy as a downloaded update", () => {
+    expect(
+      describeInstalledBuild({
+        appVersion: "0.4.0",
+        nativeBuild: "3",
+        runtimeVersion: "0.4.0",
+        updateId: null,
+        embedded: true,
+        updatesEnabled: true
+      })
+    ).toEqual([
+      { label: "App version", value: "0.4.0" },
+      { label: "Native build", value: "3" },
+      { label: "Runtime version", value: "0.4.0" },
+      { label: "Update", value: "Included with this build" }
+    ]);
+  });
+
+  it("shows the running update id only when one is actually installed", () => {
+    const rows = describeInstalledBuild({
+      appVersion: "0.4.0",
+      nativeBuild: "",
+      runtimeVersion: "0.4.0",
+      updateId: "update-from-this-run",
+      embedded: false,
+      updatesEnabled: true
+    });
+    expect(rows.find((row) => row.label === "Update")?.value).toBe("update-from-this-run");
+    expect(rows.find((row) => row.label === "Native build")?.value).toBe("Not available in this build");
+  });
+
+  it("keeps update messages calm and waits while settings are unsaved", () => {
+    expect(updateCheckMessage("downloaded")).toContain("next time you open");
+    expect(updateCheckMessage("failed")).toContain("online");
+    expect(updateCheckMessage("skipped")).toContain("aren't available");
+    expect(updateCheckMessage("none")).toContain("up to date");
+    expect(updateCheckBlockedReason(true)).toContain("Save your settings");
+    expect(updateCheckBlockedReason(false)).toBeNull();
   });
 });
 

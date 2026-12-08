@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useNavigation } from "@react-navigation/native";
-import { useMemo, useRef, useState } from "react";
+import { useNavigation, useRoute, type RouteProp } from "@react-navigation/native";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Pressable, StyleSheet, TextInput, View } from "react-native";
 
 import { BackButton, PageHeader, PrimaryButton, SecondaryButton, SoftCard, VoiceCaptureButton } from "../components/NudgeComponents";
@@ -15,8 +15,10 @@ import {
   resolveSomethingElse,
   type UnifiedNudgeAction
 } from "../services/nudgeIntentCatalog";
+import { announce } from "../services/announce";
 import { buildCapturePreview, captureSavedCopy, resolveCaptureSave } from "../services/capturePreview";
 import { playConfirmHaptic } from "../services/confirmHaptic";
+import { siriFollowUpStillNeeded } from "../services/siriNudgeCapture";
 import { createItem } from "../services/nudgeItems";
 import { loadAppPreferences } from "../services/appPreferencesStorage";
 import { hasNotificationPermission } from "../services/notifications";
@@ -36,13 +38,16 @@ import { resyncTimedNudges } from "../services/speakingReminders";
 import { colors, radii, spacing } from "../theme/theme";
 import type { NudgeIntent } from "../types/nudgeIntents";
 import type { NudgeItem } from "../types/nudge";
+import type { TabParamList } from "../types/navigation";
 
 type Step = "home" | "intent" | "compose" | "confirm";
 
 export function CaptureScreen() {
   const navigation = useNavigation<any>();
+  const route = useRoute<RouteProp<TabParamList, "Capture">>();
+  const [siriAsk, setSiriAsk] = useState<string | null>(null);
   const actor = useNudgeActor();
-  const { saveItem, items } = useNudgeItems();
+  const { saveItemAndWait, items, loadError } = useNudgeItems();
   const { packs, isInstalled } = useReadyPacks();
   const [step, setStep] = useState<Step>("home");
   const [activeIntent, setActiveIntent] = useState<NudgeIntent | null>(null);
@@ -66,6 +71,17 @@ export function CaptureScreen() {
 
   const category = NUDGE_INTENT_CATEGORIES.find((entry) => entry.intent === activeIntent);
 
+  useEffect(() => {
+    const draft = route.params?.draft?.trim();
+    const ask = route.params?.ask?.trim();
+    if (!draft || !ask) {
+      return;
+    }
+    setComposeText(draft);
+    setSiriAsk(ask);
+    setStep("compose");
+  }, [route.params?.ask, route.params?.draft]);
+
   function openIntent(intent: NudgeIntent) {
     setActiveIntent(intent);
     setStep("intent");
@@ -82,7 +98,9 @@ export function CaptureScreen() {
   }
 
   function goHome() {
-    clearCaptureDraft();
+    setStep("home");
+    setActiveIntent(null);
+    setFrozenPreview(null);
   }
 
   function goToNudges() {
@@ -145,7 +163,7 @@ export function CaptureScreen() {
     );
   }
 
-  function finishDraft(draft: NudgeItem, promptTitle?: string) {
+  async function finishDraft(draft: NudgeItem, promptTitle?: string) {
     const plan = planCaptureFinish(draft.title, promptTitle);
     if (plan === "stay") {
       return;
@@ -159,8 +177,14 @@ export function CaptureScreen() {
     if (!claim.accepted) {
       return;
     }
+    const saved = await saveItemAndWait(draft);
+    savingRef.current = false;
+    if (!saved) {
+      announce("That could not be saved. Your words are still here.");
+      return;
+    }
     playConfirmHaptic();
-    saveItem(draft);
+    announce(`Saved. ${draft.title} is on your list.`);
     clearCaptureDraft();
     goToNudges();
     void offerAfterSave(draft);
@@ -202,8 +226,39 @@ export function CaptureScreen() {
         status: "open" as const
       }))
     });
-    finishDraft(draft, action.defaultTitle);
+    void finishDraft(draft, action.defaultTitle);
   }
+
+  function draftFromText(rawText: string, capturedVoiceUrl?: string) {
+    const text = rawText.trim();
+    const preview = buildCapturePreview(text, installedPackIds, { fillMissingWhen: false });
+    const resolved = resolveCaptureSave(text, preview.title || text, installedPackIds);
+    return createItem({
+      title: resolved.title,
+      type: resolved.itemType,
+      createdBy: actor,
+      nudgeIntent: resolved.intent,
+      sourcePackId: resolved.packId,
+      dueDate: preview.whenIso ? resolved.suggestedFields.dueDate : undefined,
+      startDate: preview.whenIso ? resolved.suggestedFields.startDate : undefined,
+      reminderDate: preview.whenIso ? resolved.suggestedFields.reminderDate : undefined,
+      repeatRule: resolved.suggestedFields.repeatRule,
+      contactName: resolved.suggestedFields.contactName,
+      speakingReminderText: resolved.title,
+      notes: resolved.suggestedFields.notes || text,
+      voiceNoteUrl: capturedVoiceUrl || voiceNoteUrl || undefined,
+      listItems: resolved.suggestedFields.listItems?.map((title, index) => ({
+        id: `list-${index}`,
+        title,
+        status: "open" as const
+      }))
+    });
+  }
+
+  const quickPreview = useMemo(
+    () => (composeText.trim() ? buildCapturePreview(composeText, installedPackIds, { fillMissingWhen: false }) : null),
+    [composeText, installedPackIds]
+  );
 
   function createFromSomethingElse(rawText: string, capturedVoiceUrl?: string) {
     const text = rawText.trim();
@@ -231,7 +286,15 @@ export function CaptureScreen() {
         status: "open" as const
       }))
     });
-    finishDraft(draft);
+    void finishDraft(draft);
+  }
+
+  async function saveTyped() {
+    const text = composeText.trim();
+    if (!text || isBareRemindMe(text)) {
+      return;
+    }
+    await finishDraft(draftFromText(text, voiceNoteUrl));
   }
 
   function openConfirm(rawText: string, capturedVoiceUrl?: string) {
@@ -287,7 +350,7 @@ export function CaptureScreen() {
         status: "open" as const
       }))
     });
-    finishDraft(draft);
+    void finishDraft(draft);
   }
 
   if (step === "compose") {
@@ -296,6 +359,7 @@ export function CaptureScreen() {
         <BackButton onPress={goHome} />
         <PageHeader title="Type it" subtitle="What's on your mind?" showBack={false} />
         <SoftCard style={styles.card}>
+          {siriAsk ? <AppText variant="heading">{siriAsk}</AppText> : null}
           <TextInput
             style={styles.input}
             value={composeText}
@@ -305,7 +369,10 @@ export function CaptureScreen() {
             multiline
             autoFocus
           />
-          <PrimaryButton disabled={!composeText.trim()} onPress={() => openConfirm(composeText)}>
+          <PrimaryButton
+            disabled={!composeText.trim() || (siriAsk ? siriFollowUpStillNeeded(siriAsk, composeText) : false)}
+            onPress={() => openConfirm(composeText)}
+          >
             Continue
           </PrimaryButton>
           <AppText variant="caption" style={styles.hint}>
@@ -377,14 +444,11 @@ export function CaptureScreen() {
           </SecondaryButton>
           <SecondaryButton
             onPress={() => {
-              setComposeText("");
-              setPreviewTitle("");
-              setVoiceNoteUrl(undefined);
               setFrozenPreview(null);
-              setStep("compose");
+              setStep("home");
             }}
           >
-            Try again
+            Edit the words
           </SecondaryButton>
         </SoftCard>
       </Screen>
@@ -429,22 +493,61 @@ export function CaptureScreen() {
     <Screen>
       <PageHeader
         title="Add"
+        subtitle="What would you like to remember?"
         showBack={false}
-        helpText="Get it out of your head. Everyday options are ready straight away. Ready4 packs add extra choices only when you install them."
+        helpText="Type or speak first. The paths below are optional. Everyday choices work with no pack installed. Ready4 packs add extra choices only after you install them."
       />
-      <AppText variant="heading" style={styles.prompt}>
-        What’s on your mind?
-      </AppText>
-      <VoiceCaptureButton
-        idleLabel="Tell me"
-        idleTone="primary"
-        layout="heroMic"
-        placeholder="Remind me Friday afternoon to order the prescription"
-        onCaptured={(text, capturedVoiceUrl) => openConfirm(text, capturedVoiceUrl)}
-      />
-      <PrimaryButton onPress={() => setStep("compose")}>Type it</PrimaryButton>
+      <SoftCard style={styles.card}>
+        <TextInput
+          style={styles.input}
+          value={composeText}
+          onChangeText={setComposeText}
+          placeholder="What would you like to remember?"
+          placeholderTextColor={colors.mutedText}
+          multiline
+          accessibilityLabel="What would you like to remember?"
+        />
+        <VoiceCaptureButton
+          idleLabel="Tell me"
+          idleTone="primary"
+          layout="heroMic"
+          placeholder="What would you like to remember?"
+          onCaptured={(text, capturedVoiceUrl) => {
+            setComposeText(text);
+            setVoiceNoteUrl(capturedVoiceUrl);
+          }}
+        />
+        {quickPreview?.whenIso ? (
+          <AppText variant="muted">
+            {quickPreview.needsWhenClarification
+              ? `${quickPreview.whenLabel}. That time has already passed. Edit the words if that isn’t what you meant.`
+              : `${quickPreview.whenLabel}. Edit the words if that isn’t the time you meant.`}
+          </AppText>
+        ) : composeText.trim() ? (
+          <AppText variant="muted">No date yet. You can save it like this, or add a time in the words.</AppText>
+        ) : null}
+        {loadError ? <AppText variant="muted">{loadError}</AppText> : null}
+        <PrimaryButton
+          disabled={!composeText.trim() || isBareRemindMe(composeText)}
+          onPress={() => void saveTyped()}
+        >
+          Save
+        </PrimaryButton>
+        <SecondaryButton
+          disabled={!composeText.trim()}
+          onPress={() => {
+            const text = composeText.trim();
+            if (!text) {
+              return;
+            }
+            navigation.navigate("ItemDetails", { draft: draftFromText(text, voiceNoteUrl) });
+          }}
+        >
+          Add details
+        </SecondaryButton>
+      </SoftCard>
       <AppText variant="caption" style={styles.sectionLabel}>
-        Or pick a path
+        Or pick a path — you don’t have to
       </AppText>
       <View style={styles.categoryList}>
         {NUDGE_INTENT_CATEGORIES.map((entry) => (

@@ -62,7 +62,9 @@ export function ReadyPackPreviewScreen() {
       const result = await install(pack.id);
       setNotice(
         pack.kind === "content"
-          ? `Installed ${result.createdCount} editable items. You can change or remove them anytime.`
+          ? result.pendingCount > 0
+            ? "Added a starting point. More ideas stay in the planner until you want them."
+            : `Installed ${result.createdCount} editable items. You can change or remove them anytime.`
           : `Pack applied. You can switch again from ${READY_PACKS_SHOP_LABEL} anytime.`
       );
       if (pack.kind === "content" && result.createdCount > 0) {

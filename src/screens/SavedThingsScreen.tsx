@@ -7,8 +7,8 @@ import { Screen } from "../components/Screen";
 import { AppText } from "../components/Text";
 import { AffiliateDisclosure } from "../components/AffiliateDisclosure";
 import { useSavedThings } from "../hooks/useSavedThings";
-import { withAffiliate } from "../services/affiliateLinks";
 import { openExternalUrl } from "../services/openExternalUrl";
+import { prepareOutboundUrl } from "../services/partnerOutbound";
 import { SAVED_THINGS_COMPARE_LIMIT } from "../types/savedThings";
 import { colors, radii, spacing } from "../theme/theme";
 
@@ -20,6 +20,15 @@ export function SavedThingsScreen() {
   function handleCompare(id: string) {
     const accepted = toggleCompareItem(id);
     setNotice(accepted ? "" : "Compare up to three things at a time.");
+  }
+
+  function openSaved(url: string, title: string) {
+    const prepared = prepareOutboundUrl(url);
+    if (!prepared.ok) {
+      setNotice("That link stays closed.");
+      return;
+    }
+    void openExternalUrl(prepared.url, title);
   }
 
   return (
@@ -54,7 +63,7 @@ export function SavedThingsScreen() {
                   <Pressable
                     accessibilityRole="link"
                     accessibilityLabel={`Open ${item.title}`}
-                    onPress={() => void openExternalUrl(withAffiliate(item.url), item.title)}
+                    onPress={() => openSaved(item.url, item.title)}
                     style={({ pressed }) => [styles.btn, styles.primary, pressed && styles.pressed]}
                   >
                     <AppText style={styles.primaryLabel}>Open</AppText>
@@ -102,7 +111,7 @@ export function SavedThingsScreen() {
                 </AppText>
                 <Pressable
                   accessibilityRole="link"
-                  onPress={() => void openExternalUrl(withAffiliate(item.url), item.title)}
+                  onPress={() => openSaved(item.url, item.title)}
                   style={({ pressed }) => [styles.btn, styles.primary, pressed && styles.pressed]}
                 >
                   <AppText style={styles.primaryLabel}>Open</AppText>

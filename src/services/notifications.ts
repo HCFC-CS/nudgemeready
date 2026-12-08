@@ -21,10 +21,28 @@ export async function hasNotificationPermission() {
   return Boolean(current.granted);
 }
 
+export async function readNotificationAccess(): Promise<"granted" | "denied" | "undetermined" | "unavailable"> {
+  try {
+    const current = await Notifications.getPermissionsAsync();
+    if (current.granted) {
+      return "granted";
+    }
+    if (current.canAskAgain === false || current.status === "denied") {
+      return "denied";
+    }
+    return "undetermined";
+  } catch {
+    return "unavailable";
+  }
+}
+
 export async function ensureNotificationPermission() {
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) {
     return true;
+  }
+  if (current.canAskAgain === false) {
+    return false;
   }
   const requested = await Notifications.requestPermissionsAsync();
   return requested.granted;
